@@ -1,0 +1,95 @@
+.adwin-shell {
+  font-family: var(--ui-home-font);
+  background: radial-gradient(70rem 38rem at 5% 0, var(--adwin-bloom), transparent 70%);
+}
+
+.adwin-frame {
+  width: 100%;
+  max-width: var(--adwin-frame);
+  margin-inline: auto;
+  padding-inline: var(--adwin-gutter);
+}
+
+.adwin-shell .container {
+  max-width: var(--adwin-frame);
+}
+
+.adwin-main > .bg-background,
+.adwin-shell .reseller-console {
+  background-color: transparent;
+}
+
+.adwin-shell .theme-float,
+.adwin-shell [data-slot='card'] {
+  box-shadow: inset 0 0 0 1px var(--ui-border);
+}
+
+.adwin-shell .theme-pill-link {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+}
+
+.adwin-shell .theme-pill-link:hover {
+  background: var(--ui-accent-soft);
+  color: var(--adwin-coral);
+}
+
+.adwin-shell :is(.theme-section-heading, h1) {
+  letter-spacing: -0.032em;
+  overflow-wrap: anywhere;
+}
+
+.adwin-shell :is(.adwin-account-sidebar, .reseller-console) [aria-current='page'] {
+  background-color: var(--ui-accent-soft);
+  color: var(--adwin-coral);
+}
+
+.adwin-shell .adwin-mobile-nav a.text-foreground {
+  color: var(--adwin-coral);
+}
+
+.adwin-shell .adwin-footer {
+  background-color: var(--ui-bg-elevated);
+}
+
+.adwin-shell :focus-visible,
+html:has(.adwin-shell) body :is([role='dialog'], [role='alertdialog']) :focus-visible {
+  outline: 2px solid var(--adwin-coral);
+  outline-offset: 2px;
+}
+
+.adwin-main:where(:not(div)) {
+  scroll-margin-top: 4.5rem;
+}
+
+.adwin-shell[data-adwin-page^='user-'] .adwin-main {
+  background: radial-gradient(30rem 24rem at 50% 45%, var(--adwin-bloom), transparent);
+}
+
+.adwin-shell[data-adwin-page^='personal-center'] .pc-panels {
+  min-width: 0;
+}
+
+.adwin-shell[data-adwin-page^='personal-center'] .pc-panels .theme-float {
+  border-radius: var(--ui-radius-xl);
+  box-shadow: inset 0 0 0 1px var(--ui-border);
+}
+
+.adwin-shell[data-adwin-page^='personal-center'] .pc-panels :is(input, textarea, select) {
+  border-color: var(--ui-border-strong);
+}
+
+.adwin-shell .reseller-console aside [aria-current='page'] {
+  border-color: color-mix(in srgb, var(--adwin-coral) 32%, var(--ui-border));
+}
+
+.adwin-shell .reseller-console main > .space-y-5 > :is(div, section) {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-xl);
+}
+
+@media (max-width: 63.99rem) {
+  .adwin-shell .adwin-footer {
+    padding-bottom: 3.5rem;
+  }
+}

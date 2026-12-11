@@ -1,0 +1,88 @@
+@media (min-width: 1536px) {
+  .adwin-shell .grid:has(> .pcard) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.adwin-shell .pcard {
+  border: 1px solid var(--ui-border);
+  background:
+    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--adwin-coral) 12%, transparent), transparent 48%),
+    var(--ui-bg-elevated);
+  box-shadow: 0 0.75rem 2rem -1.5rem color-mix(in srgb, var(--adwin-coral) 44%, transparent);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.adwin-shell .pcard:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--adwin-coral) 58%, var(--ui-border));
+  box-shadow: 0 1.25rem 2.25rem -1.4rem color-mix(in srgb, var(--adwin-coral) 56%, transparent);
+}
+
+.adwin-shell .pcard > div:first-child {
+  background-color: var(--ui-bg-soft);
+}
+
+.adwin-shell .pcard .pcard-tile {
+  filter: drop-shadow(0 0.6rem 1.3rem #0005);
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 260ms ease;
+}
+
+.adwin-shell .pcard:hover .pcard-tile {
+  transform: scale(1.045) rotate(-1deg);
+  filter: drop-shadow(0 0.8rem 1.5rem #0007);
+}
+
+.adwin-shell .pcard-cart,
+.adwin-shell .prow-buy {
+  background-color: var(--adwin-coral);
+  color: var(--adwin-on-coral);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.adwin-shell .pcard-cart:hover,
+.adwin-shell .prow-buy:hover:not(:disabled) {
+  background-color: var(--adwin-coral-hover);
+  transform: translateY(-1px);
+}
+
+.adwin-shell .prow {
+  border: 1px solid var(--ui-border);
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--adwin-coral) 9%, transparent), transparent 38%),
+    var(--ui-bg-elevated);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.adwin-shell .prow:hover {
+  transform: translateX(2px);
+  border-color: color-mix(in srgb, var(--adwin-coral) 48%, var(--ui-border));
+}
+
+.adwin-shell .catalog-aside {
+  border: 1px solid var(--ui-border);
+  background:
+    radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--adwin-coral) 13%, transparent), transparent 50%),
+    var(--ui-bg-elevated);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.adwin-shell .catalog-rail button[aria-pressed='true'] {
+  background-color: var(--adwin-coral) !important;
+  color: var(--adwin-on-coral) !important;
+}
+
+.adwin-shell .catalog-search:focus {
+  border-color: var(--adwin-coral);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--adwin-coral) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adwin-shell :is(.pcard, .pcard-tile, .pcard-cart, .prow, .prow-buy) {
+    transition-duration: 0.01ms !important;
+  }
+
+  .adwin-shell :is(.pcard, .pcard-tile, .prow, .pcard-cart, .prow-buy):hover {
+    transform: none;
+  }
+}

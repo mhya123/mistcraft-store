@@ -9,6 +9,7 @@ import (
 	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
 	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
 	"github.com/dujiao-next/internal/shared/money"
+	"strings"
 )
 
 // computeProductChannelIntersection 计算多个商品允许支付渠道的交集
@@ -227,6 +228,9 @@ func (s *PaymentService) GetAvailableChannels(filter AvailablePaymentChannelFilt
 			"provider_type": channel.ProviderType, "channel_type": channel.ChannelType,
 			"interaction_mode": channel.InteractionMode, "min_amount": channel.MinAmount,
 			"max_amount": channel.MaxAmount, "hide_amount_out_range": channel.HideAmountOutRange,
+		}
+		if strings.EqualFold(strings.TrimSpace(channel.ProviderType), constants.PaymentProviderMistcraft) {
+			item["payment_methods"] = publicMistcraftPaymentMethods(channel.ConfigJSON)
 		}
 		if customerFeeEnabled {
 			item["fee_policy"] = constants.PaymentFeePolicyCustomerSurcharge

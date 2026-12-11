@@ -5,6 +5,9 @@ import { useNavConfig } from './useNavConfig'
 import { getImageUrl } from '../utils/image'
 import { getLocalizedText } from '../utils/resellerSiteConfig'
 
+const DEFAULT_BRAND_NAME = 'MistCraft'
+const DEFAULT_BRAND_LOGO = '/mistcraft-line.svg'
+
 /**
  * 站点页脚与品牌共享配置（classic Footer 与 atelier Layout 共用）。
  *
@@ -44,15 +47,21 @@ export const useFooterConfig = (options: UseFooterConfigOptions = {}) => {
 
   const brandSiteName = computed(() => {
     const siteName = config.value?.brand?.site_name
-    return typeof siteName === 'string' && siteName.trim() ? siteName.trim() : 'MistCraft'
+    return typeof siteName === 'string' && siteName.trim() ? siteName.trim() : DEFAULT_BRAND_NAME
   })
 
   const brandInitial = computed(() => Array.from(brandSiteName.value)[0]?.toUpperCase() || 'D')
 
   const brandLogo = computed(() => {
     const raw = String(config.value?.brand?.site_logo || '').trim()
-    return raw ? getImageUrl(raw) : ''
+    if (raw === DEFAULT_BRAND_LOGO) return DEFAULT_BRAND_LOGO
+    if (raw) return getImageUrl(raw)
+    return brandSiteName.value === DEFAULT_BRAND_NAME ? DEFAULT_BRAND_LOGO : ''
   })
+  // 内置横版 Logo 自带 MistCraft 字样；自定义 Logo 可能是纯图标，保留站点名。
+  const showBrandSiteName = computed(() =>
+    brandLogo.value !== DEFAULT_BRAND_LOGO || brandSiteName.value !== DEFAULT_BRAND_NAME
+  )
 
   const brandDescription = computed(() => {
     const desc = config.value?.brand?.site_description
@@ -105,6 +114,7 @@ export const useFooterConfig = (options: UseFooterConfigOptions = {}) => {
     brandSiteName,
     brandInitial,
     brandLogo,
+    showBrandSiteName,
     brandDescription,
     contact,
     hasContact,

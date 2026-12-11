@@ -1,4 +1,8 @@
 {
+  "adwin": {
+    "siteNavigation": "店铺导航",
+    "toggleTheme": "切换主题"
+  },
   "common": {
     "siteName": "MistCraft",
     "loading": "加载中...",

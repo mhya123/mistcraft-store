@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen pb-16 pt-[88px] text-foreground">
+  <div class="harmony-home min-h-screen pb-16 pt-[88px] text-foreground">
     <!-- 命令搜索中枢 + Bento 精选展位（真实 Banner / 真实公告动态） + 实时商品货架 -->
     <AtelierCatalog
       :layout="isListMode ? 'list' : 'grid'"

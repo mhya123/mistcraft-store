@@ -5,6 +5,7 @@ db
 uploads
 *.db
 *.log
+/mistcraft-dev.exe
 /dujiao-next-dev.exe
 .env
 .DS_Store

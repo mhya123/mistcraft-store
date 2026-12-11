@@ -59,16 +59,16 @@ const applyTheme = (newTheme: Theme) => {
 }
 
 /**
- * 站点配置加载后调用：用户手动选择过主题就尊重用户，否则使用站点默认主题。
+ * 依次使用用户选择、模板的固定默认主题、站点默认主题。
  * 未配置时回落到 light，与后台「默认主题」的默认值保持一致。
  * 同时缓存站点默认主题，下次首帧直接按它渲染，避免先渲染错误主题再切换造成的闪烁。
  */
-export const initTheme = (mode?: unknown) => {
+export const initTheme = (mode?: unknown, templateDefault?: Theme) => {
     if (mode === 'light' || mode === 'dark' || mode === 'system') {
         writeStorage(SITE_DEFAULT_KEY, mode)
     }
     if (getSavedTheme()) return
-    theme.value = resolveMode(mode)
+    theme.value = templateDefault ?? resolveMode(mode)
 }
 
 watch(theme, applyTheme, { immediate: true })

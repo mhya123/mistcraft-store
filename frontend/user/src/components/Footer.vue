@@ -9,15 +9,16 @@
             <img
               v-if="brandLogo"
               :src="brandLogo"
-              :alt="brandSiteName"
+              :alt="showBrandSiteName ? '' : brandSiteName"
               class="h-9 max-w-[180px] object-contain"
             />
             <div
               v-else
+              aria-hidden="true"
               class="w-8 h-8 bg-foreground rounded-lg flex items-center justify-center">
               <span class="text-background font-bold text-sm">{{ brandInitial }}</span>
             </div>
-            <h3 class="text-foreground text-xl font-bold tracking-tight">{{ brandSiteName }}</h3>
+            <h3 v-if="showBrandSiteName" class="text-foreground text-xl font-bold tracking-tight">{{ brandSiteName }}</h3>
           </div>
           <p class="text-sm leading-relaxed max-w-sm text-muted-foreground">
             {{ brandDescription || t('footer.description') }}
@@ -92,7 +93,7 @@
           <p>&copy; {{ currentYear }} {{ brandSiteName }}. {{ t('footer.rights') }}</p>
           <p class="flex items-center justify-center gap-1 md:justify-start">
             <a
-              href="https://github.com/dujiao-next"
+              href="https://github.com/mhya123/mistcraft-store"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="MistCraft on GitHub"
@@ -138,6 +139,7 @@ const {
   brandSiteName,
   brandInitial,
   brandLogo,
+  showBrandSiteName,
   brandDescription,
   quickLinks,
   footerLinks,

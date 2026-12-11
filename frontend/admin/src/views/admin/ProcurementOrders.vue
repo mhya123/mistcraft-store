@@ -447,39 +447,39 @@ onMounted(() => {
       </button>
       <button
         type="button"
-        class="rounded-xl border bg-amber-50/50 p-4 text-left transition-all hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-        :class="filters.status === 'pending' ? 'border-amber-400 ring-1 ring-amber-300' : 'border-amber-200'"
+        class="rounded-xl border bg-amber-50/50 p-4 text-left transition-all hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 dark:bg-amber-950/30 dark:focus-visible:ring-amber-700"
+        :class="filters.status === 'pending' ? 'border-amber-400 ring-1 ring-amber-300 dark:border-amber-500 dark:ring-amber-500/50' : 'border-amber-200 dark:border-amber-900'"
         @click="selectStatusFilter('pending')"
       >
-        <div class="text-xs font-medium text-amber-700">{{ t('procurement.stats.pending') }}</div>
-        <div class="mt-1 text-2xl font-bold text-amber-700">{{ stats.pending }}</div>
+        <div class="text-xs font-medium text-amber-700 dark:text-amber-300">{{ t('procurement.stats.pending') }}</div>
+        <div class="mt-1 text-2xl font-bold text-amber-700 dark:text-amber-300">{{ stats.pending }}</div>
       </button>
       <button
         type="button"
-        class="rounded-xl border bg-red-50/50 p-4 text-left transition-all hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
-        :class="filters.status === 'failed' ? 'border-red-400 ring-1 ring-red-300' : 'border-red-200'"
+        class="rounded-xl border bg-red-50/50 p-4 text-left transition-all hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300 dark:bg-red-950/30 dark:focus-visible:ring-red-700"
+        :class="filters.status === 'failed' ? 'border-red-400 ring-1 ring-red-300 dark:border-red-500 dark:ring-red-500/50' : 'border-red-200 dark:border-red-900'"
         @click="selectStatusFilter('failed')"
       >
-        <div class="text-xs font-medium text-red-700">{{ t('procurement.stats.failed') }}</div>
-        <div class="mt-1 text-2xl font-bold text-red-700">{{ stats.failed }}</div>
+        <div class="text-xs font-medium text-red-700 dark:text-red-300">{{ t('procurement.stats.failed') }}</div>
+        <div class="mt-1 text-2xl font-bold text-red-700 dark:text-red-300">{{ stats.failed }}</div>
       </button>
       <button
         type="button"
-        class="rounded-xl border bg-rose-50/50 p-4 text-left transition-all hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
-        :class="filters.status === 'rejected' ? 'border-rose-400 ring-1 ring-rose-300' : 'border-rose-200'"
+        class="rounded-xl border bg-rose-50/50 p-4 text-left transition-all hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 dark:bg-rose-950/30 dark:focus-visible:ring-rose-700"
+        :class="filters.status === 'rejected' ? 'border-rose-400 ring-1 ring-rose-300 dark:border-rose-500 dark:ring-rose-500/50' : 'border-rose-200 dark:border-rose-900'"
         @click="selectStatusFilter('rejected')"
       >
-        <div class="text-xs font-medium text-rose-700">{{ t('procurement.stats.rejected') }}</div>
-        <div class="mt-1 text-2xl font-bold text-rose-700">{{ stats.rejected }}</div>
+        <div class="text-xs font-medium text-rose-700 dark:text-rose-300">{{ t('procurement.stats.rejected') }}</div>
+        <div class="mt-1 text-2xl font-bold text-rose-700 dark:text-rose-300">{{ stats.rejected }}</div>
       </button>
       <button
         type="button"
-        class="rounded-xl border bg-emerald-50/50 p-4 text-left transition-all hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-        :class="filters.status === 'fulfilled' ? 'border-emerald-400 ring-1 ring-emerald-300' : 'border-emerald-200'"
+        class="rounded-xl border bg-emerald-50/50 p-4 text-left transition-all hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 dark:bg-emerald-950/30 dark:focus-visible:ring-emerald-700"
+        :class="filters.status === 'fulfilled' ? 'border-emerald-400 ring-1 ring-emerald-300 dark:border-emerald-500 dark:ring-emerald-500/50' : 'border-emerald-200 dark:border-emerald-900'"
         @click="selectStatusFilter('fulfilled')"
       >
-        <div class="text-xs font-medium text-emerald-700">{{ t('procurement.stats.fulfilled') }}</div>
-        <div class="mt-1 text-2xl font-bold text-emerald-700">{{ stats.fulfilled }}</div>
+        <div class="text-xs font-medium text-emerald-700 dark:text-emerald-300">{{ t('procurement.stats.fulfilled') }}</div>
+        <div class="mt-1 text-2xl font-bold text-emerald-700 dark:text-emerald-300">{{ stats.fulfilled }}</div>
       </button>
       <div
         class="cursor-default rounded-xl border border-border bg-muted/30 p-4"

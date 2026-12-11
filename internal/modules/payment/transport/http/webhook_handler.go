@@ -42,6 +42,10 @@ type PaymentWebhookService interface {
 	HandleDujiaoPayWebhook(input WebhookCallbackInput) (*paymentdomain.Payment, string, error)
 }
 
+type mistcraftPaymentWebhookService interface {
+	HandleMistcraftPaymentWebhook(input WebhookCallbackInput) (*paymentdomain.Payment, string, error)
+}
+
 // ExceptionAlerter 支付异常告警入队端口。
 type ExceptionAlerter interface {
 	EnqueuePaymentExceptionAlert(method, path, clientIP string, data jsonmap.JSON) error
@@ -162,6 +166,46 @@ func (h *WebhookHandler) StripeWebhook(c *gin.Context) {
 		return
 	}
 	respondWebhookSuccess(c, log, "stripe_webhook", query.ChannelID, eventType, payment)
+}
+
+// MistcraftPaymentWebhook Mistcraft-Payment webhook 回调。
+func (h *WebhookHandler) MistcraftPaymentWebhook(c *gin.Context) {
+	log := ginutil.RequestLog(c)
+	for _, header := range []string{"X-Event-Id", "X-Timestamp", "X-Signature"} {
+		if len(c.Request.Header.Values(header)) != 1 {
+			ginutil.RespondError(c, response.CodeBadRequest, "error.bad_request", nil)
+			return
+		}
+	}
+	body, err := readWebhookBody(c)
+	if err != nil {
+		log.Warnw("mistcraft_payment_webhook_body_read_failed", "error", err)
+		ginutil.RespondError(c, response.CodeBadRequest, "error.bad_request", err)
+		return
+	}
+	log.Infow("mistcraft_payment_webhook_received", "client_ip", c.ClientIP(), "body_size", len(body))
+	service, ok := h.webhooks.(mistcraftPaymentWebhookService)
+	if !ok {
+		ginutil.RespondError(c, response.CodeInternal, "error.payment_callback_failed", nil)
+		return
+	}
+	payment, eventType, err := service.HandleMistcraftPaymentWebhook(WebhookCallbackInput{
+		Headers: collectRequestHeaders(c),
+		Body:    body,
+		Context: c.Request.Context(),
+	})
+	if err != nil {
+		log.Warnw("mistcraft_payment_webhook_handle_failed", "event_type", eventType, "error", err)
+		h.enqueuePaymentExceptionAlert(c, jsonmap.JSON{
+			"alert_type":  "mistcraft_payment_webhook_handle_failed",
+			"alert_level": "error",
+			"message":     strings.TrimSpace(err.Error()),
+			"provider":    constants.PaymentProviderMistcraft,
+		})
+		respondPaymentCallbackError(c, err)
+		return
+	}
+	respondWebhookSuccess(c, log, "mistcraft_payment_webhook", 0, eventType, payment)
 }
 
 // DujiaoPayWebhook DujiaoPay webhook 回调。

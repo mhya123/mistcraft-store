@@ -1,0 +1,26 @@
+{
+  "name": {
+    "zh-CN": "Adwin",
+    "zh-TW": "Adwin",
+    "en-US": "Adwin"
+  },
+  "version": "1.0.0",
+  "author": "MistCraft",
+  "defaultTheme": "dark",
+  "layoutForFallback": true,
+  "preview": {
+    "description": {
+      "zh-CN": "深酒红与珊瑚色主题，采用双栏店铺首页与侧栏式个人中心，支持浅色模式。",
+      "zh-TW": "深酒紅與珊瑚色主題，採用雙欄店鋪首頁與側欄式個人中心，支援淺色模式。",
+      "en-US": "Burgundy and coral, with a split storefront hero, a sidebar-led account center, and a light mode."
+    },
+    "image": "preview/adwin.svg"
+  },
+  "regions": {
+    "storefront": { "layout": "layout/AdwinLayout.vue" },
+    "account": {
+      "layout": "layout/AdwinLayout.vue",
+      "resellerLayout": "layout/AdwinLayout.vue"
+    }
+  }
+}

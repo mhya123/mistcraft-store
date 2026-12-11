@@ -53,6 +53,7 @@ func RegisterAdminChannelRoutes(authorized gin.IRoutes, handler *AdminChannelHan
 		panic("payment admin channel routes: required dependency is nil")
 	}
 	authorized.POST("/payment-channels", handler.CreatePaymentChannel)
+	authorized.POST("/payment-channels/mistcraft-payment/methods", handler.ListMistcraftPaymentMethods)
 	authorized.GET("/payment-channels", handler.GetPaymentChannels)
 	authorized.GET("/payment-channels/:id", handler.GetPaymentChannel)
 	authorized.POST("/payment-channels/:id/wechatpay-public-key-test", handler.TestWechatPayPublicKey)
@@ -66,6 +67,7 @@ func RegisterWebhookRoutes(api gin.IRoutes, handler *WebhookHandler) {
 		panic("payment webhook routes: required dependency is nil")
 	}
 	api.POST("/payments/webhook/dujiaopay", handler.DujiaoPayWebhook)
+	api.POST("/payments/webhook/mistcraft-payment", handler.MistcraftPaymentWebhook)
 	api.POST("/payments/webhook/paypal", handler.PaypalWebhook)
 	api.POST("/payments/webhook/stripe", handler.StripeWebhook)
 }

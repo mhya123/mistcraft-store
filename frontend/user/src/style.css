@@ -4,6 +4,54 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/harmonyos-sans-sc-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/harmonyos-sans-sc-medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/harmonyos-sans-sc-bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans TC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/harmonyos-sans-tc-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans TC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/harmonyos-sans-tc-medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans TC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/harmonyos-sans-tc-bold.woff2") format("woff2");
+}
+
 /*
  * Theme tokens mapped to CSS variables.
  * Uses `inline` so utilities emit var(--ui-*) directly — dark mode
@@ -81,6 +129,8 @@
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+
+  --ui-home-font: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
 
   --ui-bg-page: #f5f5f7;
   --ui-bg-elevated: #ffffff;
@@ -160,6 +210,18 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:root:lang(zh-CN) {
+  --ui-home-font: "HarmonyOS Sans SC", "HarmonyOS Sans", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+:root:lang(zh-TW) {
+  --ui-home-font: "HarmonyOS Sans TC", "HarmonyOS Sans", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.harmony-home {
+  font-family: var(--ui-home-font);
 }
 
 .dark {

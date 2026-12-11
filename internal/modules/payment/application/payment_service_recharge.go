@@ -23,6 +23,7 @@ import (
 type CreateWalletRechargePaymentInput struct {
 	UserID        uint
 	ChannelID     uint
+	PaymentMethod string
 	Amount        money.Amount
 	Currency      string
 	Remark        string
@@ -68,6 +69,9 @@ func (s *PaymentService) CreateWalletRechargePayment(input CreateWalletRechargeP
 		return nil, ErrPaymentUpdateFailed
 	}
 	if err := validateWalletChannelEligibility(*channel, user); err != nil {
+		return nil, err
+	}
+	if err := validatePaymentMethodForChannel(channel, input.PaymentMethod); err != nil {
 		return nil, err
 	}
 
@@ -182,6 +186,7 @@ func (s *PaymentService) CreateWalletRechargePayment(input CreateWalletRechargeP
 	}
 	if err := s.applyProviderPayment(CreatePaymentInput{
 		ChannelID:        input.ChannelID,
+		PaymentMethod:    input.PaymentMethod,
 		ClientIP:         input.ClientIP,
 		Context:          input.Context,
 		ReturnBizType:    "recharge",

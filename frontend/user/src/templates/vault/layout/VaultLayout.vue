@@ -126,7 +126,7 @@
       <div class="mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-3.5 border-t px-6 pb-[30px] pt-[18px] text-[13.5px] text-muted-foreground">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>© {{ year }} {{ brandName }}</span>
-          <a href="https://github.com/dujiao-next" target="_blank" rel="noopener noreferrer" aria-label="MistCraft on GitHub" class="inline-flex items-center gap-1.5 hover:text-primary">
+          <a href="https://github.com/mhya123/mistcraft-store" target="_blank" rel="noopener noreferrer" aria-label="MistCraft on GitHub" class="inline-flex items-center gap-1.5 hover:text-primary">
             <Github class="h-[15px] w-[15px]" />
             <span>MistCraft</span>
           </a>
@@ -179,7 +179,7 @@ const year = new Date().getFullYear()
 const brandName = computed(() => String(appStore.config?.brand?.site_name || '').trim() || 'D&J Studio')
 const brandLogo = computed(() => {
   const raw = String(appStore.config?.brand?.site_logo || '').trim()
-  return raw ? getImageUrl(raw) : ''
+  return raw ? getImageUrl(raw) : '/mistcraft-line.svg'
 })
 const brandDescription = computed(() => {
   const desc = appStore.config?.brand?.site_description

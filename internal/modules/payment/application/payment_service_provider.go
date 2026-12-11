@@ -148,6 +148,9 @@ func (s *PaymentService) applyProviderPayment(input CreatePaymentInput, order *o
 	}
 	// order_user_key 是 tokenpay 必须的稳定用户标识符；其他 adapter 忽略此字段。
 	extra["order_user_key"] = resolveTokenPayOrderUserKey(order)
+	if selectedMethod := strings.TrimSpace(input.PaymentMethod); selectedMethod != "" {
+		extra["payment_method"] = selectedMethod
+	}
 
 	// P1.2c Task 3: 构造 return URL tracking marker。
 	// official provider 用 channelType 区分网关(paypal/alipay/wechat/stripe)，其他 provider 用 providerType。

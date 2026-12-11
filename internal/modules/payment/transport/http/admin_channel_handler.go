@@ -5,6 +5,7 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/dujiao-next/internal/constants"
 	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
 	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
 
@@ -21,10 +22,10 @@ import (
 const redactedPaymentConfigValue = "••••••••"
 
 var sensitivePaymentConfigKeys = map[string]struct{}{
+	"client_secret":        {},
 	"api_secret":           {},
 	"api_v3_key":           {},
 	"auth_token":           {},
-	"client_secret":        {},
 	"merchant_key":         {},
 	"merchant_private_key": {},
 	"merchant_token":       {},
@@ -52,6 +53,15 @@ type AdminChannelCatalog interface {
 	Update(channel *paymentdomain.PaymentChannel) error
 	Delete(id uint) error
 	TestChannelSecurity(ctx context.Context, id uint) (*paymentcontract.GatewaySecurityTestResult, error)
+}
+
+type mistcraftPaymentMethodCatalog interface {
+	ListMistcraftPaymentMethods(ctx context.Context, config map[string]interface{}) ([]paymentcontract.GatewayPaymentMethod, error)
+}
+
+type listMistcraftPaymentMethodsRequest struct {
+	ChannelID  uint                   `json:"channel_id"`
+	ConfigJSON map[string]interface{} `json:"config_json"`
 }
 
 // CreatePaymentChannelRequest 创建支付渠道请求
@@ -301,6 +311,50 @@ func (h *AdminChannelHandler) GetPaymentChannel(c *gin.Context) {
 	}
 
 	response.Success(c, redactPaymentChannel(channel))
+}
+
+// ListMistcraftPaymentMethods fetches the live remote method list for a new or saved channel.
+func (h *AdminChannelHandler) ListMistcraftPaymentMethods(c *gin.Context) {
+	var req listMistcraftPaymentMethodsRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		ginutil.RespondBindError(c, err)
+		return
+	}
+	config := req.ConfigJSON
+	if req.ChannelID > 0 {
+		channel, err := h.channels.GetChannel(req.ChannelID)
+		if err != nil {
+			if errors.Is(err, ErrPaymentChannelNotFound) {
+				ginutil.RespondError(c, response.CodeNotFound, "error.payment_channel_not_found", nil)
+				return
+			}
+			ginutil.RespondError(c, response.CodeInternal, "error.payment_channel_fetch_failed", err)
+			return
+		}
+		if !strings.EqualFold(strings.TrimSpace(channel.ProviderType), constants.PaymentProviderMistcraft) {
+			ginutil.RespondError(c, response.CodeBadRequest, "error.payment_provider_not_supported", nil)
+			return
+		}
+		config = map[string]interface{}(channel.ConfigJSON)
+	} else if len(config) == 0 {
+		ginutil.RespondError(c, response.CodeBadRequest, "error.payment_channel_config_invalid", nil)
+		return
+	}
+	lister, ok := h.channels.(mistcraftPaymentMethodCatalog)
+	if !ok {
+		ginutil.RespondError(c, response.CodeInternal, "error.payment_provider_not_supported", nil)
+		return
+	}
+	methods, err := lister.ListMistcraftPaymentMethods(c.Request.Context(), config)
+	if err != nil {
+		if errors.Is(err, ErrPaymentChannelConfigInvalid) || errors.Is(err, ErrPaymentProviderNotSupported) {
+			ginutil.RespondError(c, response.CodeBadRequest, "error.payment_channel_config_invalid", err)
+			return
+		}
+		ginutil.RespondError(c, response.CodeInternal, "error.payment_channel_fetch_failed", err)
+		return
+	}
+	response.Success(c, methods)
 }
 
 // TestWechatPayPublicKey 使用微信支付官方非交易接口测试已保存渠道的公钥验签配置。

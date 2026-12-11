@@ -1,0 +1,71 @@
+/* Keep the palette on the root so dialogs, menus and toasts teleported to body inherit it too. */
+html:has(.adwin-shell) {
+  color-scheme: light;
+  --ui-bg-page: #faf4f1;
+  --ui-bg-elevated: #fffaf8;
+  --ui-bg-soft: #f3e7e4;
+  --ui-bg-muted: #f7eeeb;
+  --ui-bg-overlay: #faf4f1e8;
+  --ui-bg-overlay-strong: #fffaf8f5;
+  --ui-text-primary: #302025;
+  --ui-text-secondary: #584148;
+  --ui-text-muted: #765d65;
+  --ui-border: #6b253626;
+  --ui-border-strong: #6b25364d;
+  --adwin-coral: #b3324d;
+  --adwin-coral-hover: #96213d;
+  --adwin-on-coral: #fff9f5;
+  --adwin-bloom: #d75a7042;
+  --ui-accent: var(--adwin-coral);
+  --ui-accent-hover: var(--adwin-coral-hover);
+  --ui-accent-soft: color-mix(in srgb, var(--adwin-coral) 12%, transparent);
+  --ui-text-on-accent: var(--adwin-on-coral);
+  --ui-focus-ring: color-mix(in srgb, var(--adwin-coral) 38%, transparent);
+  --ui-price-primary: var(--ui-text-primary);
+  --ui-price-promotion: var(--adwin-coral);
+  --ui-price-original: var(--ui-text-muted);
+  --ui-radius-sm: 0.5rem;
+  --ui-radius-md: 0.625rem;
+  --ui-radius-lg: 0.875rem;
+  --ui-radius-xl: 1.125rem;
+  --ui-shadow-soft: 0 8px 26px -14px #4d1f2840;
+  --ui-shadow-card: 0 22px 50px -30px #4d1f2850;
+  --adwin-frame: 80rem;
+  --adwin-gutter: clamp(1rem, 3vw, 2rem);
+}
+
+html.dark:has(.adwin-shell) {
+  color-scheme: dark;
+  --ui-bg-page: #110d10;
+  --ui-bg-elevated: #1b1318;
+  --ui-bg-soft: #26191f;
+  --ui-bg-muted: #20161b;
+  --ui-bg-overlay: #110d10eb;
+  --ui-bg-overlay-strong: #1b1318f5;
+  --ui-text-primary: #faf1eb;
+  --ui-text-secondary: #dac7ca;
+  --ui-text-muted: #b6a1a7;
+  --ui-border: #edacbd21;
+  --ui-border-strong: #edacbd43;
+  --adwin-coral: #f27780;
+  --adwin-coral-hover: #ff9a98;
+  --adwin-on-coral: #241013;
+  --adwin-bloom: #ad324f5e;
+  --ui-shadow-soft: 0 8px 26px -14px #0009;
+  --ui-shadow-card: 0 22px 50px -30px #000c;
+}
+
+html:has(.adwin-shell) :is(.pc-panels, .reseller-console, [role='dialog'], [role='alertdialog']) {
+  --ui-accent: var(--adwin-coral);
+  --ui-accent-hover: var(--adwin-coral-hover);
+  --ui-accent-soft: color-mix(in srgb, var(--adwin-coral) 12%, transparent);
+  --ui-text-on-accent: var(--adwin-on-coral);
+}
+
+html:has(.adwin-shell) body:not(.vault-tokens):not(.atelier-tokens)
+  :is(.pc-panels, .reseller-console, [role='dialog'], [role='alertdialog']) {
+  --ui-accent: var(--adwin-coral);
+  --ui-accent-hover: var(--adwin-coral-hover);
+  --ui-accent-soft: color-mix(in srgb, var(--adwin-coral) 12%, transparent);
+  --ui-text-on-accent: var(--adwin-on-coral);
+}

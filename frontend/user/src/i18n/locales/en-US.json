@@ -1,4 +1,8 @@
 {
+  "adwin": {
+    "siteNavigation": "Store navigation",
+    "toggleTheme": "Toggle color theme"
+  },
   "common": {
     "siteName": "MistCraft",
     "loading": "Loading...",

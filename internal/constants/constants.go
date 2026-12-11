@@ -65,6 +65,7 @@ const (
 	PaymentProviderOkpay     = "okpay"
 	PaymentProviderTokenpay  = "tokenpay"
 	PaymentProviderWallet    = "wallet"
+	PaymentProviderMistcraft = "mistcraft_payment"
 )
 
 // 支付渠道类型常量

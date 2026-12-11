@@ -2,6 +2,7 @@ package contract
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"github.com/dujiao-next/internal/shared/jsonmap"
@@ -81,6 +82,26 @@ type GatewayProvider interface {
 type GatewayCapturer interface {
 	GatewayProvider
 	QueryPayment(ctx context.Context, cfg jsonmap.JSON, providerRef string) (*GatewayQueryResult, error)
+}
+
+// GatewayPaymentMethodLister exposes remote methods for provider configuration UIs.
+type GatewayPaymentMethodLister interface {
+	GatewayProvider
+	ListPaymentMethods(ctx context.Context, cfg jsonmap.JSON) ([]GatewayPaymentMethod, error)
+}
+
+// GatewayPaymentMethod is a remote payment option exposed by a provider.
+type GatewayPaymentMethod struct {
+	ChannelID string `json:"channel_id"`
+	Name      string `json:"name"`
+	Provider  string `json:"provider"`
+	Method    string `json:"method"`
+}
+
+// GatewayPaymentMethodKey returns a stable key even when one method appears
+// on multiple remote channels.
+func GatewayPaymentMethodKey(channelID, method string) string {
+	return strings.TrimSpace(channelID) + ":" + strings.TrimSpace(method)
 }
 
 type GatewayWebhooker interface {

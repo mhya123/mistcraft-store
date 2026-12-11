@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" fill="none" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#261318"/>
+      <stop offset="1" stop-color="#100D10"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#DD9088"/>
+      <stop offset="1" stop-color="#BB6667"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#A74E55" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#A74E55" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="760" rx="30" fill="url(#bg)"/>
+  <ellipse cx="250" cy="20" fill="url(#glow)" rx="460" ry="310"/>
+  <path stroke="#E0A5AA" stroke-opacity=".12" d="M0 80h1200"/>
+  <rect x="56" y="28" width="36" height="36" rx="12" fill="#D7837F"/>
+  <path stroke="#281015" stroke-linecap="round" stroke-width="3" d="m67 46 7 7 11-15"/>
+  <rect x="109" y="37" width="123" height="9" rx="4.5" fill="#F8EDEA"/>
+  <g fill="#D6C1C4" font-family="Arial,sans-serif" font-size="13">
+    <text x="830" y="49">PRODUCTS</text><text x="925" y="49">BLOG</text><text x="986" y="49">ABOUT</text>
+  </g>
+  <rect x="56" y="124" width="700" height="360" rx="20" fill="#1B1318" stroke="#EDACBD" stroke-opacity=".13"/>
+  <text x="94" y="180" fill="#D7837F" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">STORE / YOUR BRAND</text>
+  <text x="94" y="248" fill="#FAF1EB" font-family="Arial,sans-serif" font-size="52" font-weight="700">A shop that feels</text>
+  <text x="94" y="310" fill="#FAF1EB" font-family="Arial,sans-serif" font-size="52" font-weight="700">like yours.</text>
+  <text x="94" y="348" fill="#B6A1A7" font-family="Arial,sans-serif" font-size="16">Your catalog, your brand, your language.</text>
+  <rect x="94" y="387" width="157" height="48" rx="10" fill="url(#coral)"/>
+  <text x="121" y="416" fill="#281015" font-family="Arial,sans-serif" font-size="14" font-weight="700">Explore products</text>
+  <rect x="780" y="124" width="364" height="360" rx="20" fill="#1B1318" stroke="#EDACBD" stroke-opacity=".13"/>
+  <text x="812" y="166" fill="#FAF1EB" font-family="Arial,sans-serif" font-size="18" font-weight="700">Latest updates</text>
+  <rect x="812" y="190" width="300" height="144" rx="12" fill="#26191F"/>
+  <rect x="832" y="211" width="70" height="8" rx="4" fill="#D7837F"/>
+  <rect x="832" y="238" width="227" height="11" rx="5" fill="#F8EDEA"/>
+  <rect x="832" y="260" width="188" height="8" rx="4" fill="#8D747B"/>
+  <rect x="832" y="275" width="208" height="8" rx="4" fill="#8D747B"/>
+  <g fill="#F8EDEA">
+    <text x="57" y="559" font-family="Arial,sans-serif" font-size="24" font-weight="700">Handpicked for you</text>
+    <text x="57" y="585" fill="#B6A1A7" font-family="Arial,sans-serif" font-size="13">Thoughtful details meet a calmer shopping experience.</text>
+  </g>
+  <g>
+    <rect x="56" y="612" width="260" height="104" rx="16" fill="#1B1318" stroke="#EDACBD" stroke-opacity=".13"/>
+    <rect x="332" y="612" width="260" height="104" rx="16" fill="#1B1318" stroke="#EDACBD" stroke-opacity=".13"/>
+    <rect x="608" y="612" width="260" height="104" rx="16" fill="#1B1318" stroke="#EDACBD" stroke-opacity=".13"/>
+    <rect x="884" y="612" width="260" height="104" rx="16" fill="#1B1318" stroke="#EDACBD" stroke-opacity=".13"/>
+    <g fill="#D7837F"><circle cx="83" cy="640" r="5"/><circle cx="359" cy="640" r="5"/><circle cx="635" cy="640" r="5"/><circle cx="911" cy="640" r="5"/></g>
+    <g fill="#FAF1EB">
+      <rect x="77" y="660" width="160" height="9" rx="4.5"/><rect x="353" y="660" width="160" height="9" rx="4.5"/>
+      <rect x="629" y="660" width="160" height="9" rx="4.5"/><rect x="905" y="660" width="160" height="9" rx="4.5"/>
+    </g>
+  </g>
+</svg>

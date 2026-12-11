@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="harmony-home">
     <!-- 站长配置的横幅轮播（两种模式共用，顶部展示） -->
     <VaultBannerHero />
 

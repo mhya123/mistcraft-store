@@ -174,7 +174,8 @@ func (a paymentAdapter) FilterWalletEligibleChannels(channels []paymentdomain.Pa
 func (a paymentAdapter) CreatePayment(input channeltransport.CreatePaymentInput) (*channeltransport.CreatePaymentResult, error) {
 	result, err := a.payments.CreatePayment(paymentapp.CreatePaymentInput{
 		OrderID: input.OrderID, ChannelID: input.ChannelID, UseBalance: input.UseBalance,
-		ClientIP: input.ClientIP, Context: input.Context,
+		PaymentMethod: input.PaymentMethod,
+		ClientIP:      input.ClientIP, Context: input.Context,
 	})
 	if err != nil {
 		return nil, mapError(err)

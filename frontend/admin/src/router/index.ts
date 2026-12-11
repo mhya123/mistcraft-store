@@ -203,6 +203,12 @@ const routes = [
         meta: { permission: 'GET:/admin/settings/notification-center' },
       },
       {
+        path: 'settings/themes',
+        name: 'theme-templates',
+        component: () => import('@/views/admin/ThemeTemplates.vue'),
+        meta: { permission: 'GET:/admin/settings' },
+      },
+      {
         path: 'security',
         name: 'security',
         component: () => import('@/views/admin/Security.vue'),

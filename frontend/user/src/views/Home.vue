@@ -92,16 +92,8 @@
       </div>
     </section>
 
-    <ProductCatalog
-      class="pb-14"
-      :class="showHeroSection ? 'pt-5 lg:pt-6' : 'pt-24'"
-      :layout="isListMode ? 'list' : 'grid'"
-      @category-name="seoCategoryName = $event"
-    />
-
-
     <!-- 大屏且有 banner 时最新动态已并入 hero 右侧，这里只给小屏 / 无 banner 时兜底 -->
-    <div v-if="latestSectionVisible" :class="showNewsPanel && 'lg:hidden'">
+    <div v-if="latestSectionVisible" :class="showHeroSection && showNewsPanel && 'lg:hidden'">
     <hr class="theme-section-divider mx-4 md:mx-auto md:max-w-6xl" />
 
     <section class="relative z-10 py-12">
@@ -136,6 +128,13 @@
       </div>
     </section>
     </div>
+
+    <ProductCatalog
+      class="pb-14"
+      :class="showHeroSection ? 'pt-5 lg:pt-6' : 'pt-24'"
+      :layout="isListMode ? 'list' : 'grid'"
+      @category-name="seoCategoryName = $event"
+    />
 
     <AnnouncementModal
       v-if="activeAnnouncement"

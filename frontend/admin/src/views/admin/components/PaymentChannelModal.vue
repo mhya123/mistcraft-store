@@ -190,6 +190,16 @@ const dujiaopayConfig = reactive({
   cancel_url: '',
 })
 
+const mistcraftConfig = reactive({
+  api_base_url: '',
+  client_id: '',
+  client_secret: '',
+  application_id: '',
+  webhook_secret: '',
+  payment_methods: [] as Array<{ channel_id: string; method: string; name: string; icon: string; sort_order: number; enabled: boolean }>,
+})
+const mistcraftMethodsLoading = ref(false)
+
 const epayChannelOptions = [
   { value: 'wechat', label: 'admin.paymentChannels.channelTypes.wechat' },
   { value: 'alipay', label: 'admin.paymentChannels.channelTypes.alipay' },
@@ -258,6 +268,9 @@ const formChannelOptions = computed(() => {
 })
 
 const interactionModeOptions = computed(() => {
+  if (form.provider_type === 'mistcraft_payment') {
+    return [{ value: 'redirect', label: 'admin.paymentChannels.interactionModes.redirect' }]
+  }
   if (form.provider_type === 'epay') {
     return [
       { value: 'qr', label: 'admin.paymentChannels.interactionModes.qr' },
@@ -463,6 +476,15 @@ const resetDujiaoPayConfig = () => {
   dujiaopayConfig.cancel_url = 'https://yourdomain.com/pay'
 }
 
+const resetMistcraftConfig = () => {
+  mistcraftConfig.api_base_url = ''
+  mistcraftConfig.client_id = ''
+  mistcraftConfig.client_secret = ''
+  mistcraftConfig.application_id = ''
+  mistcraftConfig.webhook_secret = ''
+  mistcraftConfig.payment_methods = []
+}
+
 const resetAllConfigs = () => {
   resetEpayConfig()
   resetPaypalConfig()
@@ -474,6 +496,7 @@ const resetAllConfigs = () => {
   resetTokenpayConfig()
   resetOkpayConfig()
   resetDujiaoPayConfig()
+  resetMistcraftConfig()
 }
 
 // --- Apply functions ---
@@ -609,6 +632,62 @@ const applyDujiaoPayConfig = (raw: Record<string, unknown>) => {
   dujiaopayConfig.fiat_currency = String(raw.fiat_currency || 'CNY').toUpperCase()
   dujiaopayConfig.success_url = String(raw.success_url || '')
   dujiaopayConfig.cancel_url = String(raw.cancel_url || '')
+}
+
+const applyMistcraftConfig = (raw: Record<string, unknown>) => {
+  mistcraftConfig.api_base_url = String(raw.api_base_url || '')
+  mistcraftConfig.client_id = String(raw.client_id || '')
+  mistcraftConfig.client_secret = String(raw.client_secret || '')
+  mistcraftConfig.application_id = String(raw.application_id || '')
+  mistcraftConfig.webhook_secret = String(raw.webhook_secret || '')
+  mistcraftConfig.payment_methods = Array.isArray(raw.payment_methods)
+    ? raw.payment_methods.map((item: any, index: number) => ({
+        channel_id: String(item?.channel_id || ''),
+        method: String(item?.method || ''),
+        name: String(item?.name || item?.method || ''),
+        icon: String(item?.icon || ''),
+        sort_order: Number.isFinite(Number(item?.sort_order)) ? Number(item.sort_order) : index + 1,
+        enabled: Boolean(item?.enabled),
+      }))
+    : []
+}
+
+const buildMistcraftConfig = () => ({
+  api_base_url: String(mistcraftConfig.api_base_url || '').trim(),
+  client_id: String(mistcraftConfig.client_id || '').trim(),
+  client_secret: String(mistcraftConfig.client_secret || '').trim(),
+  application_id: String(mistcraftConfig.application_id || '').trim(),
+  webhook_secret: String(mistcraftConfig.webhook_secret || '').trim(),
+  payment_methods: mistcraftConfig.payment_methods.map((item) => ({ ...item })),
+})
+
+const fetchMistcraftMethods = async () => {
+  mistcraftMethodsLoading.value = true
+  try {
+    const current = props.channelId ? null : buildMistcraftConfig()
+    const response = await adminAPI.getMistcraftPaymentMethods({
+      ...(props.channelId ? { channel_id: props.channelId } : { config_json: current || {} }),
+    })
+    const remoteMethods = Array.isArray(response.data.data) ? response.data.data : []
+    const saved = new Map(mistcraftConfig.payment_methods.map((item) => [`${item.channel_id}:${item.method}`, item]))
+    mistcraftConfig.payment_methods = remoteMethods.map((item: any, index: number) => {
+      const channelId = String(item.channel_id || '')
+      const method = String(item.method || '')
+      const previous = saved.get(`${channelId}:${method}`)
+      return {
+        channel_id: channelId,
+        method,
+        name: previous?.name || String(item.name || method),
+        icon: previous?.icon || '',
+        sort_order: previous?.sort_order ?? index + 1,
+        enabled: previous?.enabled ?? false,
+      }
+    })
+  } catch (err: any) {
+    error.value = err?.message || t('admin.paymentChannels.modal.mistcraft.fetchFailed')
+  } finally {
+    mistcraftMethodsLoading.value = false
+  }
 }
 
 // --- Build functions ---
@@ -894,6 +973,9 @@ watch(
       }
     } else if (value === 'tokenpay') {
       form.channel_type = 'usdt'
+    } else if (value === 'mistcraft_payment') {
+      form.channel_type = 'mistcraft_payment'
+      form.interaction_mode = 'redirect'
     }
     const allowedInteractionModes = interactionModeOptions.value.map((item) => item.value)
     if (!allowedInteractionModes.includes(form.interaction_mode)) {
@@ -1059,6 +1141,7 @@ watch(
           applyTokenpayConfig(channel.config_json)
           applyOkpayConfig(channel.config_json)
           applyDujiaoPayConfig(channel.config_json)
+          applyMistcraftConfig(channel.config_json)
           if (channel.provider_type === 'okpay' && !String(form.channel_type || '').trim()) {
             form.channel_type = resolveOkpayChannelTypeFromConfig(channel.config_json)
           }
@@ -1196,6 +1279,11 @@ const handleSubmit = async () => {
       ...configJson,
       ...buildDujiaoPayConfig(),
     }
+  } else if (form.provider_type === 'mistcraft_payment') {
+    configJson = {
+      ...configJson,
+      ...buildMistcraftConfig(),
+    }
   }
 
   // 专用表单构建器可能会重写同名字段；高级 JSON 中的显式 null
@@ -1270,6 +1358,7 @@ const closeModal = () => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="official">{{ t('admin.paymentChannels.providerTypes.official') }}</SelectItem>
+                <SelectItem value="mistcraft_payment">{{ t('admin.paymentChannels.providerTypes.mistcraft') }}</SelectItem>
                 <SelectItem value="dujiaopay">
                   <span class="flex w-full items-center justify-between gap-2">
                     <span>{{ t('admin.paymentChannels.providerTypes.dujiaopay') }}</span>
@@ -1286,7 +1375,7 @@ const closeModal = () => {
               </SelectContent>
             </Select>
           </div>
-          <div v-if="form.provider_type !== 'tokenpay' && form.provider_type !== 'bepusdt' && form.provider_type !== 'epusdt' && form.provider_type !== 'dujiaopay'" class="min-w-0">
+          <div v-if="form.provider_type !== 'tokenpay' && form.provider_type !== 'bepusdt' && form.provider_type !== 'epusdt' && form.provider_type !== 'dujiaopay' && form.provider_type !== 'mistcraft_payment'" class="min-w-0">
             <label class="block text-xs font-medium text-muted-foreground mb-1.5">{{ t('admin.paymentChannels.modal.channelType') }}</label>
             <Select v-model="form.channel_type">
               <SelectTrigger class="h-9 w-full">
@@ -1901,6 +1990,60 @@ const closeModal = () => {
             </div>
           </div>
           <div class="mt-3 text-xs text-muted-foreground">{{ t('admin.paymentChannels.modal.dujiaopayHint') }}</div>
+        </div>
+
+        <div v-if="form.provider_type === 'mistcraft_payment'" class="min-w-0 rounded-xl border border-border bg-muted/20 p-4 overflow-hidden">
+          <div class="mb-3 text-sm font-semibold text-foreground">{{ t('admin.paymentChannels.modal.mistcraft.section') }}</div>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 [&>*]:min-w-0">
+            <div class="min-w-0 md:col-span-2">
+              <label class="mb-1.5 block text-xs font-medium text-muted-foreground">{{ t('admin.paymentChannels.modal.mistcraft.apiBaseUrl') }}</label>
+              <Input v-model="mistcraftConfig.api_base_url" placeholder="https://pay-api.example.com" />
+            </div>
+            <div class="min-w-0">
+              <label class="mb-1.5 block text-xs font-medium text-muted-foreground">{{ t('admin.paymentChannels.modal.mistcraft.clientId') }}</label>
+              <Input v-model="mistcraftConfig.client_id" autocomplete="off" />
+            </div>
+            <div class="min-w-0">
+              <label class="mb-1.5 block text-xs font-medium text-muted-foreground">{{ t('admin.paymentChannels.modal.mistcraft.applicationId') }}</label>
+              <Input v-model="mistcraftConfig.application_id" autocomplete="off" />
+            </div>
+            <div class="min-w-0">
+              <label class="mb-1.5 block text-xs font-medium text-muted-foreground">{{ t('admin.paymentChannels.modal.mistcraft.clientSecret') }}</label>
+              <Input v-model="mistcraftConfig.client_secret" type="password" autocomplete="new-password" />
+            </div>
+            <div class="min-w-0">
+              <label class="mb-1.5 block text-xs font-medium text-muted-foreground">{{ t('admin.paymentChannels.modal.mistcraft.webhookSecret') }}</label>
+              <Input v-model="mistcraftConfig.webhook_secret" type="password" autocomplete="new-password" />
+            </div>
+            <div class="flex items-end md:col-span-2">
+              <Button type="button" variant="outline" :disabled="mistcraftMethodsLoading" @click="fetchMistcraftMethods">
+                {{ mistcraftMethodsLoading ? t('admin.paymentChannels.modal.mistcraft.loading') : t('admin.paymentChannels.modal.mistcraft.fetch') }}
+              </Button>
+            </div>
+            <div v-if="mistcraftConfig.payment_methods.length" class="space-y-3 md:col-span-2">
+              <div v-for="method in mistcraftConfig.payment_methods" :key="`${method.channel_id}:${method.method}`" class="grid grid-cols-1 gap-3 rounded-lg border border-border bg-background p-3 md:grid-cols-[auto_1fr_1fr_100px_auto] md:items-end">
+                <div class="flex items-center gap-2 pb-2 md:pb-0">
+                  <Switch v-model="method.enabled" />
+                  <span class="text-xs text-muted-foreground">{{ method.method }}</span>
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs text-muted-foreground">{{ t('admin.paymentChannels.modal.mistcraft.displayName') }}</label>
+                  <Input v-model="method.name" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs text-muted-foreground">{{ t('admin.paymentChannels.modal.mistcraft.icon') }}</label>
+                  <Input v-model="method.icon" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs text-muted-foreground">{{ t('admin.paymentChannels.modal.mistcraft.sortOrder') }}</label>
+                  <Input v-model.number="method.sort_order" type="number" />
+                </div>
+                <span class="text-[11px] text-muted-foreground">{{ method.channel_id }}</span>
+              </div>
+            </div>
+            <p v-else class="text-xs text-muted-foreground md:col-span-2">{{ t('admin.paymentChannels.modal.mistcraft.empty') }}</p>
+          </div>
+          <p class="mt-3 text-xs text-muted-foreground">{{ t('admin.paymentChannels.modal.mistcraft.hint') }}</p>
         </div>
 
         <div>

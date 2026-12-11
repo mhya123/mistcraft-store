@@ -47,6 +47,7 @@ import {
   BadgeDollarSign,
   Bell,
   ImageIcon,
+  Sparkles,
 } from 'lucide-vue-next'
 import { Menu } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
@@ -522,6 +523,12 @@ const navGroups = computed<NavGroup[]>(() => {
           permission: 'GET:/admin/settings',
         },
         {
+          label: t('admin.navItems.themeTemplates'),
+          to: '/settings/themes',
+          icon: Sparkles,
+          permission: 'GET:/admin/settings',
+        },
+        {
           label: t('admin.navItems.notificationCenter'),
           to: '/settings/notifications',
           icon: Bell,
@@ -759,24 +766,32 @@ onBeforeUnmount(() => {
     <div class="flex min-h-screen">
       <!-- Desktop sidebar -->
       <aside
-        class="hidden md:flex border-r border-border bg-card flex-col sticky top-0 h-screen overflow-y-auto transition-all duration-300"
+        class="hidden md:flex border-r border-border bg-card flex-col sticky top-0 h-screen transition-all duration-300"
         :class="sidebarCollapsed ? 'w-16' : 'w-64'"
       >
         <div class="py-6" :class="sidebarCollapsed ? 'px-2' : 'px-6'">
-          <div v-if="!sidebarCollapsed" class="text-xl font-semibold tracking-tight">
-            {{ t('admin.brand') }}
+          <div v-if="!sidebarCollapsed" class="flex flex-col gap-2">
+            <img src="/mistcraft-line.svg" alt="MistCraft" class="h-9 max-w-full object-contain object-left" />
+            <span class="sr-only">{{ t('admin.brand') }}</span>
           </div>
           <div v-if="!sidebarCollapsed" class="text-xs text-muted-foreground mt-1">{{ t('admin.layout.controlRoom') }}</div>
-          <div v-if="sidebarCollapsed" class="text-lg font-semibold tracking-tight text-center">D&J</div>
+          <div v-if="sidebarCollapsed" class="flex justify-center">
+            <img src="/dj.svg" alt="MistCraft" class="h-8 w-8 object-contain" />
+          </div>
         </div>
         <div v-if="!sidebarCollapsed" class="px-3 pb-2">
-          <Input
-            v-model="navSearch"
-            class="h-8 text-xs"
-            :placeholder="t('admin.navSearch.placeholder')"
-          />
+          <form role="search" autocomplete="off" @submit.prevent>
+            <Input
+              v-model="navSearch"
+              type="search"
+              name="admin-navigation-filter-desktop"
+              autocomplete="off"
+              class="h-8 text-xs"
+              :placeholder="t('admin.navSearch.placeholder')"
+            />
+          </form>
         </div>
-        <nav class="pb-3 space-y-2 flex-1 overflow-y-auto" :class="sidebarCollapsed ? 'px-1.5' : 'px-3'">
+        <nav class="admin-sidebar-nav min-h-0 pb-3 space-y-2 flex-1 overflow-y-auto" :class="sidebarCollapsed ? 'px-1.5' : 'px-3'">
           <!-- Expanded mode -->
           <template v-if="!sidebarCollapsed">
             <RouterLink
@@ -810,18 +825,22 @@ onBeforeUnmount(() => {
                   class="h-4 w-4 shrink-0 text-muted-foreground"
                 />
               </button>
-              <div v-show="isGroupExpanded(group.id)" class="space-y-1 pl-9">
-                <RouterLink
-                  v-for="item in group.items"
-                  :key="`${group.id}-${item.to}`"
-                  :to="item.to"
-                  class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors"
-                  :class="isItemActive(item.to) ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'"
-                >
-                  <component v-if="item.icon" :is="item.icon" class="h-3.5 w-3.5 shrink-0" />
-                  <span class="truncate">{{ item.label }}</span>
-                </RouterLink>
-              </div>
+              <Transition name="nav-submenu">
+                <div v-show="isGroupExpanded(group.id)" class="nav-submenu">
+                  <div class="nav-submenu-inner space-y-1 pl-9">
+                    <RouterLink
+                      v-for="item in group.items"
+                      :key="`${group.id}-${item.to}`"
+                      :to="item.to"
+                      class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors"
+                      :class="isItemActive(item.to) ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'"
+                    >
+                      <component v-if="item.icon" :is="item.icon" class="h-3.5 w-3.5 shrink-0" />
+                      <span class="truncate">{{ item.label }}</span>
+                    </RouterLink>
+                  </div>
+                </div>
+              </Transition>
             </div>
           </template>
           <!-- Collapsed mode: icon-only -->
@@ -854,7 +873,7 @@ onBeforeUnmount(() => {
           <div v-if="!sidebarCollapsed" class="px-6 py-3 text-[11px] text-muted-foreground space-y-1">
             <p>© {{ new Date().getFullYear() }} MistCraft <span v-if="appVersion" class="text-muted-foreground/70">{{ appVersion }}</span></p>
             <a
-              href="https://github.com/dujiao-next"
+              href="https://github.com/mhya123/mistcraft-store"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1 underline-offset-2 hover:underline"
@@ -862,7 +881,7 @@ onBeforeUnmount(() => {
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 .5C5.648.5.5 5.648.5 12c0 5.084 3.292 9.4 7.86 10.922.575.106.784-.25.784-.556 0-.273-.01-1-.016-1.962-3.197.694-3.872-1.54-3.872-1.54-.522-1.326-1.274-1.678-1.274-1.678-1.042-.713.079-.699.079-.699 1.152.081 1.758 1.183 1.758 1.183 1.024 1.755 2.688 1.248 3.343.954.104-.742.401-1.248.73-1.535-2.552-.29-5.236-1.276-5.236-5.678 0-1.254.448-2.28 1.182-3.084-.118-.29-.512-1.457.112-3.04 0 0 .964-.308 3.158 1.178a10.98 10.98 0 0 1 2.876-.387c.976.004 1.96.132 2.878.387 2.192-1.486 3.154-1.178 3.154-1.178.626 1.583.232 2.75.114 3.04.736.804 1.18 1.83 1.18 3.084 0 4.413-2.688 5.384-5.248 5.668.412.354.78 1.052.78 2.12 0 1.53-.014 2.764-.014 3.14 0 .31.206.668.79.554C20.212 21.396 23.5 17.083 23.5 12 23.5 5.648 18.352.5 12 .5Z" />
               </svg>
-              <span>https://github.com/dujiao-next</span>
+              <span>GitHub</span>
             </a>
           </div>
           <button
@@ -888,13 +907,18 @@ onBeforeUnmount(() => {
             <div class="text-xs text-muted-foreground mt-1">{{ t('admin.layout.controlRoom') }}</div>
           </div>
           <div class="px-3 pb-2">
-            <Input
-              v-model="navSearch"
-              class="h-8 text-xs"
-              :placeholder="t('admin.navSearch.placeholder')"
-            />
+            <form role="search" autocomplete="off" @submit.prevent>
+              <Input
+                v-model="navSearch"
+                type="search"
+                name="admin-navigation-filter-mobile"
+                autocomplete="off"
+                class="h-8 text-xs"
+                :placeholder="t('admin.navSearch.placeholder')"
+              />
+            </form>
           </div>
-          <nav class="px-3 pb-3 space-y-2 flex-1 overflow-y-auto">
+          <nav class="admin-sidebar-nav min-h-0 px-3 pb-3 space-y-2 flex-1 overflow-y-auto">
             <RouterLink
               v-if="showDashboardNav"
               to="/"
@@ -926,18 +950,22 @@ onBeforeUnmount(() => {
                   class="h-4 w-4 shrink-0 text-muted-foreground"
                 />
               </button>
-              <div v-show="isGroupExpanded(group.id)" class="space-y-1 pl-9">
-                <RouterLink
-                  v-for="item in group.items"
-                  :key="`mobile-${group.id}-${item.to}`"
-                  :to="item.to"
-                  class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors"
-                  :class="isItemActive(item.to) ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'"
-                >
-                  <component v-if="item.icon" :is="item.icon" class="h-3.5 w-3.5 shrink-0" />
-                  <span class="truncate">{{ item.label }}</span>
-                </RouterLink>
-              </div>
+              <Transition name="nav-submenu">
+                <div v-show="isGroupExpanded(group.id)" class="nav-submenu">
+                  <div class="nav-submenu-inner space-y-1 pl-9">
+                    <RouterLink
+                      v-for="item in group.items"
+                      :key="`mobile-${group.id}-${item.to}`"
+                      :to="item.to"
+                      class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors"
+                      :class="isItemActive(item.to) ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'"
+                    >
+                      <component v-if="item.icon" :is="item.icon" class="h-3.5 w-3.5 shrink-0" />
+                      <span class="truncate">{{ item.label }}</span>
+                    </RouterLink>
+                  </div>
+                </div>
+              </Transition>
             </div>
           </nav>
           <div class="px-6 py-4 border-t border-border text-[11px] text-muted-foreground space-y-1">
@@ -1012,3 +1040,56 @@ onBeforeUnmount(() => {
     <SystemUpdateDialog v-model:open="updateCheckOpen" />
   </div>
 </template>
+
+<style scoped>
+.nav-submenu {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    grid-template-rows 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 160ms ease,
+    transform 220ms ease;
+}
+
+.nav-submenu-enter-from,
+.nav-submenu-leave-to {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.nav-submenu-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.admin-sidebar-nav {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+}
+
+.admin-sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-sidebar-nav::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: hsl(var(--muted-foreground) / 0.35);
+}
+
+.admin-sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-submenu {
+    transition: none;
+  }
+}
+</style>

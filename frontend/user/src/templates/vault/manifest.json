@@ -1,0 +1,16 @@
+{
+  "name": { "zh-CN": "数字保险库", "zh-TW": "數位保險庫", "en-US": "Digital Vault" },
+  "version": "1.0.0",
+  "author": "MistCraft",
+  "preview": {
+    "description": {
+      "zh-CN": "靛蓝暗色科技风，圆体排版，突出数字礼券质感。",
+      "zh-TW": "靛藍暗色科技風，圓體排版，突顯數位禮券質感。",
+      "en-US": "A dark indigo storefront with rounded type and a digital voucher aesthetic."
+    }
+  },
+  "regions": {
+    "storefront": { "layout": "layout/VaultLayout.vue", "productListView": "Home" },
+    "account": { "layout": "layout/VaultLayout.vue" }
+  }
+}

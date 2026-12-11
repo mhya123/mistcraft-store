@@ -14,20 +14,28 @@ import (
 	"github.com/dujiao-next/internal/version"
 )
 
-// TestSelectAssets 用 v1.3.1 发行版的真实附件清单验证选择逻辑：
-// 里面同时存在 dujiao-all_* 归档，且校验和文件名带项目名与版本号前缀。
+// TestSelectAssets 验证优先选择 MistCraft 附件，并忽略其它项目及旧名附件。
 func TestSelectAssets(t *testing.T) {
 	suffix := PlatformAssetSuffix()
+	wantArchiveURL := ""
 	assets := []version.Asset{
 		{Name: "dujiao-all_v1.3.1_Linux_arm64.tar.gz", DownloadURL: "https://github.com/all-arm"},
 		{Name: "dujiao-all_v1.3.1_Linux_x86_64.tar.gz", DownloadURL: "https://github.com/all-x86"},
-		{Name: "dujiao-next_1.3.1_checksums.txt", DownloadURL: "https://github.com/sums"},
-		{Name: "dujiao-next_v1.3.1_Darwin_arm64.tar.gz", DownloadURL: "https://github.com/darwin-arm"},
-		{Name: "dujiao-next_v1.3.1_Darwin_x86_64.tar.gz", DownloadURL: "https://github.com/darwin-x86"},
-		{Name: "dujiao-next_v1.3.1_Linux_arm64.tar.gz", DownloadURL: "https://github.com/linux-arm"},
-		{Name: "dujiao-next_v1.3.1_Linux_x86_64.tar.gz", DownloadURL: "https://github.com/linux-x86"},
-		{Name: "dujiao-next_v1.3.1_Windows_arm64.zip", DownloadURL: "https://github.com/win-arm"},
-		{Name: "dujiao-next_v1.3.1_Windows_x86_64.zip", DownloadURL: "https://github.com/win-x86"},
+		{Name: "MistCraft_1.3.1_checksums.txt", DownloadURL: "https://github.com/mistcraft-sums"},
+		{Name: "MistCraft_v1.3.1_Darwin_arm64.tar.gz", DownloadURL: "https://github.com/darwin-arm"},
+		{Name: "MistCraft_v1.3.1_Darwin_x86_64.tar.gz", DownloadURL: "https://github.com/darwin-x86"},
+		{Name: "MistCraft_v1.3.1_Linux_arm64.tar.gz", DownloadURL: "https://github.com/linux-arm"},
+		{Name: "MistCraft_v1.3.1_Linux_x86_64.tar.gz", DownloadURL: "https://github.com/linux-x86"},
+		{Name: "MistCraft_v1.3.1_Windows_arm64.zip", DownloadURL: "https://github.com/win-arm"},
+		{Name: "MistCraft_v1.3.1_Windows_x86_64.zip", DownloadURL: "https://github.com/win-x86"},
+		{Name: "dujiao-next_1.3.1_checksums.txt", DownloadURL: "https://github.com/legacy-sums"},
+		{Name: "dujiao-next_v1.3.1_Linux_x86_64.tar.gz", DownloadURL: "https://github.com/legacy-linux-x86"},
+	}
+	for _, asset := range assets {
+		if strings.HasPrefix(asset.Name, archivePrefix) && strings.HasSuffix(asset.Name, suffix) {
+			wantArchiveURL = asset.DownloadURL
+			break
+		}
 	}
 
 	archiveURL, checksumURL, assetName, err := selectAssets(assets)
@@ -37,15 +45,32 @@ func TestSelectAssets(t *testing.T) {
 	if !strings.HasSuffix(assetName, suffix) {
 		t.Errorf("picked asset %q does not match platform suffix %q", assetName, suffix)
 	}
-	// dujiao-all_* 的平台后缀与 dujiao-next_* 完全相同，绝不能选中
+	// 即使旧名和其它项目拥有相同的平台后缀，也必须选择新品牌附件。
 	if !strings.HasPrefix(assetName, archivePrefix) {
 		t.Errorf("picked asset %q is not a %s archive", assetName, archivePrefix)
 	}
-	if archiveURL == "" {
-		t.Error("archive url is empty")
+	if archiveURL != wantArchiveURL {
+		t.Errorf("archive url = %q, want MistCraft archive", archiveURL)
 	}
-	if checksumURL != "https://github.com/sums" {
+	if checksumURL != "https://github.com/mistcraft-sums" {
 		t.Errorf("checksum url = %q, want the checksums url", checksumURL)
+	}
+}
+
+func TestSelectAssetsSupportsLegacyRelease(t *testing.T) {
+	assets := []version.Asset{
+		{Name: "dujiao-next_1.3.1_checksums.txt", DownloadURL: "https://github.com/legacy-sums"},
+		{Name: "dujiao-next_v1.3.1_" + PlatformAssetSuffix(), DownloadURL: "https://github.com/legacy-archive"},
+	}
+	archiveURL, checksumURL, assetName, err := selectAssets(assets)
+	if err != nil {
+		t.Fatalf("selectAssets did not accept legacy assets: %v", err)
+	}
+	if archiveURL != "https://github.com/legacy-archive" || checksumURL != "https://github.com/legacy-sums" {
+		t.Fatalf("selected legacy assets = (%q, %q), want legacy archive and checksum", archiveURL, checksumURL)
+	}
+	if got := binaryNameForAsset(assetName); got != legacyBinaryName {
+		t.Fatalf("binaryNameForAsset(%q) = %q, want %q", assetName, got, legacyBinaryName)
 	}
 }
 
@@ -65,10 +90,11 @@ func TestSelectAssetsIgnoresOtherProjects(t *testing.T) {
 
 func TestIsChecksumAsset(t *testing.T) {
 	cases := map[string]bool{
-		"dujiao-next_1.3.1_checksums.txt":        true, // goreleaser 默认模板
+		"MistCraft_1.3.1_checksums.txt":          true, // goreleaser 默认模板
+		"dujiao-next_1.3.1_checksums.txt":        true, // 过渡期旧版模板
 		"checksums.txt":                          true, // 显式配置成裸文件名
 		"dujiao-all_1.3.1_checksums.txt":         false,
-		"dujiao-next_v1.3.1_Linux_x86_64.tar.gz": false,
+		"MistCraft_v1.3.1_Linux_x86_64.tar.gz": false,
 		"notes.txt":                              false,
 	}
 	for name, want := range cases {
@@ -90,7 +116,7 @@ func TestValidateDownloadURL(t *testing.T) {
 		raw     string
 		wantErr bool
 	}{
-		{"https://github.com/dujiao-next/dujiao-next/releases/download/v1/x.tar.gz", false},
+		{"https://github.com/mhya123/mistcraft-store/releases/download/v1/x.tar.gz", false},
 		{"https://objects.githubusercontent.com/foo", false},
 		{"https://release-assets.githubusercontent.com/foo", false},
 		// 非 HTTPS 一律拒绝
@@ -115,15 +141,15 @@ func TestValidateDownloadURL(t *testing.T) {
 }
 
 func TestLookupChecksum(t *testing.T) {
-	content := `abc123  dujiao-next_v1.5.0_Linux_x86_64.tar.gz
-def456 *dujiao-next_v1.5.0_Darwin_arm64.tar.gz
+content := `abc123  MistCraft_v1.5.0_Linux_x86_64.tar.gz
+def456 *MistCraft_v1.5.0_Darwin_arm64.tar.gz
 garbage-line
 `
-	if got := lookupChecksum(content, "dujiao-next_v1.5.0_Linux_x86_64.tar.gz"); got != "abc123" {
+	if got := lookupChecksum(content, "MistCraft_v1.5.0_Linux_x86_64.tar.gz"); got != "abc123" {
 		t.Errorf("lookupChecksum = %q, want abc123", got)
 	}
 	// sha256sum 的二进制模式会给文件名加 * 前缀
-	if got := lookupChecksum(content, "dujiao-next_v1.5.0_Darwin_arm64.tar.gz"); got != "def456" {
+	if got := lookupChecksum(content, "MistCraft_v1.5.0_Darwin_arm64.tar.gz"); got != "def456" {
 		t.Errorf("lookupChecksum with binary-mode prefix = %q, want def456", got)
 	}
 	if got := lookupChecksum(content, "missing.tar.gz"); got != "" {
@@ -141,7 +167,7 @@ func TestExtractBinary(t *testing.T) {
 	})
 
 	dest := filepath.Join(dir, "extracted")
-	if err := extractBinary(archive, dest); err != nil {
+	if err := extractBinary(archive, dest, binaryName); err != nil {
 		t.Fatalf("extractBinary: %v", err)
 	}
 
@@ -159,7 +185,7 @@ func TestExtractBinaryMissingEntry(t *testing.T) {
 	archive := filepath.Join(dir, "release.tar.gz")
 	writeTarGz(t, archive, map[string]string{"README.md": "readme"})
 
-	if err := extractBinary(archive, filepath.Join(dir, "extracted")); err == nil {
+	if err := extractBinary(archive, filepath.Join(dir, "extracted"), binaryName); err == nil {
 		t.Fatal("expected error when archive has no binary entry")
 	}
 }
@@ -174,7 +200,7 @@ func TestExtractBinaryIgnoresPathTraversal(t *testing.T) {
 	})
 
 	dest := filepath.Join(dir, "extracted")
-	if err := extractBinary(archive, dest); err != nil {
+	if err := extractBinary(archive, dest, binaryName); err != nil {
 		t.Fatalf("extractBinary: %v", err)
 	}
 	if _, err := os.Stat(dest); err != nil {
@@ -194,7 +220,7 @@ func TestExtractBinaryRejectsOversizedEntry(t *testing.T) {
 	})
 
 	dest := filepath.Join(dir, "extracted")
-	err := extractBinary(archive, dest)
+	err := extractBinary(archive, dest, binaryName)
 	if err == nil {
 		t.Fatal("expected an error for an oversized binary entry")
 	}
@@ -216,7 +242,7 @@ func TestExtractBinaryRejectsTruncatedEntry(t *testing.T) {
 	})
 
 	dest := filepath.Join(dir, "extracted")
-	if err := extractBinary(archive, dest); err == nil {
+	if err := extractBinary(archive, dest, binaryName); err == nil {
 		t.Fatal("expected an error for a truncated binary entry")
 	}
 	if _, statErr := os.Stat(dest); !os.IsNotExist(statErr) {
@@ -230,7 +256,7 @@ func TestExtractBinaryRejectsEmptyEntry(t *testing.T) {
 	archive := filepath.Join(dir, "release.tar.gz")
 	writeTarGz(t, archive, map[string]string{binaryName: ""})
 
-	if err := extractBinary(archive, filepath.Join(dir, "extracted")); err == nil {
+	if err := extractBinary(archive, filepath.Join(dir, "extracted"), binaryName); err == nil {
 		t.Fatal("expected an error for an empty binary entry")
 	}
 }

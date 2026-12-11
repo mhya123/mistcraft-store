@@ -37,6 +37,7 @@ type GuestCreateCaptcha interface {
 type CreatePaymentInput struct {
 	OrderID       uint
 	ChannelID     uint
+	PaymentMethod string
 	UseBalance    bool
 	ClientIP      string
 	Context       context.Context
@@ -64,6 +65,7 @@ type CreateOrderAndPayRequest struct {
 	AffiliateVisitorKey string                  `json:"affiliate_visitor_key"`
 	ManualFormData      map[string]jsonmap.JSON `json:"manual_form_data"`
 	ChannelID           uint                    `json:"channel_id"`
+	PaymentMethod       string                  `json:"payment_method"`
 	UseBalance          bool                    `json:"use_balance"`
 }
 
@@ -78,6 +80,7 @@ type CreateGuestOrderAndPayRequest struct {
 	ManualFormData      map[string]jsonmap.JSON           `json:"manual_form_data"`
 	CaptchaPayload      captchahttp.CaptchaPayloadRequest `json:"captcha_payload"`
 	ChannelID           uint                              `json:"channel_id"`
+	PaymentMethod       string                            `json:"payment_method"`
 }
 
 // CreateHandler 处理前台订单创建与 create-and-pay HTTP。
@@ -199,7 +202,7 @@ func (h *CreateHandler) CreateOrderAndPay(c *gin.Context) {
 		return
 	}
 
-	h.respondCreateAndPay(c, order, orderResp, req.ChannelID, req.UseBalance)
+	h.respondCreateAndPay(c, order, orderResp, req.ChannelID, req.PaymentMethod, req.UseBalance)
 }
 
 // CreateGuestOrderAndPay 游客创建订单并发起支付（合并接口）
@@ -240,7 +243,7 @@ func (h *CreateHandler) CreateGuestOrderAndPay(c *gin.Context) {
 		return
 	}
 
-	h.respondCreateAndPay(c, order, orderResp, req.ChannelID, false)
+	h.respondCreateAndPay(c, order, orderResp, req.ChannelID, req.PaymentMethod, false)
 }
 
 func (h *CreateHandler) verifyGuestCreateCaptcha(c *gin.Context, payload captchahttp.CaptchaPayloadRequest) bool {
@@ -263,7 +266,7 @@ func (h *CreateHandler) verifyGuestCreateCaptcha(c *gin.Context, payload captcha
 	return true
 }
 
-func (h *CreateHandler) respondCreateAndPay(c *gin.Context, order *orderdomain.Order, orderResp orderpresenter.OrderDetail, channelID uint, useBalance bool) {
+func (h *CreateHandler) respondCreateAndPay(c *gin.Context, order *orderdomain.Order, orderResp orderpresenter.OrderDetail, channelID uint, paymentMethod string, useBalance bool) {
 	if h.pay == nil {
 		response.Success(c, gin.H{
 			"order":         orderResp,
@@ -275,6 +278,7 @@ func (h *CreateHandler) respondCreateAndPay(c *gin.Context, order *orderdomain.O
 	result, err := h.pay.CreatePayment(CreatePaymentInput{
 		OrderID:       order.ID,
 		ChannelID:     channelID,
+		PaymentMethod: paymentMethod,
 		UseBalance:    useBalance,
 		ClientIP:      c.ClientIP(),
 		Context:       c.Request.Context(),

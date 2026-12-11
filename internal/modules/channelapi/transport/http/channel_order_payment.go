@@ -24,6 +24,7 @@ type createPaymentRequest struct {
 	TelegramUserID string `json:"telegram_user_id"`
 	OrderID        uint   `json:"order_id" binding:"required"`
 	ChannelID      uint   `json:"channel_id"`
+	PaymentMethod  string `json:"payment_method"`
 	UseBalance     bool   `json:"use_balance"`
 }
 
@@ -253,11 +254,12 @@ func (h *Handler) CreatePayment(c *gin.Context) {
 	}
 
 	result, err := h.PaymentService.CreatePayment(CreatePaymentInput{
-		OrderID:    req.OrderID,
-		ChannelID:  req.ChannelID,
-		UseBalance: req.UseBalance,
-		ClientIP:   c.ClientIP(),
-		Context:    c.Request.Context(),
+		OrderID:       req.OrderID,
+		ChannelID:     req.ChannelID,
+		PaymentMethod: req.PaymentMethod,
+		UseBalance:    req.UseBalance,
+		ClientIP:      c.ClientIP(),
+		Context:       c.Request.Context(),
 	})
 	if err != nil {
 		logger.Errorw("channel_order_create_payment", "order_id", req.OrderID, "error", err)

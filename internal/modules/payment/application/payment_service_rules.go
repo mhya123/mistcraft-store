@@ -173,6 +173,9 @@ func shouldUseCNYPaymentCurrency(channel *paymentdomain.PaymentChannel) bool {
 		return false
 	}
 	providerType := strings.ToLower(strings.TrimSpace(channel.ProviderType))
+	if providerType == constants.PaymentProviderMistcraft {
+		return true
+	}
 	if providerType != constants.PaymentProviderOfficial {
 		return false
 	}

@@ -146,6 +146,10 @@ function onCompositionEnd(idx: number, e: Event) {
   }
 }
 
+function autoFillConfirmation() {
+  segments.value = [EXPECTED[0], EXPECTED[1], EXPECTED[2], EXPECTED[3]]
+}
+
 // ---- Validation state per segment ----
 function segmentState(idx: number): 'neutral' | 'valid' | 'invalid' {
   const val = segments.value[idx]
@@ -234,7 +238,18 @@ async function handleSubmit() {
 
       <!-- Confirmation input area -->
       <div class="space-y-3">
-        <p class="text-sm font-medium text-foreground">{{ t('compliance.dialog.confirmLabel') }}</p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm font-medium text-foreground">{{ t('compliance.dialog.confirmLabel') }}</p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            :disabled="submitting"
+            @click="autoFillConfirmation"
+          >
+            {{ t('compliance.dialog.autoFill') }}
+          </Button>
+        </div>
 
         <!-- Reference text the user must type out, non-selectable to prevent copy -->
         <div

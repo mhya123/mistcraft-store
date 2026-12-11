@@ -135,8 +135,8 @@ assert_failure "rejects password without uppercase" validate_admin_password "low
 assert_failure "rejects password without number" validate_admin_password "NoNumberHere"
 assert_success "accepts safe admin username" validate_admin_username "root-admin"
 assert_failure "rejects whitespace in admin username" validate_admin_username "root admin"
-assert_success "accepts exact backup destruction phrase" validate_destroy_phrase "DELETE DUJIAO DATA"
-assert_failure "rejects incomplete backup destruction phrase" validate_destroy_phrase "DELETE DUJIAO"
+assert_success "accepts exact backup destruction phrase" validate_destroy_phrase "DELETE MISTCRAFT DATA"
+assert_failure "rejects incomplete backup destruction phrase" validate_destroy_phrase "DELETE MISTCRAFT"
 
 assert_equal "maps amd64 release architecture" "x86_64" "$(platform_asset_arch amd64)"
 assert_equal "maps aarch64 release architecture" "arm64" "$(platform_asset_arch aarch64)"
@@ -144,12 +144,15 @@ assert_failure "rejects unsupported architecture" platform_asset_arch riscv64
 assert_success "accepts semantic release tag" validate_release_tag "v1.5.0"
 assert_failure "rejects partial release tag" validate_release_tag "v1.5"
 assert_equal "builds exact GoReleaser asset name" \
-  "dujiao-next_v1.5.0_Linux_x86_64.tar.gz" \
+  "MistCraft_v1.5.0_Linux_x86_64.tar.gz" \
   "$(archive_name_for v1.5.0 x86_64)"
+assert_equal "builds legacy GoReleaser asset name for existing releases" \
+  "dujiao-next_v1.5.0_Linux_x86_64.tar.gz" \
+  "$(legacy_archive_name_for v1.5.0 x86_64)"
 assert_success "accepts trusted GitHub asset URL" validate_download_url \
-  "https://github.com/dujiao-next/dujiao-next/releases/download/v1.5.0/dujiao-next_v1.5.0_Linux_x86_64.tar.gz"
+  "https://github.com/mhya123/mistcraft-store/releases/download/v1.5.0/MistCraft_v1.5.0_Linux_x86_64.tar.gz"
 assert_failure "rejects lookalike GitHub host" validate_download_url \
-  "https://github.com.evil.invalid/dujiao-next/dujiao-next/releases/download/v1.5.0/file.tar.gz"
+  "https://github.com.evil.invalid/mhya123/mistcraft-store/releases/download/v1.5.0/file.tar.gz"
 assert_success "accepts GitHub release asset CDN" validate_effective_download_url \
   "https://release-assets.githubusercontent.com/github-production-release-asset/example"
 assert_failure "rejects lookalike release asset CDN" validate_effective_download_url \
@@ -161,12 +164,12 @@ cat > "$release_json" <<'JSON'
   "tag_name": "v1.5.0",
   "assets": [
     {
-      "name": "dujiao-next_v1.5.0_Linux_x86_64.tar.gz",
-      "browser_download_url": "https://github.com/dujiao-next/dujiao-next/releases/download/v1.5.0/dujiao-next_v1.5.0_Linux_x86_64.tar.gz"
+      "name": "MistCraft_v1.5.0_Linux_x86_64.tar.gz",
+      "browser_download_url": "https://github.com/mhya123/mistcraft-store/releases/download/v1.5.0/MistCraft_v1.5.0_Linux_x86_64.tar.gz"
     },
     {
-      "name": "dujiao-next_1.5.0_checksums.txt",
-      "browser_download_url": "https://github.com/dujiao-next/dujiao-next/releases/download/v1.5.0/dujiao-next_1.5.0_checksums.txt"
+      "name": "MistCraft_1.5.0_checksums.txt",
+      "browser_download_url": "https://github.com/mhya123/mistcraft-store/releases/download/v1.5.0/MistCraft_1.5.0_checksums.txt"
     }
   ]
 }
@@ -179,16 +182,34 @@ assert_failure "rejects duplicate release architecture assets" resolve_release_m
 printf '%s\n' '{"tag_name":false,"assets":"broken"}' > "${TEST_TMP}/release-malformed.json"
 assert_failure "rejects malformed release JSON" resolve_release_metadata "${TEST_TMP}/release-malformed.json" x86_64
 
+release_json_legacy="${TEST_TMP}/release-legacy.json"
+cat > "$release_json_legacy" <<'JSON'
+{
+  "tag_name": "v1.5.0",
+  "assets": [
+    {
+      "name": "dujiao-next_v1.5.0_Linux_x86_64.tar.gz",
+      "browser_download_url": "https://github.com/mhya123/mistcraft-store/releases/download/v1.5.0/dujiao-next_v1.5.0_Linux_x86_64.tar.gz"
+    },
+    {
+      "name": "dujiao-next_1.5.0_checksums.txt",
+      "browser_download_url": "https://github.com/mhya123/mistcraft-store/releases/download/v1.5.0/dujiao-next_1.5.0_checksums.txt"
+    }
+  ]
+}
+JSON
+assert_success "resolves legacy release metadata" quiet resolve_release_metadata "$release_json_legacy" x86_64
+
 printf 'verified release payload' > "${TEST_TMP}/archive.tar.gz"
 archive_digest=$(sha256sum "${TEST_TMP}/archive.tar.gz" | awk '{print $1}')
-printf '%s  %s\n' "$archive_digest" 'dujiao-next_v1.5.0_Linux_x86_64.tar.gz' > "${TEST_TMP}/checksums.txt"
+printf '%s  %s\n' "$archive_digest" 'MistCraft_v1.5.0_Linux_x86_64.tar.gz' > "${TEST_TMP}/checksums.txt"
 assert_success "accepts matching release checksum" verify_release_checksum \
-  "${TEST_TMP}/archive.tar.gz" "${TEST_TMP}/checksums.txt" 'dujiao-next_v1.5.0_Linux_x86_64.tar.gz'
-printf '%064d  %s\n' 0 'dujiao-next_v1.5.0_Linux_x86_64.tar.gz' > "${TEST_TMP}/bad-checksums.txt"
+  "${TEST_TMP}/archive.tar.gz" "${TEST_TMP}/checksums.txt" 'MistCraft_v1.5.0_Linux_x86_64.tar.gz'
+printf '%064d  %s\n' 0 'MistCraft_v1.5.0_Linux_x86_64.tar.gz' > "${TEST_TMP}/bad-checksums.txt"
 assert_failure "rejects mismatched release checksum" verify_release_checksum \
-  "${TEST_TMP}/archive.tar.gz" "${TEST_TMP}/bad-checksums.txt" 'dujiao-next_v1.5.0_Linux_x86_64.tar.gz'
+  "${TEST_TMP}/archive.tar.gz" "${TEST_TMP}/bad-checksums.txt" 'MistCraft_v1.5.0_Linux_x86_64.tar.gz'
 
-if printf '%s\n' "dujiao-next" "config.yml.example" "README.md" | validate_archive_listing; then
+if printf '%s\n' "mistcraft" "config.yml.example" "README.md" | validate_archive_listing; then
   pass "accepts safe archive listing in current shell"
 else
   fail "accepts safe archive listing in current shell"
@@ -203,7 +224,7 @@ if printf '%s\n' "/etc/passwd" | validate_archive_listing; then
 else
   pass "rejects absolute archive entry"
 fi
-if printf '%s\n' '-rwxr-xr-x root/root 1024 2026-01-01 00:00 dujiao-next' 'drwxr-xr-x root/root 0 2026-01-01 00:00 docs/' | validate_archive_types; then
+if printf '%s\n' '-rwxr-xr-x root/root 1024 2026-01-01 00:00 mistcraft' 'drwxr-xr-x root/root 0 2026-01-01 00:00 docs/' | validate_archive_types; then
   pass "accepts regular files and directories in archive"
 else
   fail "accepts regular files and directories in archive"
@@ -213,12 +234,12 @@ if printf '%s\n' 'lrwxrwxrwx root/root 0 2026-01-01 00:00 binary -> /etc/passwd'
 else
   pass "rejects symlink archive entry"
 fi
-printf '%s\n' 'dujiao-next' 'config.yml.example' > "${TEST_TMP}/archive-members.txt"
-assert_equal "selects unique expected archive member" "dujiao-next" \
-  "$(select_archive_member "${TEST_TMP}/archive-members.txt" dujiao-next)"
-printf '%s\n' 'dujiao-next' 'nested/dujiao-next' > "${TEST_TMP}/duplicate-members.txt"
+printf '%s\n' 'mistcraft' 'config.yml.example' > "${TEST_TMP}/archive-members.txt"
+assert_equal "selects unique expected archive member" "mistcraft" \
+  "$(select_archive_member "${TEST_TMP}/archive-members.txt" mistcraft)"
+printf '%s\n' 'mistcraft' 'nested/mistcraft' > "${TEST_TMP}/duplicate-members.txt"
 assert_failure "rejects duplicate critical archive members" select_archive_member \
-  "${TEST_TMP}/duplicate-members.txt" dujiao-next
+  "${TEST_TMP}/duplicate-members.txt" mistcraft
 
 assert_equal "orders installation phases" "4" "$(phase_rank services_ready)"
 assert_success "installed phase satisfies cert stage" phase_at_least installed cert_issued

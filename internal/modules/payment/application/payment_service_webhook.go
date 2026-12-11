@@ -169,6 +169,11 @@ func (s *PaymentService) HandleDujiaoPayWebhook(input WebhookCallbackInput) (*pa
 	return s.commitVerifiedWebhook(channel, result, log)
 }
 
+// HandleMistcraftPaymentWebhook verifies and applies Mistcraft payment webhooks.
+func (s *PaymentService) HandleMistcraftPaymentWebhook(input WebhookCallbackInput) (*paymentdomain.Payment, string, error) {
+	return s.handleWebhookViaRegistry(input, constants.PaymentProviderMistcraft, constants.PaymentProviderMistcraft)
+}
+
 // handleWebhookViaRegistry 通过 Registry 路由 webhook 解析。
 //
 // channel_id 在 URL query 缺失时:
@@ -405,7 +410,7 @@ func (s *PaymentService) commitVerifiedWebhook(
 // paypal 的 webhook 验签依赖 webhook_id 字段语义,无法盲匹配。
 func supportsBlindWebhookCandidateMatching(channelType string) bool {
 	switch strings.ToLower(strings.TrimSpace(channelType)) {
-	case constants.PaymentChannelTypeWechat, constants.PaymentChannelTypeStripe:
+	case constants.PaymentChannelTypeWechat, constants.PaymentChannelTypeStripe, constants.PaymentProviderMistcraft:
 		return true
 	default:
 		return false

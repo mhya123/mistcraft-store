@@ -8,7 +8,7 @@
       <header
         class="prism-dock pointer-events-auto mx-auto flex h-[54px] w-full max-w-[1160px] items-center justify-between gap-3 rounded-full px-3 backdrop-blur-xl backdrop-saturate-150 sm:px-4"
       >
-        <!-- 左：棱镜品牌标志 + 站点名 + 主导航 -->
+        <!-- 左：品牌标志与主导航 -->
         <div class="flex min-w-0 items-center gap-4 lg:gap-5">
           <RouterLink
             to="/"
@@ -18,16 +18,17 @@
             <img
               v-if="brandLogo"
               :src="brandLogo"
-              :alt="brandSiteName"
+              :alt="showBrandSiteName ? '' : brandSiteName"
               class="h-6 max-w-[132px] shrink-0 object-contain"
             />
             <span
               v-else
+              aria-hidden="true"
               class="grid h-6 w-6 shrink-0 place-items-center rounded-[7px] bg-gradient-to-br from-indigo-500 to-cyan-400 text-[12px] font-extrabold tracking-tight text-white shadow-xs"
             >
               {{ brandInitial }}
             </span>
-            <span class="max-w-[38vw] truncate sm:max-w-[12rem]">{{ brandSiteName }}</span>
+            <span v-if="showBrandSiteName" class="max-w-[38vw] truncate sm:max-w-[12rem]">{{ brandSiteName }}</span>
           </RouterLink>
 
           <nav class="hidden min-w-0 items-center gap-0.5 overflow-x-auto scrollbar-hide lg:flex" :aria-label="t('nav.home')">
@@ -311,16 +312,17 @@
               <img
                 v-if="brandLogo"
                 :src="brandLogo"
-                :alt="brandSiteName"
+                :alt="showBrandSiteName ? '' : brandSiteName"
                 class="h-6 max-w-[150px] object-contain"
               />
               <span
                 v-else
+                aria-hidden="true"
                 class="grid h-6 w-6 place-items-center rounded-[7px] bg-gradient-to-br from-indigo-500 to-cyan-400 text-[12px] font-extrabold text-white"
               >
                 {{ brandInitial }}
               </span>
-              <span>{{ brandSiteName }}</span>
+              <span v-if="showBrandSiteName">{{ brandSiteName }}</span>
             </RouterLink>
             <p class="mt-3 max-w-[38ch] text-[13.5px] leading-relaxed text-muted-foreground">
               {{ brandDescription || t('footer.description') }}
@@ -399,7 +401,7 @@
           <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:justify-start">
             <span>&copy; {{ currentYear }} {{ brandSiteName }}. {{ t('footer.rights') }}</span>
             <a
-              href="https://github.com/dujiao-next"
+              href="https://github.com/mhya123/mistcraft-store"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="MistCraft on GitHub"
@@ -482,6 +484,7 @@ const {
   brandSiteName,
   brandInitial,
   brandLogo,
+  showBrandSiteName,
   brandDescription,
   contact,
   hasContact,

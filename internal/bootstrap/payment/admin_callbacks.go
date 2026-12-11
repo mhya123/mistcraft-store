@@ -130,6 +130,11 @@ func (a adminChannelCatalogAdapter) TestChannelSecurity(ctx context.Context, id 
 	return result, mapTransportError(err)
 }
 
+func (a adminChannelCatalogAdapter) ListMistcraftPaymentMethods(ctx context.Context, config map[string]interface{}) ([]paymentcontract.GatewayPaymentMethod, error) {
+	methods, err := a.payments.ListMistcraftPaymentMethods(ctx, config)
+	return methods, mapTransportError(err)
+}
+
 type webhookServiceAdapter struct {
 	payments *paymentapp.PaymentService
 }
@@ -174,6 +179,16 @@ func (a webhookServiceAdapter) HandleStripeWebhook(input paymenttransport.Webhoo
 
 func (a webhookServiceAdapter) HandleDujiaoPayWebhook(input paymenttransport.WebhookCallbackInput) (*paymentdomain.Payment, string, error) {
 	payment, eventType, err := a.payments.HandleDujiaoPayWebhook(paymentapp.WebhookCallbackInput{
+		ChannelID: input.ChannelID,
+		Headers:   input.Headers,
+		Body:      input.Body,
+		Context:   input.Context,
+	})
+	return payment, eventType, mapTransportError(err)
+}
+
+func (a webhookServiceAdapter) HandleMistcraftPaymentWebhook(input paymenttransport.WebhookCallbackInput) (*paymentdomain.Payment, string, error) {
+	payment, eventType, err := a.payments.HandleMistcraftPaymentWebhook(paymentapp.WebhookCallbackInput{
 		ChannelID: input.ChannelID,
 		Headers:   input.Headers,
 		Body:      input.Body,

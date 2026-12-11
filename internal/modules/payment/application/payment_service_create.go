@@ -25,6 +25,7 @@ import (
 type CreatePaymentInput struct {
 	OrderID          uint
 	ChannelID        uint
+	PaymentMethod    string
 	UseBalance       bool
 	ClientIP         string
 	Context          context.Context
@@ -123,6 +124,9 @@ func (s *PaymentService) CreatePayment(input CreatePaymentInput) (*CreatePayment
 				}
 				channel = resolvedChannel
 				feeRate = resolvedFeeRate
+			}
+			if err := validatePaymentMethodForChannel(channel, input.PaymentMethod); err != nil {
+				return err
 			}
 			if err := validateOrderChannelEligibility(*channel, &lockedOrder); err != nil {
 				return err

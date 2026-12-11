@@ -133,6 +133,7 @@ type PaymentChannelListFilter struct {
 
 type CreatePaymentInput struct {
 	OrderID, ChannelID uint
+	PaymentMethod      string
 	UseBalance         bool
 	ClientIP           string
 	Context            context.Context

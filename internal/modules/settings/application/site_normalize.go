@@ -345,16 +345,22 @@ func normalizeSiteDefaultTheme(raw interface{}) string {
 	}
 }
 
-// normalizeStorefrontTemplate 归一化店面模板，允许 "classic"、"vault" 或 "atelier"，默认 "classic"。
+// normalizeStorefrontTemplate 归一化店面模板 ID。模板目录 ID 只允许小写字母、数字和连字符。
 func normalizeStorefrontTemplate(raw interface{}) string {
-	switch normalizeSettingText(raw) {
-	case constants.StorefrontTemplateVault:
-		return constants.StorefrontTemplateVault
-	case constants.StorefrontTemplateAtelier:
-		return constants.StorefrontTemplateAtelier
-	default:
+	id := normalizeSettingText(raw)
+	if id == "" || len(id) > 63 || !isTemplateIDCharacter(id[0], true) {
 		return constants.StorefrontTemplateDefault
 	}
+	for index := 1; index < len(id); index++ {
+		if !isTemplateIDCharacter(id[index], false) {
+			return constants.StorefrontTemplateDefault
+		}
+	}
+	return id
+}
+
+func isTemplateIDCharacter(char byte, first bool) bool {
+	return char >= 'a' && char <= 'z' || char >= '0' && char <= '9' || !first && char == '-'
 }
 
 func normalizeNavConfig(value map[string]interface{}) jsonmap.JSON {

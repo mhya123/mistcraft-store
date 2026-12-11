@@ -3,7 +3,7 @@ import { useUserAuthStore } from '../stores/userAuth'
 import { useAppStore } from '../stores/app'
 import { useTelegramMiniAppStore } from '../stores/telegramMiniApp'
 import { captureAffiliateFromRoute } from '../utils/affiliate'
-import { templateView } from '../templates/registry'
+import { templateRoute } from '../templates/registry'
 import { GOOGLE_REDIRECT_FRONTEND_CALLBACK_PATH } from '../utils/googleRedirect'
 import { waitForListScrollSignal } from '../utils/listScrollSignal'
 
@@ -19,6 +19,13 @@ const blogViewLoader: RouteComponentLoader = () => import('../views/Blog.vue')
 const noticeViewLoader: RouteComponentLoader = () => import('../views/Notice.vue')
 const loginViewLoader: RouteComponentLoader = () => import('../views/auth/Login.vue')
 const resellerLayoutLoader: RouteComponentLoader = () => import('../views/reseller/ResellerConsoleLayout.vue')
+const personalCenterViewLoader: RouteComponentLoader = () => import('../views/PersonalCenter.vue')
+
+const accountRoute = (view: string | readonly string[], loader: RouteComponentLoader) =>
+    templateRoute(view, loader, { region: 'account', meta: { requiresUserAuth: true } })
+
+const resellerRoute = (view: string, loader: RouteComponentLoader) =>
+    templateRoute(`reseller/${view}`, loader, { region: 'account', meta: { resellerConsole: true } })
 
 const routeWarmupLoaders: RouteComponentLoader[] = [
     productsViewLoader,
@@ -125,103 +132,85 @@ const router = createRouter({
         {
             path: '/',
             name: 'home',
-            component: templateView('Home', homeViewLoader),
+            ...templateRoute('Home', homeViewLoader),
         },
         {
             path: '/products',
             name: 'products',
-            component: () => {
-                const appStore = useAppStore()
-                return appStore.config?.template_mode === 'list'
-                    ? templateView('Home', homeViewLoader)()
-                    : templateView('Products', productsViewLoader)()
-            },
+            ...templateRoute('Products', productsViewLoader, { listFallback: homeViewLoader }),
         },
         {
             path: '/categories/:slug',
             name: 'category-products',
-            component: () => {
-                const appStore = useAppStore()
-                return appStore.config?.template_mode === 'list'
-                    ? templateView('Home', homeViewLoader)()
-                    : templateView('Products', productsViewLoader)()
-            },
+            ...templateRoute('Products', productsViewLoader, { listFallback: homeViewLoader }),
         },
         {
             path: '/products/:slug',
             name: 'product-detail',
-            component: templateView('ProductDetail', productDetailViewLoader),
+            ...templateRoute('ProductDetail', productDetailViewLoader),
         },
         {
             path: '/cart',
             name: 'cart',
-            component: templateView('Cart', cartViewLoader),
+            ...templateRoute('Cart', cartViewLoader),
         },
         {
             path: '/checkout',
             name: 'checkout',
-            component: templateView('Checkout', checkoutViewLoader),
+            ...templateRoute('Checkout', checkoutViewLoader),
         },
         {
             path: '/pay',
             name: 'payment',
-            component: templateView('Payment', paymentViewLoader),
+            ...templateRoute('Payment', paymentViewLoader),
         },
         {
             path: '/me',
             name: 'personal-center',
-            component: templateView('PersonalCenter', () => import('../views/PersonalCenter.vue')),
+            ...accountRoute(['personal/Overview', 'PersonalCenter'], personalCenterViewLoader),
             props: { section: 'overview' },
-            meta: { requiresUserAuth: true }
         },
         {
             path: '/me/profile',
             name: 'personal-center-profile',
-            component: templateView('PersonalCenter', () => import('../views/PersonalCenter.vue')),
+            ...accountRoute(['personal/Profile', 'PersonalCenter'], personalCenterViewLoader),
             props: { section: 'profile' },
-            meta: { requiresUserAuth: true }
         },
         {
             path: '/me/security',
             name: 'personal-center-security',
-            component: templateView('PersonalCenter', () => import('../views/PersonalCenter.vue')),
+            ...accountRoute(['personal/Security', 'PersonalCenter'], personalCenterViewLoader),
             props: { section: 'security' },
-            meta: { requiresUserAuth: true }
         },
         {
             path: '/me/orders',
             name: 'personal-center-orders',
-            component: templateView('PersonalCenter', () => import('../views/PersonalCenter.vue')),
+            ...accountRoute(['personal/Orders', 'PersonalCenter'], personalCenterViewLoader),
             props: { section: 'orders' },
-            meta: { requiresUserAuth: true }
         },
         {
             path: '/me/wallet',
             name: 'personal-center-wallet',
-            component: templateView('PersonalCenter', () => import('../views/PersonalCenter.vue')),
+            ...accountRoute(['personal/Wallet', 'PersonalCenter'], personalCenterViewLoader),
             props: { section: 'wallet' },
-            meta: { requiresUserAuth: true }
         },
         {
             path: '/me/gift-cards',
             name: 'personal-center-gift-cards',
-            component: templateView('PersonalCenter', () => import('../views/PersonalCenter.vue')),
+            ...accountRoute(['personal/GiftCard', 'PersonalCenter'], personalCenterViewLoader),
             props: { section: 'giftCard' },
-            meta: { requiresUserAuth: true }
         },
         {
             path: '/me/api',
             name: 'personal-center-api',
-            component: templateView('PersonalCenter', () => import('../views/PersonalCenter.vue')),
+            ...accountRoute(['personal/API', 'PersonalCenter'], personalCenterViewLoader),
             props: { section: 'api' },
-            meta: { requiresUserAuth: true }
         },
         {
             path: '/me/affiliate',
             name: 'personal-center-affiliate',
-            component: templateView('PersonalCenter', () => import('../views/PersonalCenter.vue')),
+            ...accountRoute(['personal/Affiliate', 'PersonalCenter'], personalCenterViewLoader),
             props: { section: 'affiliate' },
-            meta: { requiresUserAuth: true }
         },
         {
             path: '/me/reseller',
@@ -234,104 +223,99 @@ const router = createRouter({
             component: resellerLayoutLoader,
             meta: { requiresUserAuth: true, resellerConsole: true },
             children: [
-                { path: '', name: 'reseller-dashboard', component: () => import('../views/reseller/ResellerDashboard.vue') },
-                { path: 'apply', name: 'reseller-apply', component: () => import('../views/reseller/ResellerApply.vue') },
-                { path: 'domains', name: 'reseller-domains', component: () => import('../views/reseller/ResellerDomains.vue') },
-                { path: 'site', name: 'reseller-site', component: () => import('../views/reseller/ResellerSiteConfig.vue') },
-                { path: 'products', name: 'reseller-products', component: () => import('../views/reseller/ResellerProducts.vue') },
-                { path: 'orders', name: 'reseller-orders', component: () => import('../views/reseller/ResellerOrders.vue') },
-                { path: 'orders/:order_no', name: 'reseller-order-detail', component: () => import('../views/reseller/ResellerOrderDetail.vue') },
-                { path: 'finance', name: 'reseller-finance', component: () => import('../views/reseller/ResellerFinance.vue') },
-                { path: 'ledger', name: 'reseller-ledger', component: () => import('../views/reseller/ResellerLedger.vue') },
-                { path: 'withdraws', name: 'reseller-withdraws', component: () => import('../views/reseller/ResellerWithdraws.vue') },
+                { path: '', name: 'reseller-dashboard', ...resellerRoute('ResellerDashboard', () => import('../views/reseller/ResellerDashboard.vue')) },
+                { path: 'apply', name: 'reseller-apply', ...resellerRoute('ResellerApply', () => import('../views/reseller/ResellerApply.vue')) },
+                { path: 'domains', name: 'reseller-domains', ...resellerRoute('ResellerDomains', () => import('../views/reseller/ResellerDomains.vue')) },
+                { path: 'site', name: 'reseller-site', ...resellerRoute('ResellerSiteConfig', () => import('../views/reseller/ResellerSiteConfig.vue')) },
+                { path: 'products', name: 'reseller-products', ...resellerRoute('ResellerProducts', () => import('../views/reseller/ResellerProducts.vue')) },
+                { path: 'orders', name: 'reseller-orders', ...resellerRoute('ResellerOrders', () => import('../views/reseller/ResellerOrders.vue')) },
+                { path: 'orders/:order_no', name: 'reseller-order-detail', ...resellerRoute('ResellerOrderDetail', () => import('../views/reseller/ResellerOrderDetail.vue')) },
+                { path: 'finance', name: 'reseller-finance', ...resellerRoute('ResellerFinance', () => import('../views/reseller/ResellerFinance.vue')) },
+                { path: 'ledger', name: 'reseller-ledger', ...resellerRoute('ResellerLedger', () => import('../views/reseller/ResellerLedger.vue')) },
+                { path: 'withdraws', name: 'reseller-withdraws', ...resellerRoute('ResellerWithdraws', () => import('../views/reseller/ResellerWithdraws.vue')) },
             ],
         },
         {
             path: '/orders/:order_no',
             name: 'order-detail',
-            component: templateView('OrderDetail', () => import('../views/OrderDetail.vue')),
-            meta: { requiresUserAuth: true }
+            ...accountRoute('OrderDetail', () => import('../views/OrderDetail.vue')),
         },
         {
             path: '/recharge-orders/:recharge_no',
             name: 'recharge-order-detail',
-            component: templateView('RechargeOrderDetail', () => import('../views/RechargeOrderDetail.vue')),
-            meta: { requiresUserAuth: true }
+            ...accountRoute('RechargeOrderDetail', () => import('../views/RechargeOrderDetail.vue')),
         },
         {
             path: '/guest/orders',
             name: 'guest-orders',
-            component: templateView('GuestOrders', () => import('../views/GuestOrders.vue')),
+            ...templateRoute('GuestOrders', () => import('../views/GuestOrders.vue')),
         },
         {
             path: '/guest/orders/:order_no',
             name: 'guest-order-detail',
-            component: templateView('GuestOrderDetail', () => import('../views/GuestOrderDetail.vue')),
+            ...templateRoute('GuestOrderDetail', () => import('../views/GuestOrderDetail.vue')),
         },
         {
             path: '/blog',
             name: 'blog',
-            component: templateView('Blog', blogViewLoader),
+            ...templateRoute('Blog', blogViewLoader),
         },
         {
             path: '/blog/:slug',
             name: 'blog-detail',
-            component: templateView('BlogDetail', () => import('../views/BlogDetail.vue')),
+            ...templateRoute('BlogDetail', () => import('../views/BlogDetail.vue')),
         },
         {
             path: '/notice',
             name: 'notice',
-            component: templateView('Notice', noticeViewLoader),
+            ...templateRoute('Notice', noticeViewLoader),
         },
         {
             path: '/about',
             name: 'about',
-            component: templateView('About', () => import('../views/About.vue')),
+            ...templateRoute('About', () => import('../views/About.vue')),
         },
         {
             path: '/terms',
             name: 'terms',
-            component: templateView('Legal', () => import('../views/Legal.vue')),
+            ...templateRoute('Legal', () => import('../views/Legal.vue')),
             props: { type: 'terms' }
         },
         {
             path: '/privacy',
             name: 'privacy',
-            component: templateView('Legal', () => import('../views/Legal.vue')),
+            ...templateRoute('Legal', () => import('../views/Legal.vue')),
             props: { type: 'privacy' }
         },
         {
             path: '/auth/login',
             name: 'user-login',
-            component: templateView('auth/Login', loginViewLoader),
-            meta: { userGuest: true }
+            ...templateRoute('auth/Login', loginViewLoader, { meta: { userGuest: true } }),
         },
         {
             path: '/auth/register',
             name: 'user-register',
-            component: templateView('auth/Register', () => import('../views/auth/Register.vue')),
-            meta: { userGuest: true }
+            ...templateRoute('auth/Register', () => import('../views/auth/Register.vue'), { meta: { userGuest: true } }),
         },
         {
             path: '/auth/forgot',
             name: 'user-forgot',
-            component: templateView('auth/Forgot', () => import('../views/auth/Forgot.vue')),
-            meta: { userGuest: true }
+            ...templateRoute('auth/Forgot', () => import('../views/auth/Forgot.vue'), { meta: { userGuest: true } }),
         },
         {
             path: '/auth/telegram/callback',
             name: 'user-telegram-callback',
-            component: templateView('auth/TelegramCallback', () => import('../views/auth/TelegramCallback.vue')),
+            ...templateRoute('auth/TelegramCallback', () => import('../views/auth/TelegramCallback.vue')),
         },
         {
             path: GOOGLE_REDIRECT_FRONTEND_CALLBACK_PATH,
             name: 'user-google-callback',
-            component: templateView('auth/GoogleCallback', () => import('../views/auth/GoogleCallback.vue')),
+            ...templateRoute('auth/GoogleCallback', () => import('../views/auth/GoogleCallback.vue')),
         },
         {
             path: '/:pathMatch(.*)*',
             name: 'not-found',
-            component: templateView('NotFound', () => import('../views/NotFound.vue')),
+            ...templateRoute('NotFound', () => import('../views/NotFound.vue')),
         },
     ],
 })

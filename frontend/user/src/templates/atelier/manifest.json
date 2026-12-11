@@ -1,0 +1,16 @@
+{
+  "name": { "zh-CN": "精密科技", "zh-TW": "精密科技", "en-US": "Prism Tech" },
+  "version": "1.0.0",
+  "author": "MistCraft",
+  "preview": {
+    "description": {
+      "zh-CN": "悬浮导航、命令搜索与 Bento 商品展位。",
+      "zh-TW": "懸浮導覽、命令搜尋與 Bento 商品展位。",
+      "en-US": "Floating navigation, command search, and a Bento-style catalog."
+    }
+  },
+  "regions": {
+    "storefront": { "layout": "layout/AtelierLayout.vue", "productListView": "Home" },
+    "account": { "layout": "layout/AtelierLayout.vue" }
+  }
+}

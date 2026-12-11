@@ -12,7 +12,7 @@
           :alt="brandSiteName"
           class="h-8 max-w-[180px] shrink-0 object-contain"
         />
-        <span class="theme-wordmark-text">{{ brandSiteName }}</span>
+        <span v-if="!brandLogo" class="theme-wordmark-text">{{ brandSiteName }}</span>
       </router-link>
 
       <!-- Desktop Menu -->
@@ -257,7 +257,7 @@ const brandSiteName = computed(() => {
 
 const brandLogo = computed(() => {
   const raw = String(appStore.config?.brand?.site_logo || '').trim()
-  return raw ? getImageUrl(raw) : ''
+  return raw ? getImageUrl(raw) : '/mistcraft-line.svg'
 })
 
 const toggleMobileMenu = () => {

@@ -126,6 +126,12 @@ body.vault-tokens {
   flex-direction: column;
 }
 
+.vault-scope .harmony-home {
+  --font-head: var(--ui-home-font);
+  --font-body: var(--ui-home-font);
+  font-family: var(--ui-home-font);
+}
+
 /* ---------- Tokens: 暗色（跟随全局 .dark） ---------- */
 .dark .vault-scope,
 .dark body.vault-tokens {

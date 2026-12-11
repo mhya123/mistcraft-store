@@ -1,0 +1,126 @@
+@layer components {
+  .adwin-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 45;
+    border-bottom: 1px solid var(--ui-border);
+    background: var(--ui-bg-overlay);
+    backdrop-filter: blur(16px);
+  }
+
+  .adwin-header-inner {
+    display: flex;
+    min-height: 4.25rem;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .adwin-brand {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--ui-text-primary);
+    font-weight: 700;
+  }
+
+  .adwin-brand img {
+    width: auto;
+    height: 2rem;
+    max-width: min(30vw, 9.5rem);
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .adwin-brand-mark {
+    display: grid;
+    flex: 0 0 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--ui-border-strong);
+    border-radius: 0.625rem;
+    background: var(--ui-accent-soft);
+    color: var(--adwin-coral);
+  }
+
+  .adwin-header-links {
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    gap: 0.15rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-block: 0.25rem;
+  }
+
+  .adwin-header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+  }
+
+  .adwin-nav-link,
+  .adwin-icon-link,
+  .adwin-login {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--ui-radius-md);
+    color: var(--ui-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 140ms, background-color 140ms;
+  }
+
+  .adwin-nav-link {
+    padding: 0.45rem 0.65rem;
+    text-align: start;
+  }
+
+  .adwin-header-links .adwin-nav-link,
+  .adwin-login {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .adwin-nav-link svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  .adwin-icon-link {
+    position: relative;
+    width: 2.5rem;
+    justify-content: center;
+  }
+
+  .adwin-login {
+    padding-inline: 0.8rem;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-bg-soft);
+  }
+
+  .adwin-nav-link:hover,
+  .adwin-nav-link-active,
+  .adwin-icon-link:hover,
+  .adwin-login:hover {
+    background: var(--ui-accent-soft);
+    color: var(--adwin-coral);
+  }
+
+  .adwin-cart-count {
+    position: absolute;
+    inset: 0.05rem -0.15rem auto auto;
+    min-width: 1rem;
+    padding: 0 0.2rem;
+    border-radius: 0.5rem;
+    background: var(--adwin-coral);
+    color: var(--adwin-on-coral);
+    font-size: 0.625rem;
+    text-align: center;
+  }
+}

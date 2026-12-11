@@ -4,7 +4,7 @@ set -Eeuo pipefail
 umask 077
 
 readonly MANAGER_VERSION="1.0.0"
-readonly GITHUB_REPOSITORY="dujiao-next/dujiao-next"
+readonly GITHUB_REPOSITORY="mhya123/mistcraft-store"
 readonly GITHUB_API_URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/latest"
 readonly MANAGER_SOURCE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/scripts/dujiao-next-manager.sh"
 readonly SERVICE_USER="dujiao"
@@ -272,7 +272,7 @@ validate_admin_password() {
 }
 
 validate_destroy_phrase() {
-  [[ "$1" == "DELETE DUJIAO DATA" ]]
+  [[ "$1" == "DELETE MISTCRAFT DATA" ]]
 }
 
 validate_admin_path() {
@@ -318,12 +318,20 @@ archive_name_for() {
   local arch=$2
   validate_release_tag "$tag" || return 1
   [[ "$arch" == "x86_64" || "$arch" == "arm64" ]] || return 1
+  printf 'MistCraft_%s_Linux_%s.tar.gz' "$tag" "$arch"
+}
+
+legacy_archive_name_for() {
+  local tag=$1
+  local arch=$2
+  validate_release_tag "$tag" || return 1
+  [[ "$arch" == "x86_64" || "$arch" == "arm64" ]] || return 1
   printf 'dujiao-next_%s_Linux_%s.tar.gz' "$tag" "$arch"
 }
 
 validate_download_url() {
   local url=$1
-  [[ "$url" =~ ^https://github\.com/dujiao-next/dujiao-next/releases/download/[^/]+/[^/?#]+$ ]]
+  [[ "$url" =~ ^https://github\.com/mhya123/mistcraft-store/releases/download/[^/]+/[^/?#]+$ ]]
 }
 
 validate_effective_download_url() {
@@ -353,8 +361,13 @@ resolve_release_metadata() {
   tag=$(jq -er '.tag_name | select(type == "string")' "$metadata") || return 1
   validate_release_tag "$tag" || return 1
   asset_name=$(archive_name_for "$tag" "$arch") || return 1
-  checksum_name="dujiao-next_${tag#v}_checksums.txt"
+  checksum_name="MistCraft_${tag#v}_checksums.txt"
   archive_count=$(jq -r --arg name "$asset_name" '[.assets[] | select(.name == $name)] | length' "$metadata")
+  if [[ "$archive_count" == "0" ]]; then
+    asset_name=$(legacy_archive_name_for "$tag" "$arch") || return 1
+    checksum_name="dujiao-next_${tag#v}_checksums.txt"
+    archive_count=$(jq -r --arg name "$asset_name" '[.assets[] | select(.name == $name)] | length' "$metadata")
+  fi
   checksum_count=$(jq -r --arg name "$checksum_name" '[.assets[] | select(.name == $name)] | length' "$metadata")
   [[ "$archive_count" == "1" && "$checksum_count" == "1" ]] || return 1
   archive_url=$(jq -er --arg name "$asset_name" '.assets[] | select(.name == $name) | .browser_download_url | select(type == "string")' "$metadata") || return 1
@@ -991,7 +1004,7 @@ fetch_release() {
   tar -tvzf "$archive" > "${RUN_TMP}/archive.verbose"
   validate_archive_types < "${RUN_TMP}/archive.verbose" || die "Release 归档包含符号链接、硬链接或设备文件"
   local binary_member config_member
-  binary_member=$(select_archive_member "${RUN_TMP}/archive.list" dujiao-next) || die "Release 归档缺少唯一的 dujiao-next 二进制"
+  binary_member=$(select_archive_member "${RUN_TMP}/archive.list" mistcraft) || binary_member=$(select_archive_member "${RUN_TMP}/archive.list" dujiao-next) || die "Release 归档缺少唯一的 MistCraft 二进制"
   config_member=$(select_archive_member "${RUN_TMP}/archive.list" config.yml.example) || die "Release 归档缺少唯一的 config.yml.example"
   local extract_dir="${RUN_TMP}/extract"
   mkdir -p -- "$extract_dir"
@@ -1867,7 +1880,7 @@ uninstall_managed() {
 
   local destroy=false phrase=""
   if ui_yesno "保留恢复点" "卸载备份已保存到：\n${backup}\n\n是否连该备份也彻底销毁？默认建议保留。"; then
-    phrase=$(ui_input "最终确认" "输入 DELETE DUJIAO DATA 才会删除唯一恢复备份" "") || true
+    phrase=$(ui_input "最终确认" "输入 DELETE MISTCRAFT DATA 才会删除唯一恢复备份" "") || true
     validate_destroy_phrase "$phrase" && destroy=true
   fi
   if [[ "$destroy" == "true" ]]; then

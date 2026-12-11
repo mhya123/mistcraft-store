@@ -18,14 +18,14 @@ if not exist "%PROJECT_DIR%\config.yml" goto :missing_config
 pushd "%PROJECT_DIR%"
 if errorlevel 1 goto :missing_root
 echo Building the API executable...
-go build -o "%PROJECT_DIR%\dujiao-next-dev.exe" ./cmd/server
+go build -o "%PROJECT_DIR%\mistcraft-dev.exe" ./cmd/server
 if errorlevel 1 goto :build_failed
 popd
 
 set "SERVER_PORT=9091"
-start "Dujiao API :9091" /D "%PROJECT_DIR%" "%PROJECT_DIR%\dujiao-next-dev.exe"
-start "Dujiao User :5173" /D "%PROJECT_DIR%\frontend\user" cmd /k "corepack pnpm run dev"
-start "Dujiao Admin :5174" /D "%PROJECT_DIR%\frontend\admin" cmd /k "corepack pnpm run dev"
+start "MistCraft API :9091" /D "%PROJECT_DIR%" "%PROJECT_DIR%\mistcraft-dev.exe"
+start "MistCraft User :5173" /D "%PROJECT_DIR%\frontend\user" cmd /k "corepack pnpm run dev"
+start "MistCraft Admin :5174" /D "%PROJECT_DIR%\frontend\admin" cmd /k "corepack pnpm run dev"
 
 echo Development services started in separate command windows:
 echo   API:   http://localhost:9091

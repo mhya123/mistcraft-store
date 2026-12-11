@@ -28,11 +28,14 @@ const (
 	maxBinarySize = 200 << 20
 	// maxChecksumSize checksums.txt 只有几行，给足冗余即可
 	maxChecksumSize = 1 << 20
-	// binaryName 归档内可执行文件名，与 .goreleaser.yaml 的 builds.binary 一致
-	binaryName = "dujiao-next"
+	// binaryName 与 GoReleaser 的 builds.binary 一致；legacyBinaryName 仅用于过渡期旧版附件。
+	projectName       = "MistCraft"
+	binaryName        = "mistcraft"
+	legacyProjectName = "dujiao-next"
+	legacyBinaryName  = "dujiao-next"
 
 	downloadTimeout = 10 * time.Minute
-	updateUserAgent = "dujiao-next-self-updater"
+	updateUserAgent = "MistCraft-self-updater"
 )
 
 var (
@@ -104,7 +107,7 @@ func (u *Updater) applyLocked(ctx context.Context, release *version.Release, exe
 	// 临时目录必须与目标二进制同目录：os.Rename 只在同一文件系统内原子，
 	// 放 /tmp 很可能跨挂载点（尤其容器与独立 /tmp 分区），rename 会退化成 EXDEV 失败。
 	execDir := filepath.Dir(execPath)
-	tempDir, err := os.MkdirTemp(execDir, ".dujiao-update-*")
+	tempDir, err := os.MkdirTemp(execDir, ".mistcraft-update-*")
 	if err != nil {
 		return fmt.Errorf("create temp dir: %w", err)
 	}
@@ -129,8 +132,8 @@ func (u *Updater) applyLocked(ctx context.Context, release *version.Release, exe
 	}
 
 	report(StageExtracting, 0)
-	newBinary := filepath.Join(tempDir, binaryName+".new")
-	if err := extractBinary(archivePath, newBinary); err != nil {
+	newBinary := filepath.Join(tempDir, filepath.Base(execPath)+".new")
+	if err := extractBinary(archivePath, newBinary, binaryNameForAsset(assetName)); err != nil {
 		return fmt.Errorf("extract binary: %w", err)
 	}
 	if err := os.Chmod(newBinary, 0o755); err != nil {
@@ -246,36 +249,63 @@ func swapBinary(execPath, newBinary string) error {
 	return nil
 }
 
-// archivePrefix 归档文件名前缀。发行版里同时存在 dujiao-all_* 等其它归档，
+// archivePrefix 归档文件名前缀。发行版里同时存在其它项目的归档，
 // 只按平台后缀匹配会选错文件，必须连项目名一起限定。
-const archivePrefix = binaryName + "_"
+const (
+	archivePrefix       = projectName + "_"
+	legacyArchivePrefix = legacyProjectName + "_"
+)
 
 // selectAssets 从发行版附件中挑出当前平台的归档与校验和文件
 func selectAssets(assets []version.Asset) (archiveURL, checksumURL, assetName string, err error) {
 	suffix := PlatformAssetSuffix()
+	var currentArchiveURL, currentAssetName, currentChecksumURL string
+	var legacyArchiveURL, legacyAssetName, legacyChecksumURL string
+	var genericChecksumURL string
 	for _, a := range assets {
 		switch {
-		case isChecksumAsset(a.Name):
-			checksumURL = a.DownloadURL
+		case strings.HasPrefix(a.Name, archivePrefix) && strings.HasSuffix(a.Name, "checksums.txt"):
+			currentChecksumURL = a.DownloadURL
+		case strings.HasPrefix(a.Name, legacyArchivePrefix) && strings.HasSuffix(a.Name, "checksums.txt"):
+			legacyChecksumURL = a.DownloadURL
+		case a.Name == "checksums.txt":
+			genericChecksumURL = a.DownloadURL
 		case strings.HasPrefix(a.Name, archivePrefix) && strings.HasSuffix(a.Name, suffix):
-			archiveURL, assetName = a.DownloadURL, a.Name
+			currentArchiveURL, currentAssetName = a.DownloadURL, a.Name
+		case strings.HasPrefix(a.Name, legacyArchivePrefix) && strings.HasSuffix(a.Name, suffix):
+			legacyArchiveURL, legacyAssetName = a.DownloadURL, a.Name
 		}
 	}
-	if archiveURL == "" {
-		return "", "", "", fmt.Errorf("%w: %s%s", ErrAssetNotFound, archivePrefix, suffix)
+	if currentArchiveURL != "" {
+		if currentChecksumURL == "" {
+			currentChecksumURL = genericChecksumURL
+		}
+		return currentArchiveURL, currentChecksumURL, currentAssetName, nil
 	}
-	return archiveURL, checksumURL, assetName, nil
+	if legacyArchiveURL != "" {
+		if legacyChecksumURL == "" {
+			legacyChecksumURL = genericChecksumURL
+		}
+		return legacyArchiveURL, legacyChecksumURL, legacyAssetName, nil
+	}
+	return "", "", "", fmt.Errorf("%w: %s%s or %s%s", ErrAssetNotFound, archivePrefix, suffix, legacyArchivePrefix, suffix)
+}
+
+func binaryNameForAsset(assetName string) string {
+	if strings.HasPrefix(assetName, legacyArchivePrefix) {
+		return legacyBinaryName
+	}
+	return binaryName
 }
 
 // isChecksumAsset 识别校验和文件。
-// goreleaser 默认模板是 {{.ProjectName}}_{{.Version}}_checksums.txt
-// （实际发行版里形如 dujiao-next_1.3.1_checksums.txt，版本号不带 v 前缀），
+// GoReleaser 默认模板是 {{.ProjectName}}_{{.Version}}_checksums.txt；兼容旧版附件名，
 // 同时兼容显式配置成裸 checksums.txt 的情况。
 func isChecksumAsset(name string) bool {
 	if !strings.HasSuffix(name, "checksums.txt") {
 		return false
 	}
-	return name == "checksums.txt" || strings.HasPrefix(name, archivePrefix)
+	return name == "checksums.txt" || strings.HasPrefix(name, archivePrefix) || strings.HasPrefix(name, legacyArchivePrefix)
 }
 
 // validateDownloadURL 校验下载地址协议与主机白名单
@@ -445,13 +475,13 @@ func fileSHA256(path string) (string, error) {
 	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
-// extractBinary 从 tar.gz 归档中取出可执行文件写到 dest。
-// 归档里还有 config.yml.example / README.md，只提取 binaryName 一项。
+// extractBinary 从 tar.gz 归档中取出指定可执行文件写到 dest。
+// 归档里还有 config.yml.example / README.md，只提取当前附件对应的二进制。
 //
 // 写入前后都要卡尺寸：归档本身的 sha256 校验发生在解压之前，一个合法且校验通过的
 // 归档完全可能解出一个超大条目。如果这里只用 LimitReader 截断，io.Copy 会「成功」返回，
 // 一个被砍掉尾巴的二进制就这样通过 chmod 和 swap 上线，直到下次重启才暴露。
-func extractBinary(archivePath, dest string) error {
+func extractBinary(archivePath, dest, expectedBinaryName string) error {
 	f, err := os.Open(archivePath)
 	if err != nil {
 		return fmt.Errorf("open archive: %w", err)
@@ -468,7 +498,7 @@ func extractBinary(archivePath, dest string) error {
 	for {
 		header, err := tr.Next()
 		if err == io.EOF {
-			return fmt.Errorf("%s not found in archive", binaryName)
+			return fmt.Errorf("%s not found in archive", expectedBinaryName)
 		}
 		if err != nil {
 			return fmt.Errorf("read archive: %w", err)
@@ -478,12 +508,12 @@ func extractBinary(archivePath, dest string) error {
 		}
 		// 只按文件名匹配，忽略归档内层级；同时天然规避 ../ 路径穿越，
 		// 因为目标路径是我们自己拼的，从不采用归档里的 header.Name。
-		if filepath.Base(header.Name) != binaryName {
+		if filepath.Base(header.Name) != expectedBinaryName {
 			continue
 		}
 
 		if header.Size <= 0 || header.Size > maxBinarySize {
-			return fmt.Errorf("%s has invalid size %d bytes (limit %d)", binaryName, header.Size, int64(maxBinarySize))
+			return fmt.Errorf("%s has invalid size %d bytes (limit %d)", expectedBinaryName, header.Size, int64(maxBinarySize))
 		}
 
 		out, err := os.OpenFile(dest, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o755)

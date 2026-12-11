@@ -5,6 +5,8 @@ import { applyCustomScripts } from '../utils/customScripts'
 import { getImageUrl } from '../utils/image'
 import { getLocalizedText } from '../utils/resellerSiteConfig'
 import { initTheme } from '../utils/theme'
+import { getActiveTemplate } from '../templates/selection'
+import { templateCatalog } from '../templates/directory'
 import { detectLocale, setI18nLocale } from '../i18n'
 import { useHead } from '@unhead/vue'
 
@@ -81,8 +83,8 @@ export const useAppStore = defineStore('app', () => {
             const requestTime = Date.now()
             const response = await configAPI.get()
             config.value = response.data.data
-            // 站点默认主题：用户没手动切换过时按站长配置生效，切换过则保留用户选择
-            initTheme(config.value?.default_theme)
+            const template = templateCatalog.get(getActiveTemplate(config.value))
+            initTheme(config.value?.default_theme, template?.defaultTheme)
             // 计算服务器与客户端的时间偏移量
             if (config.value?.server_time) {
                 const responseTime = Date.now()
