@@ -5,12 +5,12 @@ import (
 	"testing"
 	"time"
 
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/shopspring/decimal"
 )

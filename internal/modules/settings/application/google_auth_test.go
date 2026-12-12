@@ -4,9 +4,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
 )
 
 func TestGoogleAuthSettingNormalizeValidateAndPublicConfig(t *testing.T) {

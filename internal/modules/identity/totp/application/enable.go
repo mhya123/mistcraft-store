@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/dujiao-next/internal/crypto"
+	"mistcraft.cn/mistcraft-store/internal/crypto"
 )
 
 var (

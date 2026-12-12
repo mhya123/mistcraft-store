@@ -4,9 +4,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/auditlog/contract"
-	"github.com/dujiao-next/internal/modules/auditlog/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // AuthzRecord 权限审计记录输入

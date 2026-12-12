@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	channelclientcontract "github.com/dujiao-next/internal/modules/channelclient/contract"
-	channelclientdomain "github.com/dujiao-next/internal/modules/channelclient/domain"
-	"github.com/dujiao-next/internal/upstream"
+	channelclientcontract "mistcraft.cn/mistcraft-store/internal/modules/channelclient/contract"
+	channelclientdomain "mistcraft.cn/mistcraft-store/internal/modules/channelclient/domain"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 )
 
 var _ channelclientcontract.Store = (*storeStub)(nil)

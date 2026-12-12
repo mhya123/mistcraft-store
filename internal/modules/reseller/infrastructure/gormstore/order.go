@@ -4,13 +4,13 @@ import (
 	"errors"
 	"strings"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
 	"gorm.io/gorm"
 )

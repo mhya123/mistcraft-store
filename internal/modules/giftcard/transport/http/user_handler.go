@@ -4,17 +4,17 @@ import (
 	"errors"
 	"strings"
 
-	giftcarddomain "github.com/dujiao-next/internal/modules/giftcard/domain"
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
+	giftcarddomain "mistcraft.cn/mistcraft-store/internal/modules/giftcard/domain"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	captcha "github.com/dujiao-next/internal/modules/captcha/contract"
-	captchahttp "github.com/dujiao-next/internal/modules/captcha/transport/http"
-	giftcardapp "github.com/dujiao-next/internal/modules/giftcard/application"
-	giftcardcontract "github.com/dujiao-next/internal/modules/giftcard/contract"
-	giftcardpresenter "github.com/dujiao-next/internal/modules/giftcard/transport/presenter"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	captcha "mistcraft.cn/mistcraft-store/internal/modules/captcha/contract"
+	captchahttp "mistcraft.cn/mistcraft-store/internal/modules/captcha/transport/http"
+	giftcardapp "mistcraft.cn/mistcraft-store/internal/modules/giftcard/application"
+	giftcardcontract "mistcraft.cn/mistcraft-store/internal/modules/giftcard/contract"
+	giftcardpresenter "mistcraft.cn/mistcraft-store/internal/modules/giftcard/transport/presenter"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

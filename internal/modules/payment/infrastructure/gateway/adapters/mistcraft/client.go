@@ -18,7 +18,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/dujiao-next/internal/modules/payment/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 )
 
 type apiClient struct {

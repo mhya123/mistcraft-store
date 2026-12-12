@@ -18,9 +18,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
 	"github.com/golang-jwt/jwt/v5"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
 )
 
 const (

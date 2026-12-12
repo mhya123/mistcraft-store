@@ -6,16 +6,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	dashboard "github.com/dujiao-next/internal/modules/dashboard/contract"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	dashboard "mistcraft.cn/mistcraft-store/internal/modules/dashboard/contract"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
 )
 
 func TestGetProfitOverviewDeductsRefundRecords(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func TestDefaultSettingRegistryCoversLegacyNormalizedKeys(t *testing.T) {

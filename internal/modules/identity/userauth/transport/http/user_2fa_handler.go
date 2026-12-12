@@ -5,10 +5,10 @@ import (
 	"errors"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	userpresenter "github.com/dujiao-next/internal/modules/identity/userauth/transport/presenter"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	userpresenter "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/transport/presenter"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

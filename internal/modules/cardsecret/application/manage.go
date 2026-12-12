@@ -4,8 +4,8 @@ import (
 	"strings"
 	"time"
 
-	cardsecretcontract "github.com/dujiao-next/internal/modules/cardsecret/contract"
-	cardsecretdomain "github.com/dujiao-next/internal/modules/cardsecret/domain"
+	cardsecretcontract "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/contract"
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
 )
 
 // ListCardSecretInput 卡密列表输入

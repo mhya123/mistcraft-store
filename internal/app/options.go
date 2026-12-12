@@ -4,8 +4,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/logger"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/logger"
 
 	"go.uber.org/zap"
 )

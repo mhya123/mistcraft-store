@@ -4,7 +4,7 @@ import (
 	"errors"
 	"time"
 
-	invitecodedomain "github.com/dujiao-next/internal/modules/identity/invitecode/domain"
+	invitecodedomain "mistcraft.cn/mistcraft-store/internal/modules/identity/invitecode/domain"
 
 	"gorm.io/gorm"
 )

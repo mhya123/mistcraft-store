@@ -4,9 +4,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/notification/contract"
-	"github.com/dujiao-next/internal/modules/notification/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 const (

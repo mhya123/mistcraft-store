@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	reconciliationcontract "github.com/dujiao-next/internal/modules/reconciliation/contract"
-	siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
-	"github.com/dujiao-next/internal/upstream"
+	reconciliationcontract "mistcraft.cn/mistcraft-store/internal/modules/reconciliation/contract"
+	siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 )
 
 type ConnectionProvider interface {

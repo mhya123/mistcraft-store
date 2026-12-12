@@ -3,8 +3,8 @@ package dashboardhttp
 import (
 	"testing"
 
-	dashboardcontract "github.com/dujiao-next/internal/modules/dashboard/contract"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	dashboardcontract "mistcraft.cn/mistcraft-store/internal/modules/dashboard/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func TestMapInventoryAlertsPreservesLocalizedAndSKUFields(t *testing.T) {

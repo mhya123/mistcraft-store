@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	affiliatecontract "github.com/dujiao-next/internal/modules/affiliate/contract"
-	affiliatedomain "github.com/dujiao-next/internal/modules/affiliate/domain"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	affiliatecontract "mistcraft.cn/mistcraft-store/internal/modules/affiliate/contract"
+	affiliatedomain "mistcraft.cn/mistcraft-store/internal/modules/affiliate/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"

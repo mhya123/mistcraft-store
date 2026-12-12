@@ -1,10 +1,10 @@
 package settingsbootstrap
 
 import (
-	"github.com/dujiao-next/internal/config"
-	captchaapp "github.com/dujiao-next/internal/modules/captcha/application"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	captchaapp "mistcraft.cn/mistcraft-store/internal/modules/captcha/application"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
 )
 
 type settingsCaptchaAdapter struct {

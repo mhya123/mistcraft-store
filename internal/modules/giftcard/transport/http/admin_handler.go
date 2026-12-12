@@ -7,14 +7,14 @@ import (
 	"strings"
 	"time"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	giftcardapp "github.com/dujiao-next/internal/modules/giftcard/application"
-	giftcardcontract "github.com/dujiao-next/internal/modules/giftcard/contract"
-	giftcarddomain "github.com/dujiao-next/internal/modules/giftcard/domain"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/money"
+	giftcardapp "mistcraft.cn/mistcraft-store/internal/modules/giftcard/application"
+	giftcardcontract "mistcraft.cn/mistcraft-store/internal/modules/giftcard/contract"
+	giftcarddomain "mistcraft.cn/mistcraft-store/internal/modules/giftcard/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/gin-gonic/gin"
 	"github.com/shopspring/decimal"

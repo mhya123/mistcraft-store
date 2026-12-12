@@ -3,9 +3,9 @@ package upstreamhttp
 import (
 	"testing"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func TestComputeSKUStockUsesRemainingManualStockWithoutSubtractingLockedAgain(t *testing.T) {

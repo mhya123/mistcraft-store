@@ -5,16 +5,16 @@ import (
 	"strconv"
 	"time"
 
-	mappingcontract "github.com/dujiao-next/internal/modules/catalog/mapping/contract"
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
-	siteconnectioncontract "github.com/dujiao-next/internal/modules/siteconnection/contract"
-	siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
+	mappingcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/contract"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
+	siteconnectioncontract "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/contract"
+	siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/logger"
-	"github.com/dujiao-next/internal/shared/money"
-	"github.com/dujiao-next/internal/upstream"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 )
 
 // ReapplyMarkup 对指定连接的所有映射商品重新应用加价规则。

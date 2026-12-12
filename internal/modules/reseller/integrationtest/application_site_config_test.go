@@ -5,12 +5,12 @@ import (
 	"errors"
 	"testing"
 
-	resellergormstore "github.com/dujiao-next/internal/modules/reseller/infrastructure/gormstore"
+	resellergormstore "mistcraft.cn/mistcraft-store/internal/modules/reseller/infrastructure/gormstore"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
-	resellermodule "github.com/dujiao-next/internal/modules/reseller/application"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	resellermodule "mistcraft.cn/mistcraft-store/internal/modules/reseller/application"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func TestResellerSiteConfigServiceUserUpdateRequiresActiveProfile(t *testing.T) {

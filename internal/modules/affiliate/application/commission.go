@@ -5,15 +5,15 @@ import (
 	"strings"
 	"time"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	affiliatecontract "github.com/dujiao-next/internal/modules/affiliate/contract"
-	affiliatedomain "github.com/dujiao-next/internal/modules/affiliate/domain"
+	affiliatecontract "mistcraft.cn/mistcraft-store/internal/modules/affiliate/contract"
+	affiliatedomain "mistcraft.cn/mistcraft-store/internal/modules/affiliate/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/shopspring/decimal"
 )

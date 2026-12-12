@@ -1,11 +1,11 @@
 package gormstore
 
 import (
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 	"time"
 
-	couponcontract "github.com/dujiao-next/internal/modules/coupon/contract"
-	coupondomain "github.com/dujiao-next/internal/modules/coupon/domain"
+	couponcontract "mistcraft.cn/mistcraft-store/internal/modules/coupon/contract"
+	coupondomain "mistcraft.cn/mistcraft-store/internal/modules/coupon/domain"
 
 	"gorm.io/gorm"
 )

@@ -3,10 +3,10 @@ package contract
 import (
 	"time"
 
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
 )
 
 // Repository owns all wallet aggregate persistence. Transactional callers

@@ -1,9 +1,9 @@
 package orderreader
 
 import (
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
-	procurementdomain "github.com/dujiao-next/internal/modules/procurement/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
+	procurementdomain "mistcraft.cn/mistcraft-store/internal/modules/procurement/domain"
 )
 
 type Source interface {

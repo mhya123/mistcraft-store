@@ -6,18 +6,18 @@ import (
 	"strconv"
 	"strings"
 
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
 
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/i18n"
-	productwrite "github.com/dujiao-next/internal/modules/catalog/product/application/write"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	"github.com/dujiao-next/internal/modules/catalog/product/manualform"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/i18n"
+	productwrite "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application/write"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/catalog/product/manualform"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/gin-gonic/gin"
 	"github.com/shopspring/decimal"

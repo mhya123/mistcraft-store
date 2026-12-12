@@ -3,8 +3,8 @@ package domain
 import (
 	"time"
 
-	"github.com/dujiao-next/internal/shared/jsonslice"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonslice"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // Coupon 优惠券

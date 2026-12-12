@@ -3,9 +3,9 @@ package domain
 import (
 	"time"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // 上游商品状态枚举（Mapping.UpstreamStatus）

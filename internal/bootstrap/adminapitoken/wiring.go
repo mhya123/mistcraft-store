@@ -1,11 +1,11 @@
 package adminapitokenbootstrap
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	"github.com/dujiao-next/internal/logger"
-	auditlogapp "github.com/dujiao-next/internal/modules/auditlog/application"
-	tokenhttp "github.com/dujiao-next/internal/modules/identity/adminapitoken/transport/http"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	auditlogapp "mistcraft.cn/mistcraft-store/internal/modules/auditlog/application"
+	tokenhttp "mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func NewHandler(c *container.Container) *tokenhttp.Handler {

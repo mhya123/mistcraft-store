@@ -4,14 +4,14 @@ import (
 	"context"
 	"errors"
 
-	mappingapp "github.com/dujiao-next/internal/modules/catalog/mapping/application"
-	mappingcontract "github.com/dujiao-next/internal/modules/catalog/mapping/contract"
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	siteconnectioncontract "github.com/dujiao-next/internal/modules/siteconnection/contract"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/upstream"
+	mappingapp "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/application"
+	mappingcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/contract"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	siteconnectioncontract "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/contract"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 
 	"github.com/gin-gonic/gin"
 )

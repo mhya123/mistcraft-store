@@ -4,18 +4,18 @@ import (
 	"errors"
 	"strings"
 
-	promotiondomain "github.com/dujiao-next/internal/modules/promotion/domain"
+	promotiondomain "mistcraft.cn/mistcraft-store/internal/modules/promotion/domain"
 
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	productpresenter "github.com/dujiao-next/internal/modules/catalog/product/transport/presenter"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	productpresenter "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/transport/presenter"
 
-	"github.com/dujiao-next/internal/constants"
-	domaincatalog "github.com/dujiao-next/internal/modules/catalog"
-	categorypresenter "github.com/dujiao-next/internal/modules/catalog/category/transport/presenter"
-	promotioncontract "github.com/dujiao-next/internal/modules/promotion/contract"
-	reseller "github.com/dujiao-next/internal/modules/reseller/contract"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	domaincatalog "mistcraft.cn/mistcraft-store/internal/modules/catalog"
+	categorypresenter "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/transport/presenter"
+	promotioncontract "mistcraft.cn/mistcraft-store/internal/modules/promotion/contract"
+	reseller "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // publicSKUView 内部 SKU 计算结构，用于装饰逻辑

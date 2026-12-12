@@ -3,15 +3,15 @@ package application
 import (
 	"testing"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func TestNeutralProfitStatusUnavailableWhenIneligible(t *testing.T) {

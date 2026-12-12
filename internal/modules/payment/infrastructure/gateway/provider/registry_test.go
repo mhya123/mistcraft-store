@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 type fakeProvider struct{ typ string }

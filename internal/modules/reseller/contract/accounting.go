@@ -3,7 +3,7 @@ package contract
 import (
 	"time"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
 	"github.com/shopspring/decimal"
 )

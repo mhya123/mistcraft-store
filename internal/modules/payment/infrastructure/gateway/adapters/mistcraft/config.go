@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/dujiao-next/internal/modules/payment/contract"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 const (

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/crypto"
+	"mistcraft.cn/mistcraft-store/internal/crypto"
 )
 
 func TestPrepareTOTPEnableRejectsExpiredPendingBeforeSideEffects(t *testing.T) {

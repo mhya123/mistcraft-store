@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/sitemap/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/sitemap/contract"
 )
 
 type catalogStub struct {

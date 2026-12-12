@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	"github.com/dujiao-next/internal/platform/http/response"
 	"github.com/gin-gonic/gin"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 )
 
 func TestBatchDeleteMediaReturnsCounts(t *testing.T) {

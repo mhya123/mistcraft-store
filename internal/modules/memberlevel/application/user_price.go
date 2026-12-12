@@ -3,9 +3,9 @@ package application
 import (
 	"strconv"
 
-	memberlevelcontract "github.com/dujiao-next/internal/modules/memberlevel/contract"
-	memberleveldomain "github.com/dujiao-next/internal/modules/memberlevel/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	memberlevelcontract "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/contract"
+	memberleveldomain "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/shopspring/decimal"
 )

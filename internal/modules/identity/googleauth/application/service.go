@@ -17,7 +17,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dujiao-next/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/config"
 
 	"github.com/golang-jwt/jwt/v5"
 )

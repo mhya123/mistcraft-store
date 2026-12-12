@@ -4,10 +4,10 @@ import (
 	"strings"
 	"time"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	giftcardcontract "github.com/dujiao-next/internal/modules/giftcard/contract"
-	giftcarddomain "github.com/dujiao-next/internal/modules/giftcard/domain"
+	giftcardcontract "mistcraft.cn/mistcraft-store/internal/modules/giftcard/contract"
+	giftcarddomain "mistcraft.cn/mistcraft-store/internal/modules/giftcard/domain"
 )
 
 // List 获取礼品卡列表。

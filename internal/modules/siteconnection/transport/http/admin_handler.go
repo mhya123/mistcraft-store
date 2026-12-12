@@ -3,12 +3,12 @@ package siteconnectionhttp
 import (
 	"errors"
 
-	ginutil "github.com/dujiao-next/internal/platform/http/ginutil"
+	ginutil "mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
 
-	siteconnectionapp "github.com/dujiao-next/internal/modules/siteconnection/application"
-	siteconnectioncontract "github.com/dujiao-next/internal/modules/siteconnection/contract"
-	siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
-	"github.com/dujiao-next/internal/platform/http/response"
+	siteconnectionapp "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/application"
+	siteconnectioncontract "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/contract"
+	siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

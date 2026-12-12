@@ -3,8 +3,8 @@ package productdomain
 import (
 	"time"
 
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 const (

@@ -4,10 +4,10 @@ import (
 	"context"
 	"time"
 
-	externalidentitydomain "github.com/dujiao-next/internal/modules/identity/externalidentity/domain"
-	googleauthapp "github.com/dujiao-next/internal/modules/identity/googleauth/application"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	"github.com/dujiao-next/internal/shared/mailbrand"
+	externalidentitydomain "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/domain"
+	googleauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/googleauth/application"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/mailbrand"
 )
 
 // VerificationEmailSender defines the only email capability required by user

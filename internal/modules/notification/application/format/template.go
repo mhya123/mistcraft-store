@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	settingsmessaging "github.com/dujiao-next/internal/modules/settings/schema/messaging"
-	"github.com/dujiao-next/internal/queue"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	settingsmessaging "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/messaging"
+	"mistcraft.cn/mistcraft-store/internal/queue"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 var notificationTemplateVariablePattern = regexp.MustCompile(`\{\{\s*([a-zA-Z0-9_]+)\s*\}\}`)

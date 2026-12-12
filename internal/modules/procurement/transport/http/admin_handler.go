@@ -5,10 +5,10 @@ import (
 	"strconv"
 	"strings"
 
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
-	procurementdomain "github.com/dujiao-next/internal/modules/procurement/domain"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
+	procurementdomain "mistcraft.cn/mistcraft-store/internal/modules/procurement/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

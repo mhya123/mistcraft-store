@@ -5,24 +5,24 @@ import (
 	"errors"
 	"fmt"
 
-	coupondomain "github.com/dujiao-next/internal/modules/coupon/domain"
+	coupondomain "mistcraft.cn/mistcraft-store/internal/modules/coupon/domain"
 
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	usercontract "github.com/dujiao-next/internal/modules/identity/user/contract"
+	usercontract "mistcraft.cn/mistcraft-store/internal/modules/identity/user/contract"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	"github.com/dujiao-next/internal/cache"
-	couponcontract "github.com/dujiao-next/internal/modules/coupon/contract"
-	externalidentitycontract "github.com/dujiao-next/internal/modules/identity/externalidentity/contract"
-	externalidentitydomain "github.com/dujiao-next/internal/modules/identity/externalidentity/domain"
-	adminusertransport "github.com/dujiao-next/internal/modules/identity/user/transport/http/admin"
-	userauthapp "github.com/dujiao-next/internal/modules/identity/userauth/application"
-	walletapp "github.com/dujiao-next/internal/modules/wallet/application"
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	couponcontract "mistcraft.cn/mistcraft-store/internal/modules/coupon/contract"
+	externalidentitycontract "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/contract"
+	externalidentitydomain "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/domain"
+	adminusertransport "mistcraft.cn/mistcraft-store/internal/modules/identity/user/transport/http/admin"
+	userauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/application"
+	walletapp "mistcraft.cn/mistcraft-store/internal/modules/wallet/application"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 type adminUserDirectoryAdapter struct {

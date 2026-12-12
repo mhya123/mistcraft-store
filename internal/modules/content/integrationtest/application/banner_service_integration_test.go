@@ -6,13 +6,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	contentapp "github.com/dujiao-next/internal/modules/content/application"
-	contentcontract "github.com/dujiao-next/internal/modules/content/contract"
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	"github.com/dujiao-next/internal/modules/content/infrastructure/gormstore"
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	contentapp "mistcraft.cn/mistcraft-store/internal/modules/content/application"
+	contentcontract "mistcraft.cn/mistcraft-store/internal/modules/content/contract"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/content/infrastructure/gormstore"
 )
 
 func newBannerServiceForTest(t *testing.T) (*contentapp.BannerService, *gorm.DB) {

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	giftcardcontract "github.com/dujiao-next/internal/modules/giftcard/contract"
+	giftcardcontract "mistcraft.cn/mistcraft-store/internal/modules/giftcard/contract"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 // Export 导出礼品卡。

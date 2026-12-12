@@ -6,18 +6,18 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	memberleveldomain "github.com/dujiao-next/internal/modules/memberlevel/domain"
-	refundapp "github.com/dujiao-next/internal/modules/order/application/refund"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	memberleveldomain "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/domain"
+	refundapp "mistcraft.cn/mistcraft-store/internal/modules/order/application/refund"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
 )
 
 // refundOrderForMode 分别调用手动退款与订单退款到钱包的真实入口。

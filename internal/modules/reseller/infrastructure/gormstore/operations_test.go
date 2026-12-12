@@ -4,14 +4,14 @@ import (
 	"testing"
 	"time"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func seedResellerOperationsOrder(t *testing.T, db *gorm.DB, profile resellerdomain.Profile, orderNo string, status string, amount string, createdAt time.Time) orderdomain.Order {

@@ -1,6 +1,6 @@
 package application
 
-import procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
+import procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
 
 type Options struct {
 	Repository         procurementcontract.Repository

@@ -3,10 +3,10 @@ package settingsapp
 import (
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
-	settingsstorefront "github.com/dujiao-next/internal/modules/settings/schema/storefront"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
+	settingsstorefront "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/storefront"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // GetActiveHomeAnnouncement returns the currently displayable announcement.

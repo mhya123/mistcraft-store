@@ -2,11 +2,11 @@ package gormstore
 
 import (
 	"fmt"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 
 	"gorm.io/gorm"
 )

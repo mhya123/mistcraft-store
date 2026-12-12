@@ -6,13 +6,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	apicredentialapp "github.com/dujiao-next/internal/modules/apicredential/application"
-	apicredentialcontract "github.com/dujiao-next/internal/modules/apicredential/contract"
-	apicredentialdomain "github.com/dujiao-next/internal/modules/apicredential/domain"
-	apicredentialgormstore "github.com/dujiao-next/internal/modules/apicredential/infrastructure/gormstore"
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	apicredentialapp "mistcraft.cn/mistcraft-store/internal/modules/apicredential/application"
+	apicredentialcontract "mistcraft.cn/mistcraft-store/internal/modules/apicredential/contract"
+	apicredentialdomain "mistcraft.cn/mistcraft-store/internal/modules/apicredential/domain"
+	apicredentialgormstore "mistcraft.cn/mistcraft-store/internal/modules/apicredential/infrastructure/gormstore"
 )
 
 func setupApiCredentialServiceTest(t *testing.T) (*apicredentialapp.Service, apicredentialcontract.Repository, *gorm.DB) {

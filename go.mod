@@ -1,4 +1,4 @@
-module github.com/dujiao-next
+module mistcraft.cn/mistcraft-store
 
 go 1.26.5
 

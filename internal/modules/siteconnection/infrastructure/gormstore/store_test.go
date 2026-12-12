@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	siteconnectioncontract "github.com/dujiao-next/internal/modules/siteconnection/contract"
-	siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	siteconnectioncontract "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/contract"
+	siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
 
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"

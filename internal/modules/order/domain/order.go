@@ -3,8 +3,8 @@ package domain
 import (
 	"time"
 
-	fulfillmentdomain "github.com/dujiao-next/internal/modules/fulfillment/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	fulfillmentdomain "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // Order 订单表

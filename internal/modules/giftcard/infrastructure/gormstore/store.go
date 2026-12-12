@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	giftcardcontract "github.com/dujiao-next/internal/modules/giftcard/contract"
-	giftcarddomain "github.com/dujiao-next/internal/modules/giftcard/domain"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	giftcardcontract "mistcraft.cn/mistcraft-store/internal/modules/giftcard/contract"
+	giftcarddomain "mistcraft.cn/mistcraft-store/internal/modules/giftcard/domain"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"

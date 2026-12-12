@@ -6,14 +6,14 @@ import (
 	"testing"
 	"time"
 
-	mappingcontract "github.com/dujiao-next/internal/modules/catalog/mapping/contract"
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	settingsintegration "github.com/dujiao-next/internal/modules/settings/schema/integration"
-	siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
-	"github.com/dujiao-next/internal/upstream"
+	mappingcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/contract"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	settingsintegration "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/integration"
+	siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 
 	"github.com/shopspring/decimal"
 )

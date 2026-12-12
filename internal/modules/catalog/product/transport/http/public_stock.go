@@ -3,12 +3,12 @@ package producthttp
 import (
 	"strings"
 
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	domaincatalog "github.com/dujiao-next/internal/modules/catalog"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	domaincatalog "mistcraft.cn/mistcraft-store/internal/modules/catalog"
 )
 
 func (h *PublicHandler) decorateProductStock(product *productdomain.Product, item *publicProductView) {

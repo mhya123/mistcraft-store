@@ -1,11 +1,11 @@
 package application
 
 import (
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func resolveSiteCurrency(settingService *settingsapp.Service) string {

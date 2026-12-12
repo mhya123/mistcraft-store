@@ -1,8 +1,8 @@
 package application
 
 import (
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // ItemDetail 购物车项详情。

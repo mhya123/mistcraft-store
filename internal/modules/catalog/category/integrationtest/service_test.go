@@ -5,16 +5,16 @@ import (
 	"testing"
 	"time"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	categoryapp "github.com/dujiao-next/internal/modules/catalog/category/application"
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
-	categorygormstore "github.com/dujiao-next/internal/modules/catalog/category/infrastructure/gormstore"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	categoryapp "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/application"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
+	categorygormstore "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func newCategoryServiceForTest(t *testing.T) (*categoryapp.Service, *gorm.DB) {

@@ -5,16 +5,16 @@ import (
 	"strconv"
 	"testing"
 
-	productwrite "github.com/dujiao-next/internal/modules/catalog/product/application/write"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productwrite "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application/write"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func TestProductServiceUpdateKeepsMappedProductFulfillmentUpstream(t *testing.T) {

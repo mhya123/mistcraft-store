@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	settingsstore "github.com/dujiao-next/internal/modules/settings/infrastructure/gormstore"
+	settingsstore "mistcraft.cn/mistcraft-store/internal/modules/settings/infrastructure/gormstore"
 
-	complianceapp "github.com/dujiao-next/internal/modules/compliance/application"
-	compliancetransport "github.com/dujiao-next/internal/modules/compliance/transport/http"
+	complianceapp "mistcraft.cn/mistcraft-store/internal/modules/compliance/application"
+	compliancetransport "mistcraft.cn/mistcraft-store/internal/modules/compliance/transport/http"
 
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"

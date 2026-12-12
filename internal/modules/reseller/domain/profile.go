@@ -3,8 +3,8 @@ package domain
 import (
 	"time"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // Profile 分销商资料。

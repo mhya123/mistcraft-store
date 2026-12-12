@@ -4,11 +4,11 @@ import (
 	"errors"
 	"testing"
 
-	memberlevelapp "github.com/dujiao-next/internal/modules/memberlevel/application"
-	memberlevelcontract "github.com/dujiao-next/internal/modules/memberlevel/contract"
-	memberleveldomain "github.com/dujiao-next/internal/modules/memberlevel/domain"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	memberlevelapp "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/application"
+	memberlevelcontract "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/contract"
+	memberleveldomain "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func newUserPriceServiceForTest(t *testing.T) (userID uint, svc interface {

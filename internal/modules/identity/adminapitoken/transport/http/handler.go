@@ -4,10 +4,10 @@ import (
 	"errors"
 	"time"
 
-	tokenapp "github.com/dujiao-next/internal/modules/identity/adminapitoken/application"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
 	"github.com/gin-gonic/gin"
+	tokenapp "mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/application"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 )
 
 type AuditEvent struct {

@@ -3,9 +3,9 @@ package producthttp
 import (
 	"testing"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func TestDecorateProductStock_AutoSkipsInactiveSKUs(t *testing.T) {

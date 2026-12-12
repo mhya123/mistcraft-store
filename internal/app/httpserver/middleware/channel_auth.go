@@ -5,12 +5,12 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/dujiao-next/internal/app/container"
-	"github.com/dujiao-next/internal/i18n"
-	"github.com/dujiao-next/internal/logger"
-	channelclientapp "github.com/dujiao-next/internal/modules/channelclient/application"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/upstream"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	"mistcraft.cn/mistcraft-store/internal/i18n"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	channelclientapp "mistcraft.cn/mistcraft-store/internal/modules/channelclient/application"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 
 	"github.com/gin-gonic/gin"
 )

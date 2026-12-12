@@ -1,6 +1,6 @@
 package contract
 
-import settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
+import settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
 
 type SettingReader interface {
 	GetOrderRiskControlConfig() (settingssecurity.OrderRiskControlConfig, error)

@@ -5,22 +5,22 @@ import (
 	"testing"
 	"time"
 
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 
-	cardsecretdomain "github.com/dujiao-next/internal/modules/cardsecret/domain"
-	fulfillmentdomain "github.com/dujiao-next/internal/modules/fulfillment/domain"
-	. "github.com/dujiao-next/internal/modules/order/application"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	ordergormstore "github.com/dujiao-next/internal/modules/order/infrastructure/gormstore"
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
+	fulfillmentdomain "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/domain"
+	. "mistcraft.cn/mistcraft-store/internal/modules/order/application"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	ordergormstore "mistcraft.cn/mistcraft-store/internal/modules/order/infrastructure/gormstore"
 
-	coupondomain "github.com/dujiao-next/internal/modules/coupon/domain"
+	coupondomain "mistcraft.cn/mistcraft-store/internal/modules/coupon/domain"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	productgormstore "github.com/dujiao-next/internal/modules/catalog/product/store/gormstore"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	productgormstore "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/store/gormstore"
 
-	"github.com/dujiao-next/internal/constants"
-	coupongormstore "github.com/dujiao-next/internal/modules/coupon/infrastructure/gormstore"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	coupongormstore "mistcraft.cn/mistcraft-store/internal/modules/coupon/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"

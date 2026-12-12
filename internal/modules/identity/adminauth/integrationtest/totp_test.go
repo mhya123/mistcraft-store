@@ -5,13 +5,13 @@ import (
 	"testing"
 	"time"
 
-	totpapplication "github.com/dujiao-next/internal/modules/identity/totp/application"
+	totpapplication "mistcraft.cn/mistcraft-store/internal/modules/identity/totp/application"
 
-	"github.com/dujiao-next/internal/config"
-	admincontract "github.com/dujiao-next/internal/modules/identity/admin/contract"
-	admindomain "github.com/dujiao-next/internal/modules/identity/admin/domain"
-	adminstore "github.com/dujiao-next/internal/modules/identity/admin/infrastructure/gormstore"
-	admintotpapp "github.com/dujiao-next/internal/modules/identity/adminauth/totp/application"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	admincontract "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/contract"
+	admindomain "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/domain"
+	adminstore "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/infrastructure/gormstore"
+	admintotpapp "mistcraft.cn/mistcraft-store/internal/modules/identity/adminauth/totp/application"
 
 	"github.com/glebarez/sqlite"
 	"github.com/pquerna/otp/totp"

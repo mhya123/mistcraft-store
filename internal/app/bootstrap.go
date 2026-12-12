@@ -3,11 +3,11 @@ package app
 import (
 	"errors"
 
-	"github.com/dujiao-next/internal/app/container"
-	"github.com/dujiao-next/internal/app/httpserver"
-	"github.com/dujiao-next/internal/app/jobs"
-	jobconsumer "github.com/dujiao-next/internal/app/jobs/consumer"
-	"github.com/dujiao-next/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	"mistcraft.cn/mistcraft-store/internal/app/httpserver"
+	"mistcraft.cn/mistcraft-store/internal/app/jobs"
+	jobconsumer "mistcraft.cn/mistcraft-store/internal/app/jobs/consumer"
+	"mistcraft.cn/mistcraft-store/internal/config"
 )
 
 // BuildRunner 构建服务运行器

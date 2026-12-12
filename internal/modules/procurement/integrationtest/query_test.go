@@ -8,13 +8,13 @@ import (
 	"testing"
 	"time"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
-	procurementdomain "github.com/dujiao-next/internal/modules/procurement/domain"
-	siteconnectionapp "github.com/dujiao-next/internal/modules/siteconnection/application"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
+	procurementdomain "mistcraft.cn/mistcraft-store/internal/modules/procurement/domain"
+	siteconnectionapp "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/application"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/shopspring/decimal"
 )

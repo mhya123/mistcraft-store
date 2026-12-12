@@ -4,13 +4,13 @@ import (
 	"errors"
 	"strings"
 
-	affiliatedomain "github.com/dujiao-next/internal/modules/affiliate/domain"
+	affiliatedomain "mistcraft.cn/mistcraft-store/internal/modules/affiliate/domain"
 
-	ginutil "github.com/dujiao-next/internal/platform/http/ginutil"
+	ginutil "mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
 
-	affiliateapp "github.com/dujiao-next/internal/modules/affiliate/application"
-	affiliatepresenter "github.com/dujiao-next/internal/modules/affiliate/transport/presenter"
-	"github.com/dujiao-next/internal/platform/http/response"
+	affiliateapp "mistcraft.cn/mistcraft-store/internal/modules/affiliate/application"
+	affiliatepresenter "mistcraft.cn/mistcraft-store/internal/modules/affiliate/transport/presenter"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 	"github.com/shopspring/decimal"

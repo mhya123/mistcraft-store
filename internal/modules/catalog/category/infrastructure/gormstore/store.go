@@ -5,10 +5,10 @@ import (
 	"strconv"
 	"time"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	categorycontract "github.com/dujiao-next/internal/modules/catalog/category/contract"
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
+	categorycontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/contract"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
 
 	"gorm.io/gorm"
 )

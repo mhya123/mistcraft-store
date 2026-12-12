@@ -3,8 +3,8 @@ package broadcastdomain
 import (
 	"time"
 
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/jsonslice"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonslice"
 )
 
 // Broadcast is a persisted Telegram broadcast job.

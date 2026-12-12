@@ -10,28 +10,28 @@ import (
 	"testing"
 	"time"
 
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
 
-	siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
+	siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	categoryapp "github.com/dujiao-next/internal/modules/catalog/category/application"
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
+	categoryapp "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/application"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	categorygormstore "github.com/dujiao-next/internal/modules/catalog/category/infrastructure/gormstore"
-	mappingapp "github.com/dujiao-next/internal/modules/catalog/mapping/application"
-	mappingcontract "github.com/dujiao-next/internal/modules/catalog/mapping/contract"
-	mappinggormstore "github.com/dujiao-next/internal/modules/catalog/mapping/infrastructure/gormstore"
-	mappinghttp "github.com/dujiao-next/internal/modules/catalog/mapping/transport/http"
-	productgormstore "github.com/dujiao-next/internal/modules/catalog/product/store/gormstore"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/upstream"
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	categorygormstore "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/infrastructure/gormstore"
+	mappingapp "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/application"
+	mappingcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/contract"
+	mappinggormstore "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/infrastructure/gormstore"
+	mappinghttp "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/transport/http"
+	productgormstore "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/store/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 )
 
 type adminNoopLocalMediaRecorder struct{}

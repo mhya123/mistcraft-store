@@ -3,9 +3,9 @@ package presenter
 import (
 	"time"
 
-	resellermodule "github.com/dujiao-next/internal/modules/reseller/contract"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
+	resellermodule "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 type ResellerOrderResp struct {

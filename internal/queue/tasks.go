@@ -3,8 +3,8 @@ package queue
 import (
 	"encoding/json"
 
-	"github.com/dujiao-next/internal/constants"
 	"github.com/hibiken/asynq"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 const (

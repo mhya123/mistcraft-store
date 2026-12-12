@@ -1,8 +1,8 @@
 package publicconfigwiring
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	publicconfigtransport "github.com/dujiao-next/internal/modules/settings/transport/http/public"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	publicconfigtransport "mistcraft.cn/mistcraft-store/internal/modules/settings/transport/http/public"
 )
 
 func NewHandler(c *container.Container) *publicconfigtransport.Handler {

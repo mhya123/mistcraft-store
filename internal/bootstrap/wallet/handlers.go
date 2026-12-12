@@ -1,9 +1,9 @@
 package walletbootstrap
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	channeluserwiring "github.com/dujiao-next/internal/bootstrap/channeluser"
-	wallettransport "github.com/dujiao-next/internal/modules/wallet/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	channeluserwiring "mistcraft.cn/mistcraft-store/internal/bootstrap/channeluser"
+	wallettransport "mistcraft.cn/mistcraft-store/internal/modules/wallet/transport/http"
 )
 
 type Handlers struct {

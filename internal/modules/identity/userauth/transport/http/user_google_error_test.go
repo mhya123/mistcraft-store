@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	"github.com/dujiao-next/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

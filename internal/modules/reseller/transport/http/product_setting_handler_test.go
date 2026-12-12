@@ -9,19 +9,19 @@ import (
 	"strings"
 	"testing"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	auditlogapp "github.com/dujiao-next/internal/modules/auditlog/application"
-	resellermodule "github.com/dujiao-next/internal/modules/reseller/application"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	adminhttp "github.com/dujiao-next/internal/modules/reseller/transport/http/admin"
-	userhttp "github.com/dujiao-next/internal/modules/reseller/transport/http/user"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	auditlogapp "mistcraft.cn/mistcraft-store/internal/modules/auditlog/application"
+	resellermodule "mistcraft.cn/mistcraft-store/internal/modules/reseller/application"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	adminhttp "mistcraft.cn/mistcraft-store/internal/modules/reseller/transport/http/admin"
+	userhttp "mistcraft.cn/mistcraft-store/internal/modules/reseller/transport/http/user"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/gin-gonic/gin"
 )

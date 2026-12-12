@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dujiao-next/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/config"
 )
 
 var bannerANSIPattern = regexp.MustCompile(`\x1b\[[0-9;]*m`)

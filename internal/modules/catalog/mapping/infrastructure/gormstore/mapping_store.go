@@ -4,9 +4,9 @@ import (
 	"errors"
 	"time"
 
-	mappingcontract "github.com/dujiao-next/internal/modules/catalog/mapping/contract"
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	mappingcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/contract"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 
 	"gorm.io/gorm"
 )

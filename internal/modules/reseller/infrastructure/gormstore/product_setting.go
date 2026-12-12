@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 
 	"gorm.io/gorm"
 )

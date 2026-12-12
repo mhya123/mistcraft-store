@@ -1,11 +1,11 @@
 package integrationtest
 
 import (
-	"github.com/dujiao-next/internal/config"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	resellermodule "github.com/dujiao-next/internal/modules/reseller/application"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	resellergormstore "github.com/dujiao-next/internal/modules/reseller/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	resellermodule "mistcraft.cn/mistcraft-store/internal/modules/reseller/application"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	resellergormstore "mistcraft.cn/mistcraft-store/internal/modules/reseller/infrastructure/gormstore"
 )
 
 // These aliases keep the integration scenarios concise while ensuring every

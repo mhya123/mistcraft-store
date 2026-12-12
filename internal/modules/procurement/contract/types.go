@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	procurementdomain "github.com/dujiao-next/internal/modules/procurement/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	procurementdomain "mistcraft.cn/mistcraft-store/internal/modules/procurement/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 type ListFilter struct {

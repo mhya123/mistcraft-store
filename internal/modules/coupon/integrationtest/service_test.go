@@ -6,16 +6,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	couponapp "github.com/dujiao-next/internal/modules/coupon/application"
-	couponcontract "github.com/dujiao-next/internal/modules/coupon/contract"
-	coupondomain "github.com/dujiao-next/internal/modules/coupon/domain"
-	coupongormstore "github.com/dujiao-next/internal/modules/coupon/infrastructure/gormstore"
-	"github.com/dujiao-next/internal/shared/jsonslice"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	couponapp "mistcraft.cn/mistcraft-store/internal/modules/coupon/application"
+	couponcontract "mistcraft.cn/mistcraft-store/internal/modules/coupon/contract"
+	coupondomain "mistcraft.cn/mistcraft-store/internal/modules/coupon/domain"
+	coupongormstore "mistcraft.cn/mistcraft-store/internal/modules/coupon/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonslice"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func newCouponServiceForTest(t *testing.T) (*couponapp.Service, *gorm.DB) {

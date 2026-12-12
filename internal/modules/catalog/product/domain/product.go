@@ -3,10 +3,10 @@ package productdomain
 import (
 	"time"
 
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/jsonslice"
-	"github.com/dujiao-next/internal/shared/money"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonslice"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // Product 商品表

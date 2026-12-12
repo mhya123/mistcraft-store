@@ -4,11 +4,11 @@ import (
 	"context"
 	"errors"
 
-	jobconsumer "github.com/dujiao-next/internal/app/jobs/consumer"
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/logger"
-	settingsintegration "github.com/dujiao-next/internal/modules/settings/schema/integration"
-	"github.com/dujiao-next/internal/queue"
+	jobconsumer "mistcraft.cn/mistcraft-store/internal/app/jobs/consumer"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	settingsintegration "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/integration"
+	"mistcraft.cn/mistcraft-store/internal/queue"
 
 	"github.com/hibiken/asynq"
 )

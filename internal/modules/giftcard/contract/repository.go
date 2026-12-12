@@ -3,12 +3,12 @@ package contract
 import (
 	"time"
 
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	giftcarddomain "github.com/dujiao-next/internal/modules/giftcard/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	giftcarddomain "mistcraft.cn/mistcraft-store/internal/modules/giftcard/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // ListFilter 礼品卡仓储列表筛选。

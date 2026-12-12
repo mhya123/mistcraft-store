@@ -3,13 +3,13 @@ package userhttp
 import (
 	"strings"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
-	resellermodule "github.com/dujiao-next/internal/modules/reseller/contract"
-	dto "github.com/dujiao-next/internal/modules/reseller/transport/http/presenter"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
 	"github.com/shopspring/decimal"
+	resellermodule "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	dto "mistcraft.cn/mistcraft-store/internal/modules/reseller/transport/http/presenter"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

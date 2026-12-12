@@ -46,14 +46,14 @@ func TestDownstreamCallbackLivesInCompleteVertical(t *testing.T) {
 	for _, forbiddenImport := range []string{
 		"net/http",
 		"github.com/hibiken/asynq",
-		"github.com/dujiao-next/internal/models",
-		"github.com/dujiao-next/internal/queue",
-		"github.com/dujiao-next/internal/upstream",
+		"mistcraft.cn/mistcraft-store/internal/models",
+		"mistcraft.cn/mistcraft-store/internal/queue",
+		"mistcraft.cn/mistcraft-store/internal/upstream",
 	} {
 		assertProductionImportsAbsent(t, applicationRoot, forbiddenImport)
 	}
-	assertProductionImportsAbsent(t, contractRoot, "github.com/dujiao-next/internal/models")
-	assertProductionImportsAbsent(t, domainRoot, "github.com/dujiao-next/internal/models")
+	assertProductionImportsAbsent(t, contractRoot, "mistcraft.cn/mistcraft-store/internal/models")
+	assertProductionImportsAbsent(t, domainRoot, "mistcraft.cn/mistcraft-store/internal/models")
 
 	for _, legacy := range []string{
 		filepath.Join(repositoryRoot, "internal", "models", "downstream_order_ref.go"),

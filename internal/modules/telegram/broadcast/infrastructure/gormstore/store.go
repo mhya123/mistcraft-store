@@ -3,8 +3,8 @@ package broadcaststore
 import (
 	"errors"
 
-	broadcastcontract "github.com/dujiao-next/internal/modules/telegram/broadcast/contract"
-	broadcastdomain "github.com/dujiao-next/internal/modules/telegram/broadcast/domain"
+	broadcastcontract "mistcraft.cn/mistcraft-store/internal/modules/telegram/broadcast/contract"
+	broadcastdomain "mistcraft.cn/mistcraft-store/internal/modules/telegram/broadcast/domain"
 
 	"gorm.io/gorm"
 )

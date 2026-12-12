@@ -3,8 +3,8 @@ package settingsstore
 import (
 	"errors"
 
-	"github.com/dujiao-next/internal/shared/jsonmap"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // SettingRecord is the persistence representation of a settings row.

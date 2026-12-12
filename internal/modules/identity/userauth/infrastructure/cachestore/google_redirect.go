@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/dujiao-next/internal/cache"
-	userauthapp "github.com/dujiao-next/internal/modules/identity/userauth/application"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	userauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/application"
 )
 
 const googleRedirectKeyPrefix = "user_auth:google_redirect"

@@ -3,8 +3,8 @@ package presenter
 import (
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func TestExtractUSDTWalletInfo(t *testing.T) {

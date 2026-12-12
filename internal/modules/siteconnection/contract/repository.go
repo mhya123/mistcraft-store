@@ -1,6 +1,6 @@
 package contract
 
-import siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
+import siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
 
 // ListFilter 是连接列表查询条件。
 type ListFilter struct {

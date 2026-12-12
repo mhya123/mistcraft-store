@@ -1,12 +1,12 @@
 package settingsapp
 
 import (
-	"github.com/dujiao-next/internal/constants"
-	settingsintegration "github.com/dujiao-next/internal/modules/settings/schema/integration"
-	settingsmessaging "github.com/dujiao-next/internal/modules/settings/schema/messaging"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
-	settingsstorefront "github.com/dujiao-next/internal/modules/settings/schema/storefront"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingsintegration "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/integration"
+	settingsmessaging "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/messaging"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
+	settingsstorefront "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/storefront"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // defaultSettingRegistry 显式登记通用 Update API 支持的归一化策略。

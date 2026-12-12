@@ -4,29 +4,29 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
 	"strings"
 	"time"
 
-	totpapplication "github.com/dujiao-next/internal/modules/identity/totp/application"
-	"github.com/dujiao-next/internal/shared/passwordpolicy"
+	totpapplication "mistcraft.cn/mistcraft-store/internal/modules/identity/totp/application"
+	"mistcraft.cn/mistcraft-store/internal/shared/passwordpolicy"
 
-	usercontract "github.com/dujiao-next/internal/modules/identity/user/contract"
+	usercontract "mistcraft.cn/mistcraft-store/internal/modules/identity/user/contract"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
 
-	"github.com/dujiao-next/internal/cache"
-	auditlogapp "github.com/dujiao-next/internal/modules/auditlog/application"
-	externalidentitydomain "github.com/dujiao-next/internal/modules/identity/externalidentity/domain"
-	googleauthapp "github.com/dujiao-next/internal/modules/identity/googleauth/application"
-	telegramauthapp "github.com/dujiao-next/internal/modules/identity/telegramauth/application"
-	userauthapp "github.com/dujiao-next/internal/modules/identity/userauth/application"
-	"github.com/dujiao-next/internal/modules/identity/userauth/challenge"
-	usertotpapp "github.com/dujiao-next/internal/modules/identity/userauth/totp/application"
-	userauthtransport "github.com/dujiao-next/internal/modules/identity/userauth/transport/http"
-	notificationcontract "github.com/dujiao-next/internal/modules/notification/contract"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	auditlogapp "mistcraft.cn/mistcraft-store/internal/modules/auditlog/application"
+	externalidentitydomain "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/domain"
+	googleauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/googleauth/application"
+	telegramauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/telegramauth/application"
+	userauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/application"
+	"mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/challenge"
+	usertotpapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/totp/application"
+	userauthtransport "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/transport/http"
+	notificationcontract "mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
 )
 
 // userProfileTransportAdapter 将用户认证服务适配为用户资料 transport 端口。

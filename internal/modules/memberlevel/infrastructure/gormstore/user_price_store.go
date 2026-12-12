@@ -4,8 +4,8 @@ import (
 	"errors"
 	"time"
 
-	memberlevelcontract "github.com/dujiao-next/internal/modules/memberlevel/contract"
-	memberleveldomain "github.com/dujiao-next/internal/modules/memberlevel/domain"
+	memberlevelcontract "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/contract"
+	memberleveldomain "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/domain"
 
 	"gorm.io/gorm"
 )

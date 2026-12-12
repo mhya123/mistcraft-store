@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func TestParseAndValidateConfig(t *testing.T) {

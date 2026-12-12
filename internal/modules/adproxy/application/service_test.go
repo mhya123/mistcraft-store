@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/dujiao-next/internal/modules/adproxy/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/adproxy/domain"
 )
 
 type gatewayStub struct {

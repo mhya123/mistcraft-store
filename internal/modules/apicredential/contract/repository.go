@@ -3,7 +3,7 @@ package contract
 import (
 	"time"
 
-	apicredentialdomain "github.com/dujiao-next/internal/modules/apicredential/domain"
+	apicredentialdomain "mistcraft.cn/mistcraft-store/internal/modules/apicredential/domain"
 )
 
 type ListFilter struct {

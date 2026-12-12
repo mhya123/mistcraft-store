@@ -3,11 +3,11 @@ package integrationtest
 import (
 	"testing"
 
-	cardsecretdomain "github.com/dujiao-next/internal/modules/cardsecret/domain"
-	cardsecretgormstore "github.com/dujiao-next/internal/modules/cardsecret/infrastructure/gormstore"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
+	cardsecretgormstore "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/infrastructure/gormstore"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func TestApplyAutoStockCounts_LegacyStockPrefersDefaultSKU(t *testing.T) {

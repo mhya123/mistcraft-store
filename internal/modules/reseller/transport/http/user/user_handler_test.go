@@ -10,12 +10,12 @@ import (
 	"strings"
 	"testing"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
-	resellermodule "github.com/dujiao-next/internal/modules/reseller/application"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	uploadcontract "github.com/dujiao-next/internal/modules/upload/contract"
-	"github.com/dujiao-next/internal/platform/http/response"
+	resellermodule "mistcraft.cn/mistcraft-store/internal/modules/reseller/application"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	uploadcontract "mistcraft.cn/mistcraft-store/internal/modules/upload/contract"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

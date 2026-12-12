@@ -17,9 +17,9 @@ import (
 	"sync"
 	"time"
 
-	siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
+	siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
 
-	"github.com/dujiao-next/internal/logger"
+	"mistcraft.cn/mistcraft-store/internal/logger"
 
 	"github.com/google/uuid"
 )

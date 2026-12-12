@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"time"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	dashboard "github.com/dujiao-next/internal/modules/dashboard/contract"
+	dashboard "mistcraft.cn/mistcraft-store/internal/modules/dashboard/contract"
 )
 
 // GetTopProducts 获取商品排行榜

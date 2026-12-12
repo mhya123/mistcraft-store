@@ -8,42 +8,42 @@ import (
 	"testing"
 	"time"
 
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 
-	fulfillmentdomain "github.com/dujiao-next/internal/modules/fulfillment/domain"
-	. "github.com/dujiao-next/internal/modules/order/application"
-	ordercontract "github.com/dujiao-next/internal/modules/order/contract"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	ordergormstore "github.com/dujiao-next/internal/modules/order/infrastructure/gormstore"
+	fulfillmentdomain "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/domain"
+	. "mistcraft.cn/mistcraft-store/internal/modules/order/application"
+	ordercontract "mistcraft.cn/mistcraft-store/internal/modules/order/contract"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	ordergormstore "mistcraft.cn/mistcraft-store/internal/modules/order/infrastructure/gormstore"
 
-	resellergormstore "github.com/dujiao-next/internal/modules/reseller/infrastructure/gormstore"
+	resellergormstore "mistcraft.cn/mistcraft-store/internal/modules/reseller/infrastructure/gormstore"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
-	coupondomain "github.com/dujiao-next/internal/modules/coupon/domain"
+	coupondomain "mistcraft.cn/mistcraft-store/internal/modules/coupon/domain"
 
-	promotiondomain "github.com/dujiao-next/internal/modules/promotion/domain"
+	promotiondomain "mistcraft.cn/mistcraft-store/internal/modules/promotion/domain"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
 
-	productgormstore "github.com/dujiao-next/internal/modules/catalog/product/store/gormstore"
+	productgormstore "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/store/gormstore"
 
-	userstore "github.com/dujiao-next/internal/modules/identity/user/infrastructure/gormstore"
+	userstore "mistcraft.cn/mistcraft-store/internal/modules/identity/user/infrastructure/gormstore"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	coupongormstore "github.com/dujiao-next/internal/modules/coupon/infrastructure/gormstore"
-	promotiongormstore "github.com/dujiao-next/internal/modules/promotion/infrastructure/gormstore"
-	resellermodule "github.com/dujiao-next/internal/modules/reseller/application"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	coupongormstore "mistcraft.cn/mistcraft-store/internal/modules/coupon/infrastructure/gormstore"
+	promotiongormstore "mistcraft.cn/mistcraft-store/internal/modules/promotion/infrastructure/gormstore"
+	resellermodule "mistcraft.cn/mistcraft-store/internal/modules/reseller/application"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 type fakeOrderTimeoutQueue struct {

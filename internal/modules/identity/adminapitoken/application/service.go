@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	admincontract "github.com/dujiao-next/internal/modules/identity/admin/contract"
-	tokencontract "github.com/dujiao-next/internal/modules/identity/adminapitoken/contract"
-	tokendomain "github.com/dujiao-next/internal/modules/identity/adminapitoken/domain"
+	admincontract "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/contract"
+	tokencontract "mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/contract"
+	tokendomain "mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/domain"
 )
 
 const Prefix = "dj_admin_"

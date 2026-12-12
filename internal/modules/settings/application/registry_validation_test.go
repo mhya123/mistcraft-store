@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func TestRegistryNormalizesRegisteredKeysAndPassesUnknownValuesThrough(t *testing.T) {

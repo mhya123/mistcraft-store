@@ -7,15 +7,15 @@ import (
 	"testing"
 	"time"
 
-	admindomain "github.com/dujiao-next/internal/modules/identity/admin/domain"
-	adminstore "github.com/dujiao-next/internal/modules/identity/admin/infrastructure/gormstore"
-	tokenapp "github.com/dujiao-next/internal/modules/identity/adminapitoken/application"
-	tokencontract "github.com/dujiao-next/internal/modules/identity/adminapitoken/contract"
-	tokendomain "github.com/dujiao-next/internal/modules/identity/adminapitoken/domain"
-	tokenstore "github.com/dujiao-next/internal/modules/identity/adminapitoken/infrastructure/gormstore"
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
+	admindomain "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/domain"
+	adminstore "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/infrastructure/gormstore"
+	tokenapp "mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/application"
+	tokencontract "mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/contract"
+	tokendomain "mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/domain"
+	tokenstore "mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/infrastructure/gormstore"
 )
 
 func setup(t *testing.T) (*gorm.DB, *tokenapp.Service, *adminstore.Store, *admindomain.Admin) {

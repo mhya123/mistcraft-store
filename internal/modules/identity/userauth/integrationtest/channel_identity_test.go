@@ -2,21 +2,21 @@ package integrationtest
 
 import (
 	"fmt"
-	userauthgormstore "github.com/dujiao-next/internal/modules/identity/userauth/infrastructure/gormstore"
+	userauthgormstore "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/infrastructure/gormstore"
 	"testing"
 	"time"
 
-	userstore "github.com/dujiao-next/internal/modules/identity/user/infrastructure/gormstore"
+	userstore "mistcraft.cn/mistcraft-store/internal/modules/identity/user/infrastructure/gormstore"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
-	emailverificationdomain "github.com/dujiao-next/internal/modules/identity/emailverification/domain"
-	emailverificationstore "github.com/dujiao-next/internal/modules/identity/emailverification/infrastructure/gormstore"
-	externalidentitydomain "github.com/dujiao-next/internal/modules/identity/externalidentity/domain"
-	externalidentitystore "github.com/dujiao-next/internal/modules/identity/externalidentity/infrastructure/gormstore"
-	userauthapp "github.com/dujiao-next/internal/modules/identity/userauth/application"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	emailverificationdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/emailverification/domain"
+	emailverificationstore "mistcraft.cn/mistcraft-store/internal/modules/identity/emailverification/infrastructure/gormstore"
+	externalidentitydomain "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/domain"
+	externalidentitystore "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/infrastructure/gormstore"
+	userauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/application"
 
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"

@@ -5,14 +5,14 @@ import (
 	"errors"
 	"time"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	captcha "github.com/dujiao-next/internal/modules/captcha/contract"
-	captchahttp "github.com/dujiao-next/internal/modules/captcha/transport/http"
-	userpresenter "github.com/dujiao-next/internal/modules/identity/userauth/transport/presenter"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	captcha "mistcraft.cn/mistcraft-store/internal/modules/captcha/contract"
+	captchahttp "mistcraft.cn/mistcraft-store/internal/modules/captcha/transport/http"
+	userpresenter "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/transport/presenter"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

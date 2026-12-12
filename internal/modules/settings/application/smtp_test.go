@@ -3,10 +3,10 @@ package settingsapp
 import (
 	"testing"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
-	settingsmessaging "github.com/dujiao-next/internal/modules/settings/schema/messaging"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingsmessaging "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/messaging"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 type mockSettingRepo struct {

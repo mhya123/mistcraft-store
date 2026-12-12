@@ -6,8 +6,8 @@ import (
 	"io"
 	"net/http"
 
-	adproxydomain "github.com/dujiao-next/internal/modules/adproxy/domain"
-	"github.com/dujiao-next/internal/platform/http/response"
+	adproxydomain "mistcraft.cn/mistcraft-store/internal/modules/adproxy/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

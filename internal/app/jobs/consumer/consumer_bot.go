@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/logger"
-	channelclientapp "github.com/dujiao-next/internal/modules/channelclient/application"
-	"github.com/dujiao-next/internal/queue"
-	"github.com/dujiao-next/internal/upstream"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	channelclientapp "mistcraft.cn/mistcraft-store/internal/modules/channelclient/application"
+	"mistcraft.cn/mistcraft-store/internal/queue"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 
 	"github.com/hibiken/asynq"
 )

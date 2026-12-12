@@ -3,12 +3,12 @@ package application
 import (
 	"time"
 
-	ordercontract "github.com/dujiao-next/internal/modules/order/contract"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	ordercontract "mistcraft.cn/mistcraft-store/internal/modules/order/contract"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	walletapp "github.com/dujiao-next/internal/modules/wallet/application"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
-	"github.com/dujiao-next/internal/shared/money"
+	walletapp "mistcraft.cn/mistcraft-store/internal/modules/wallet/application"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/shopspring/decimal"
 )

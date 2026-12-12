@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/logger"
-	downstreamcontract "github.com/dujiao-next/internal/modules/downstreamcallback/contract"
-	downstreamdomain "github.com/dujiao-next/internal/modules/downstreamcallback/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	downstreamcontract "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/contract"
+	downstreamdomain "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/domain"
 )
 
 const maxCallbackRetries = 5

@@ -1,8 +1,8 @@
 package adminauthzwiring
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	adminauthztransport "github.com/dujiao-next/internal/modules/identity/adminauthorization/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	adminauthztransport "mistcraft.cn/mistcraft-store/internal/modules/identity/adminauthorization/transport/http"
 )
 
 func NewHandler(c *container.Container) *adminauthztransport.AdminHandler {

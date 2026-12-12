@@ -3,8 +3,8 @@ package domain
 import (
 	"time"
 
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // OrderRefundRecord 退款记录

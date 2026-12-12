@@ -3,12 +3,12 @@ package promotionhttp
 import (
 	"errors"
 
-	promotionapp "github.com/dujiao-next/internal/modules/promotion/application"
-	promotioncontract "github.com/dujiao-next/internal/modules/promotion/contract"
-	promotiondomain "github.com/dujiao-next/internal/modules/promotion/domain"
-	ginutil "github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/money"
+	promotionapp "mistcraft.cn/mistcraft-store/internal/modules/promotion/application"
+	promotioncontract "mistcraft.cn/mistcraft-store/internal/modules/promotion/contract"
+	promotiondomain "mistcraft.cn/mistcraft-store/internal/modules/promotion/domain"
+	ginutil "mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/gin-gonic/gin"
 	"github.com/shopspring/decimal"

@@ -1,10 +1,10 @@
 package settingsbootstrap
 
 import (
-	"github.com/dujiao-next/internal/config"
-	telegramauthapp "github.com/dujiao-next/internal/modules/identity/telegramauth/application"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	telegramauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/telegramauth/application"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
 )
 
 type settingsTelegramAuthAdapter struct {

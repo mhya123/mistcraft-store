@@ -1,9 +1,9 @@
 package paymentbootstrap
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	paymenttransport "github.com/dujiao-next/internal/modules/payment/transport/http"
-	paymentcallbacktransport "github.com/dujiao-next/internal/modules/payment/transport/http/callback"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	paymenttransport "mistcraft.cn/mistcraft-store/internal/modules/payment/transport/http"
+	paymentcallbacktransport "mistcraft.cn/mistcraft-store/internal/modules/payment/transport/http/callback"
 )
 
 // Handlers is the complete payment HTTP entrypoint set assembled at the

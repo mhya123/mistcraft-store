@@ -3,7 +3,7 @@ package contract
 import (
 	"errors"
 
-	settingsmessaging "github.com/dujiao-next/internal/modules/settings/schema/messaging"
+	settingsmessaging "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/messaging"
 )
 
 var (

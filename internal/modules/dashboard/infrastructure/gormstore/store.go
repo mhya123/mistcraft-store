@@ -3,10 +3,10 @@ package gormstore
 import (
 	"time"
 
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	dashboard "github.com/dujiao-next/internal/modules/dashboard/contract"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	dashboard "mistcraft.cn/mistcraft-store/internal/modules/dashboard/contract"
 
 	"gorm.io/gorm"
 )

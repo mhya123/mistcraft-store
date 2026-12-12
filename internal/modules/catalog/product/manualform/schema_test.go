@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func TestValidateAndNormalizeManualFormRequiredMissing(t *testing.T) {

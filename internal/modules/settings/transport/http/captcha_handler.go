@@ -1,8 +1,8 @@
 package settingshttp
 
 import (
-	captcha "github.com/dujiao-next/internal/modules/captcha/contract"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
+	captcha "mistcraft.cn/mistcraft-store/internal/modules/captcha/contract"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
 
 	"github.com/gin-gonic/gin"
 )

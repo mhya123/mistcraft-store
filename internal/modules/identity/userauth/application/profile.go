@@ -5,12 +5,12 @@ import (
 	"strings"
 	"time"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	"github.com/dujiao-next/internal/shared/passwordpolicy"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/passwordpolicy"
 
-	"github.com/dujiao-next/internal/cache"
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/telegramidentity"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/telegramidentity"
 
 	"golang.org/x/crypto/bcrypt"
 )

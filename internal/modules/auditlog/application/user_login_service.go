@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/modules/auditlog/contract"
-	"github.com/dujiao-next/internal/modules/auditlog/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/domain"
 )
 
 // UserLoginService 用户登录日志服务

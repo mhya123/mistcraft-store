@@ -5,16 +5,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
-	settingsstore "github.com/dujiao-next/internal/modules/settings/infrastructure/gormstore"
-	"github.com/dujiao-next/internal/platform/database/gormdb"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
+	settingsstore "mistcraft.cn/mistcraft-store/internal/modules/settings/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/platform/database/gormdb"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func setupPaymentProviderRenameTestDB(t *testing.T) *gorm.DB {

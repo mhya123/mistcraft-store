@@ -4,12 +4,12 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/dujiao-next/internal/cache"
-	"github.com/dujiao-next/internal/constants"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
-	ginutil "github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
+	ginutil "mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 
 	"github.com/gin-gonic/gin"
 )

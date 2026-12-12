@@ -4,25 +4,25 @@ import (
 	"errors"
 	"fmt"
 
-	paymentapp "github.com/dujiao-next/internal/modules/payment/application"
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
+	paymentapp "mistcraft.cn/mistcraft-store/internal/modules/payment/application"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 
-	orderapp "github.com/dujiao-next/internal/modules/order/application"
-	ordercontract "github.com/dujiao-next/internal/modules/order/contract"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderapp "mistcraft.cn/mistcraft-store/internal/modules/order/application"
+	ordercontract "mistcraft.cn/mistcraft-store/internal/modules/order/contract"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	"github.com/dujiao-next/internal/app/container"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	"github.com/dujiao-next/internal/modules/catalog/product/manualform"
-	channeltransport "github.com/dujiao-next/internal/modules/channelapi/transport/http"
-	externalidentitydomain "github.com/dujiao-next/internal/modules/identity/externalidentity/domain"
-	userauthapp "github.com/dujiao-next/internal/modules/identity/userauth/application"
-	orderriskcontract "github.com/dujiao-next/internal/modules/orderrisk/contract"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/catalog/product/manualform"
+	channeltransport "mistcraft.cn/mistcraft-store/internal/modules/channelapi/transport/http"
+	externalidentitydomain "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/domain"
+	userauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/application"
+	orderriskcontract "mistcraft.cn/mistcraft-store/internal/modules/orderrisk/contract"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
 )
 
 // NewHandler connects application services to the channel HTTP

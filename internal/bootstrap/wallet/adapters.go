@@ -4,17 +4,17 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	orderapp "github.com/dujiao-next/internal/modules/order/application"
-	paymentapp "github.com/dujiao-next/internal/modules/payment/application"
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
-	walletapp "github.com/dujiao-next/internal/modules/wallet/application"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
-	wallettransport "github.com/dujiao-next/internal/modules/wallet/transport/http"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	orderapp "mistcraft.cn/mistcraft-store/internal/modules/order/application"
+	paymentapp "mistcraft.cn/mistcraft-store/internal/modules/payment/application"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
+	walletapp "mistcraft.cn/mistcraft-store/internal/modules/wallet/application"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
+	wallettransport "mistcraft.cn/mistcraft-store/internal/modules/wallet/transport/http"
 )
 
 // walletTransportAdapter composes wallet use cases with payment capabilities

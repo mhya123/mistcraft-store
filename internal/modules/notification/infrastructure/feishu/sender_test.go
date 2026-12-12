@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/dujiao-next/internal/modules/notification/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
 
 	larkcore "github.com/larksuite/oapi-sdk-go/v3/core"
 )

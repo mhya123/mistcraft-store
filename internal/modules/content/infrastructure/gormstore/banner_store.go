@@ -3,14 +3,14 @@ package gormstore
 import (
 	"context"
 	"errors"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 	"strconv"
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/content/contract"
-	"github.com/dujiao-next/internal/modules/content/domain"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/modules/content/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/content/domain"
 )
 
 // BannerStore 使用 GORM 持久化 Banner。

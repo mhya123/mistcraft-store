@@ -5,12 +5,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	broadcastcontract "github.com/dujiao-next/internal/modules/telegram/broadcast/contract"
-	broadcastdomain "github.com/dujiao-next/internal/modules/telegram/broadcast/domain"
-	notifycontract "github.com/dujiao-next/internal/modules/telegram/notify/contract"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/jsonslice"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	broadcastcontract "mistcraft.cn/mistcraft-store/internal/modules/telegram/broadcast/contract"
+	broadcastdomain "mistcraft.cn/mistcraft-store/internal/modules/telegram/broadcast/domain"
+	notifycontract "mistcraft.cn/mistcraft-store/internal/modules/telegram/notify/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonslice"
 )
 
 // ListInput describes broadcast-list pagination.

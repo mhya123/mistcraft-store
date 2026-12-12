@@ -14,7 +14,7 @@ import (
 	"testing"
 )
 
-const moduleImportPath = "github.com/dujiao-next"
+const moduleImportPath = "mistcraft.cn/mistcraft-store"
 
 type importViolation struct {
 	file       string

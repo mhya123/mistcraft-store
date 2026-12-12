@@ -4,10 +4,10 @@ import (
 	"strings"
 	"time"
 
-	ordercontract "github.com/dujiao-next/internal/modules/order/contract"
-	orderqueue "github.com/dujiao-next/internal/modules/order/infrastructure/queueadapter"
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
-	"github.com/dujiao-next/internal/queue"
+	ordercontract "mistcraft.cn/mistcraft-store/internal/modules/order/contract"
+	orderqueue "mistcraft.cn/mistcraft-store/internal/modules/order/infrastructure/queueadapter"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
+	"mistcraft.cn/mistcraft-store/internal/queue"
 
 	"github.com/hibiken/asynq"
 )

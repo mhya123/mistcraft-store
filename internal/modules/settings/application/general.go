@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 
-	settingscontract "github.com/dujiao-next/internal/modules/settings/contract"
-	settingsvalue "github.com/dujiao-next/internal/modules/settings/schema/value"
+	settingscontract "mistcraft.cn/mistcraft-store/internal/modules/settings/contract"
+	settingsvalue "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/value"
 )
 
 var (

@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
 	"github.com/gin-gonic/gin"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func TestPaymentCallbackRejectsUnknownPayload(t *testing.T) {

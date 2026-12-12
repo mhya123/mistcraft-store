@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/logger"
-	"github.com/dujiao-next/internal/modules/adproxy/contract"
-	adproxydomain "github.com/dujiao-next/internal/modules/adproxy/domain"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	"mistcraft.cn/mistcraft-store/internal/modules/adproxy/contract"
+	adproxydomain "mistcraft.cn/mistcraft-store/internal/modules/adproxy/domain"
 )
 
 // Client 通过 HTTP 访问广告网关。

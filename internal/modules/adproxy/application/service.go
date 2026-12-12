@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/dujiao-next/internal/modules/adproxy/contract"
-	"github.com/dujiao-next/internal/modules/adproxy/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/adproxy/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/adproxy/domain"
 )
 
 // Service 编排广告渲染与曝光上报用例。

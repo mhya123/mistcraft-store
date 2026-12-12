@@ -1,9 +1,9 @@
 package httpserver
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	"github.com/dujiao-next/internal/app/httpserver/middleware"
-	upstreamtransport "github.com/dujiao-next/internal/modules/upstreamapi/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	"mistcraft.cn/mistcraft-store/internal/app/httpserver/middleware"
+	upstreamtransport "mistcraft.cn/mistcraft-store/internal/modules/upstreamapi/transport/http"
 
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"

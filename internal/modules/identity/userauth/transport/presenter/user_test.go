@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func newMoney(s string) money.Amount {

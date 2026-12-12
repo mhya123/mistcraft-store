@@ -4,8 +4,8 @@ import (
 	"errors"
 	"time"
 
-	cardsecretcontract "github.com/dujiao-next/internal/modules/cardsecret/contract"
-	cardsecretdomain "github.com/dujiao-next/internal/modules/cardsecret/domain"
+	cardsecretcontract "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/contract"
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
 
 	"gorm.io/gorm"
 )

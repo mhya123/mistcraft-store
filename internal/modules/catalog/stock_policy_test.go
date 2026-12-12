@@ -3,7 +3,7 @@ package catalog
 import (
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func TestStockPolicyStatusKeepsContextThresholdsExplicit(t *testing.T) {

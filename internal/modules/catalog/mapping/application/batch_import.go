@@ -4,18 +4,18 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/dujiao-next/internal/cache"
+	"mistcraft.cn/mistcraft-store/internal/cache"
 	"time"
 
-	mappingcontract "github.com/dujiao-next/internal/modules/catalog/mapping/contract"
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
-	siteconnectioncontract "github.com/dujiao-next/internal/modules/siteconnection/contract"
+	mappingcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/contract"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
+	siteconnectioncontract "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/contract"
 
-	categoryapp "github.com/dujiao-next/internal/modules/catalog/category/application"
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
+	categoryapp "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/application"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
 
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/upstream"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 )
 
 // upstreamBatchScanMinIDs 按 ID 批量导入时，选中商品达到这个数量才考虑整站扫描。

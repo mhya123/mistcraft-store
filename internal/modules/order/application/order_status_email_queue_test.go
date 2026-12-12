@@ -4,15 +4,15 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/dujiao-next/internal/testkit/memorysettings"
+	"mistcraft.cn/mistcraft-store/internal/testkit/memorysettings"
 
-	orderqueueadapter "github.com/dujiao-next/internal/modules/order/infrastructure/queueadapter"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
+	orderqueueadapter "mistcraft.cn/mistcraft-store/internal/modules/order/infrastructure/queueadapter"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/queue"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/queue"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 type orderStatusEmailOrderRepoStub struct {

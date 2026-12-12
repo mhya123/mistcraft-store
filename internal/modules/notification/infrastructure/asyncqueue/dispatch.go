@@ -1,8 +1,8 @@
 package asyncqueue
 
 import (
-	"github.com/dujiao-next/internal/modules/notification/contract"
-	"github.com/dujiao-next/internal/queue"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
+	"mistcraft.cn/mistcraft-store/internal/queue"
 
 	"github.com/hibiken/asynq"
 )

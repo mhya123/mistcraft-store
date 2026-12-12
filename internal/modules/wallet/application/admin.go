@@ -1,9 +1,9 @@
 package application
 
 import (
-	"github.com/dujiao-next/internal/constants"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
 
 	"github.com/shopspring/decimal"
 )

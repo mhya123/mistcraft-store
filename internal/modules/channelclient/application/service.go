@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/crypto"
-	channelclientcontract "github.com/dujiao-next/internal/modules/channelclient/contract"
-	channelclientdomain "github.com/dujiao-next/internal/modules/channelclient/domain"
-	"github.com/dujiao-next/internal/upstream"
+	"mistcraft.cn/mistcraft-store/internal/crypto"
+	channelclientcontract "mistcraft.cn/mistcraft-store/internal/modules/channelclient/contract"
+	channelclientdomain "mistcraft.cn/mistcraft-store/internal/modules/channelclient/domain"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 )
 
 // Service 渠道客户端业务服务。

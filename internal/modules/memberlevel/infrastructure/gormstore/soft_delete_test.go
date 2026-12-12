@@ -5,13 +5,13 @@ import (
 	"testing"
 	"time"
 
-	memberlevelcontract "github.com/dujiao-next/internal/modules/memberlevel/contract"
-	memberleveldomain "github.com/dujiao-next/internal/modules/memberlevel/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	memberlevelcontract "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/contract"
+	memberleveldomain "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func newMemberLevelStoreTestDB(t *testing.T) *gorm.DB {

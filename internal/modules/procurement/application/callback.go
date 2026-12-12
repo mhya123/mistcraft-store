@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/logger"
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
 )
 
 // HandleUpstreamCallback 处理上游回调通知

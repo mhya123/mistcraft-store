@@ -3,7 +3,7 @@ package settingsapp
 import (
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func TestUpdateDashboardSettingNormalized(t *testing.T) {

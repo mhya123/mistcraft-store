@@ -1,11 +1,11 @@
 package notificationadapter
 
 import (
-	"github.com/dujiao-next/internal/constants"
-	notificationcontract "github.com/dujiao-next/internal/modules/notification/contract"
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
-	procurementdomain "github.com/dujiao-next/internal/modules/procurement/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	notificationcontract "mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
+	procurementdomain "mistcraft.cn/mistcraft-store/internal/modules/procurement/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 type Notifier struct {

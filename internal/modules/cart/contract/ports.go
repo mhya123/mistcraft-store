@@ -1,8 +1,8 @@
 package contract
 
 import (
-	"github.com/dujiao-next/internal/modules/cart/domain"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/cart/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 )
 
 // StoredItem 是购物车持久化端口返回的条目及其商品快照。

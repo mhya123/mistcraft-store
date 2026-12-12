@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/dujiao-next/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/config"
 )
 
 func TestNormalizeHost(t *testing.T) {

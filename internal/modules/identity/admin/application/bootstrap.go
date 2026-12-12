@@ -4,9 +4,9 @@ import (
 	"crypto/rand"
 	"strings"
 
-	"github.com/dujiao-next/internal/logger"
-	admincontract "github.com/dujiao-next/internal/modules/identity/admin/contract"
-	admindomain "github.com/dujiao-next/internal/modules/identity/admin/domain"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	admincontract "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/contract"
+	admindomain "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/domain"
 
 	"golang.org/x/crypto/bcrypt"
 )

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func TestBuildRedirectURLV1(t *testing.T) {

@@ -4,19 +4,19 @@ import (
 	"errors"
 	"strings"
 
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 
-	orderapp "github.com/dujiao-next/internal/modules/order/application"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
+	orderapp "mistcraft.cn/mistcraft-store/internal/modules/order/application"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	notificationformat "github.com/dujiao-next/internal/modules/notification/application/format"
-	notificationcontract "github.com/dujiao-next/internal/modules/notification/contract"
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
 	"go.uber.org/zap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	notificationformat "mistcraft.cn/mistcraft-store/internal/modules/notification/application/format"
+	notificationcontract "mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
 )
 
 func (s *PaymentService) enqueueOrderPaidAsync(order *orderdomain.Order, payment *paymentdomain.Payment, log *zap.SugaredLogger) {

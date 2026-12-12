@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	externalidentitydomain "github.com/dujiao-next/internal/modules/identity/externalidentity/domain"
-	telegramauthapp "github.com/dujiao-next/internal/modules/identity/telegramauth/application"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	externalidentitydomain "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/domain"
+	telegramauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/telegramauth/application"
 )
 
 // BindTelegramInput 绑定 Telegram 输入

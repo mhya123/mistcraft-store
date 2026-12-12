@@ -4,14 +4,14 @@ import (
 	"context"
 	"time"
 
-	dashboardcontract "github.com/dujiao-next/internal/modules/dashboard/contract"
-	"github.com/dujiao-next/internal/modules/notification/domain"
-	settingsmessaging "github.com/dujiao-next/internal/modules/settings/schema/messaging"
-	settingsstorefront "github.com/dujiao-next/internal/modules/settings/schema/storefront"
-	"github.com/dujiao-next/internal/queue"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/mailbrand"
-	"github.com/dujiao-next/internal/shared/money"
+	dashboardcontract "mistcraft.cn/mistcraft-store/internal/modules/dashboard/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/domain"
+	settingsmessaging "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/messaging"
+	settingsstorefront "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/storefront"
+	"mistcraft.cn/mistcraft-store/internal/queue"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/mailbrand"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 type SettingsReader interface {

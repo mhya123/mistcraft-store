@@ -1,9 +1,9 @@
 package catalogreader
 
 import (
-	categorycontract "github.com/dujiao-next/internal/modules/catalog/category/contract"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	"github.com/dujiao-next/internal/modules/sitemap/contract"
+	categorycontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/contract"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/sitemap/contract"
 )
 
 // Reader 将 Catalog 的仓储契约收窄为 Sitemap 投影。

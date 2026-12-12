@@ -7,9 +7,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/compliance/contract"
-	"github.com/dujiao-next/internal/modules/compliance/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/modules/compliance/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/compliance/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 const (

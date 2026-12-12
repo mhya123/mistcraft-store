@@ -7,9 +7,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	reportingdomain "github.com/dujiao-next/internal/modules/reporting/domain"
-	resellermodule "github.com/dujiao-next/internal/modules/reseller/application"
-	"github.com/dujiao-next/internal/platform/http/response"
+	reportingdomain "mistcraft.cn/mistcraft-store/internal/modules/reporting/domain"
+	resellermodule "mistcraft.cn/mistcraft-store/internal/modules/reseller/application"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

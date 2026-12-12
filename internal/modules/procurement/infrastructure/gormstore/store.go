@@ -4,11 +4,11 @@ import (
 	"errors"
 	"time"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
-	procurementdomain "github.com/dujiao-next/internal/modules/procurement/domain"
-	"github.com/dujiao-next/internal/modules/procurement/infrastructure/orderreader"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
+	procurementdomain "mistcraft.cn/mistcraft-store/internal/modules/procurement/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/procurement/infrastructure/orderreader"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"

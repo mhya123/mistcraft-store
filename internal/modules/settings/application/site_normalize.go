@@ -1,13 +1,13 @@
 package settingsapp
 
 import (
-	settingsvalue "github.com/dujiao-next/internal/modules/settings/schema/value"
+	settingsvalue "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/value"
 	"regexp"
 	"strings"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/contactlink"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/contactlink"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 var settingSupportedLanguages = append([]string(nil), constants.SupportedLocales...)

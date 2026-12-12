@@ -3,10 +3,10 @@ package productapplication
 import (
 	"strings"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	cardsecretdomain "github.com/dujiao-next/internal/modules/cardsecret/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
 )
 
 // ApplyAutoStockCounts 聚合卡密自动发货库存信息并填充到商品中

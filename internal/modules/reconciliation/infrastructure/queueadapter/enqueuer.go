@@ -1,8 +1,8 @@
 package queueadapter
 
 import (
-	reconciliationcontract "github.com/dujiao-next/internal/modules/reconciliation/contract"
-	"github.com/dujiao-next/internal/queue"
+	reconciliationcontract "mistcraft.cn/mistcraft-store/internal/modules/reconciliation/contract"
+	"mistcraft.cn/mistcraft-store/internal/queue"
 
 	"github.com/hibiken/asynq"
 )

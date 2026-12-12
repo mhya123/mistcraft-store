@@ -3,12 +3,12 @@ package gormstore
 import (
 	"strings"
 
-	cardsecretdomain "github.com/dujiao-next/internal/modules/cardsecret/domain"
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	dashboard "github.com/dujiao-next/internal/modules/dashboard/contract"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	dashboard "mistcraft.cn/mistcraft-store/internal/modules/dashboard/contract"
 
 	"gorm.io/gorm"
 )

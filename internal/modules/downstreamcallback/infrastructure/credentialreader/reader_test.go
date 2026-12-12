@@ -3,9 +3,9 @@ package credentialreader
 import (
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
-	apicredentialdomain "github.com/dujiao-next/internal/modules/apicredential/domain"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	apicredentialdomain "mistcraft.cn/mistcraft-store/internal/modules/apicredential/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 )
 
 type sourceStub struct {

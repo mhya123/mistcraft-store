@@ -3,18 +3,18 @@ package contract
 import (
 	"time"
 
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
-	affiliatecontract "github.com/dujiao-next/internal/modules/affiliate/contract"
-	cardsecretcontract "github.com/dujiao-next/internal/modules/cardsecret/contract"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	couponcontract "github.com/dujiao-next/internal/modules/coupon/contract"
-	fulfillmentcontract "github.com/dujiao-next/internal/modules/fulfillment/contract"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
+	affiliatecontract "mistcraft.cn/mistcraft-store/internal/modules/affiliate/contract"
+	cardsecretcontract "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/contract"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	couponcontract "mistcraft.cn/mistcraft-store/internal/modules/coupon/contract"
+	fulfillmentcontract "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/contract"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
 )
 
 // Store 是订单应用层所需的完整持久化端口。

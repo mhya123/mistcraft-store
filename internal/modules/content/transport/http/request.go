@@ -1,9 +1,9 @@
 package contenthttp
 
 import (
-	contentapp "github.com/dujiao-next/internal/modules/content/application"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	contentapp "mistcraft.cn/mistcraft-store/internal/modules/content/application"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // CreatePostRequest 创建或更新文章的 HTTP 请求。

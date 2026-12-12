@@ -1,14 +1,14 @@
 package application
 
 import (
-	"github.com/dujiao-next/internal/constants"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 	"strings"
 )
 

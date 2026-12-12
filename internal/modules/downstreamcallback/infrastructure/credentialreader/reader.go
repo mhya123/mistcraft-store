@@ -1,9 +1,9 @@
 package credentialreader
 
 import (
-	"github.com/dujiao-next/internal/constants"
-	apicredentialdomain "github.com/dujiao-next/internal/modules/apicredential/domain"
-	downstreamcontract "github.com/dujiao-next/internal/modules/downstreamcallback/contract"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	apicredentialdomain "mistcraft.cn/mistcraft-store/internal/modules/apicredential/domain"
+	downstreamcontract "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/contract"
 )
 
 // Source 是 API 凭证上下文暴露给防腐适配器的最小端口。

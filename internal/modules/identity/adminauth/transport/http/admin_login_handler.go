@@ -3,13 +3,13 @@ package adminauthhttp
 import (
 	"errors"
 
-	ginutil "github.com/dujiao-next/internal/platform/http/ginutil"
+	ginutil "mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/i18n"
-	captcha "github.com/dujiao-next/internal/modules/captcha/contract"
-	captchahttp "github.com/dujiao-next/internal/modules/captcha/transport/http"
-	"github.com/dujiao-next/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/i18n"
+	captcha "mistcraft.cn/mistcraft-store/internal/modules/captcha/contract"
+	captchahttp "mistcraft.cn/mistcraft-store/internal/modules/captcha/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

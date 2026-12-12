@@ -5,10 +5,10 @@ import (
 	"net/mail"
 	"strings"
 
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
-	"github.com/dujiao-next/internal/shared/mailbrand"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
+	"mistcraft.cn/mistcraft-store/internal/shared/mailbrand"
 )
 
 type mainBrandReader interface {

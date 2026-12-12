@@ -4,12 +4,12 @@ import (
 	"errors"
 	"fmt"
 
-	fulfillmentapp "github.com/dujiao-next/internal/modules/fulfillment/application"
-	fulfillmentdomain "github.com/dujiao-next/internal/modules/fulfillment/domain"
-	orderapp "github.com/dujiao-next/internal/modules/order/application"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	fulfillmentapp "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/application"
+	fulfillmentdomain "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/domain"
+	orderapp "mistcraft.cn/mistcraft-store/internal/modules/order/application"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	fulfillmenttransport "github.com/dujiao-next/internal/modules/fulfillment/transport/http"
+	fulfillmenttransport "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/transport/http"
 )
 
 type fulfillmentManualCreatorAdapter struct {

@@ -4,20 +4,20 @@ import (
 	"context"
 	"time"
 
-	paymentapp "github.com/dujiao-next/internal/modules/payment/application"
+	paymentapp "mistcraft.cn/mistcraft-store/internal/modules/payment/application"
 
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
-	settingsintegration "github.com/dujiao-next/internal/modules/settings/schema/integration"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
+	settingsintegration "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/integration"
 
-	"github.com/dujiao-next/internal/cache"
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
-	captchaapp "github.com/dujiao-next/internal/modules/captcha/application"
-	googleauthapp "github.com/dujiao-next/internal/modules/identity/googleauth/application"
-	telegramauthapp "github.com/dujiao-next/internal/modules/identity/telegramauth/application"
-	resellerapplication "github.com/dujiao-next/internal/modules/reseller/application"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	captchaapp "mistcraft.cn/mistcraft-store/internal/modules/captcha/application"
+	googleauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/googleauth/application"
+	telegramauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/telegramauth/application"
+	resellerapplication "mistcraft.cn/mistcraft-store/internal/modules/reseller/application"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 type publicConfigCacheAdapter struct{}

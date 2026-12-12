@@ -1,8 +1,8 @@
 package adminuserwiring
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	adminusertransport "github.com/dujiao-next/internal/modules/identity/user/transport/http/admin"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	adminusertransport "mistcraft.cn/mistcraft-store/internal/modules/identity/user/transport/http/admin"
 )
 
 func NewHandler(c *container.Container) *adminusertransport.AdminHandler {

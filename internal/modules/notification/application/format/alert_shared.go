@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/dujiao-next/internal/constants"
-	settingsstorefront "github.com/dujiao-next/internal/modules/settings/schema/storefront"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingsstorefront "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/storefront"
 )
 
 func thresholdValueByAlertType(setting settingsstorefront.DashboardAlertSetting, alertType string) int64 {

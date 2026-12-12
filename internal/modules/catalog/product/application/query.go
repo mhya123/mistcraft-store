@@ -5,13 +5,13 @@ import (
 	"strings"
 	"time"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
 
-	cardsecretcontract "github.com/dujiao-next/internal/modules/cardsecret/contract"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	reseller "github.com/dujiao-next/internal/modules/reseller/contract"
+	cardsecretcontract "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/contract"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	reseller "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
 )
 
 // ProductRepository 是读取应用服务所需的最小商品持久化端口。

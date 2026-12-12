@@ -3,10 +3,10 @@ package settingshttp
 import (
 	"errors"
 
-	ginutil "github.com/dujiao-next/internal/platform/http/ginutil"
+	ginutil "mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
 
-	settingsintegration "github.com/dujiao-next/internal/modules/settings/schema/integration"
-	"github.com/dujiao-next/internal/platform/http/response"
+	settingsintegration "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/integration"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

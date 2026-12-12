@@ -1,7 +1,7 @@
 package settingshttp
 
 import (
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
 
 	"github.com/gin-gonic/gin"
 )

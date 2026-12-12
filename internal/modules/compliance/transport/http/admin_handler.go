@@ -3,11 +3,11 @@ package compliancehttp
 import (
 	"errors"
 
-	complianceapp "github.com/dujiao-next/internal/modules/compliance/application"
-	compliancecontract "github.com/dujiao-next/internal/modules/compliance/contract"
-	compliancedomain "github.com/dujiao-next/internal/modules/compliance/domain"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	complianceapp "mistcraft.cn/mistcraft-store/internal/modules/compliance/application"
+	compliancecontract "mistcraft.cn/mistcraft-store/internal/modules/compliance/contract"
+	compliancedomain "mistcraft.cn/mistcraft-store/internal/modules/compliance/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

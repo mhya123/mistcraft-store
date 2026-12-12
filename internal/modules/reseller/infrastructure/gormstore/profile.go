@@ -4,10 +4,10 @@ import (
 	"errors"
 	"strings"
 
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"gorm.io/gorm"
 )

@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 
-	settingscontract "github.com/dujiao-next/internal/modules/settings/contract"
+	settingscontract "mistcraft.cn/mistcraft-store/internal/modules/settings/contract"
 )
 
 func TestUpdateOrderSettingNormalized(t *testing.T) {

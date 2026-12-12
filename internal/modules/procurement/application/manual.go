@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/logger"
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
 )
 
 // RetryManual 手动重试失败的采购单

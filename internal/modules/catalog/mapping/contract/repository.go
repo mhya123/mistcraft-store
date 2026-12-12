@@ -1,9 +1,9 @@
 package contract
 
 import (
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
-	mappingdomain "github.com/dujiao-next/internal/modules/catalog/mapping/domain"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
+	mappingdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 )
 
 // ListFilter 是商品映射列表筛选条件。

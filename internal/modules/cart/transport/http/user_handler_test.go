@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	cartcontract "github.com/dujiao-next/internal/modules/cart/contract"
-	"github.com/dujiao-next/internal/platform/http/response"
+	cartcontract "mistcraft.cn/mistcraft-store/internal/modules/cart/contract"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

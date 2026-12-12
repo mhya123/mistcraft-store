@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"testing"
 
-	downstreamcontract "github.com/dujiao-next/internal/modules/downstreamcallback/contract"
-	"github.com/dujiao-next/internal/upstream"
+	downstreamcontract "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/contract"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 )
 
 func TestClientSendsSignedCallback(t *testing.T) {

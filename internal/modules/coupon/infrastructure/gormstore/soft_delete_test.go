@@ -5,14 +5,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	couponcontract "github.com/dujiao-next/internal/modules/coupon/contract"
-	coupondomain "github.com/dujiao-next/internal/modules/coupon/domain"
-	"github.com/dujiao-next/internal/modules/coupon/infrastructure/gormstore"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	couponcontract "mistcraft.cn/mistcraft-store/internal/modules/coupon/contract"
+	coupondomain "mistcraft.cn/mistcraft-store/internal/modules/coupon/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/coupon/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func newCouponStoreTestDB(t *testing.T) *gorm.DB {

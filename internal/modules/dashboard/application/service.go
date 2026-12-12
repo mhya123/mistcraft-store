@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/cache"
-	dashboardcontract "github.com/dujiao-next/internal/modules/dashboard/contract"
-	reportingapp "github.com/dujiao-next/internal/modules/reporting/application"
-	reportingdomain "github.com/dujiao-next/internal/modules/reporting/domain"
-	settingsstorefront "github.com/dujiao-next/internal/modules/settings/schema/storefront"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	dashboardcontract "mistcraft.cn/mistcraft-store/internal/modules/dashboard/contract"
+	reportingapp "mistcraft.cn/mistcraft-store/internal/modules/reporting/application"
+	reportingdomain "mistcraft.cn/mistcraft-store/internal/modules/reporting/domain"
+	settingsstorefront "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/storefront"
 )
 
 const dashboardCacheTTL = 45 * time.Second

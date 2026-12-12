@@ -10,15 +10,15 @@ import (
 	"testing"
 	"time"
 
-	contentapp "github.com/dujiao-next/internal/modules/content/application"
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	localfilestore "github.com/dujiao-next/internal/modules/content/infrastructure/filestore/local"
-	"github.com/dujiao-next/internal/modules/content/infrastructure/gormstore"
-	contenttransport "github.com/dujiao-next/internal/modules/content/transport/http"
-	"github.com/dujiao-next/internal/platform/http/response"
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
+	contentapp "mistcraft.cn/mistcraft-store/internal/modules/content/application"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	localfilestore "mistcraft.cn/mistcraft-store/internal/modules/content/infrastructure/filestore/local"
+	"mistcraft.cn/mistcraft-store/internal/modules/content/infrastructure/gormstore"
+	contenttransport "mistcraft.cn/mistcraft-store/internal/modules/content/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 )
 
 func setupAdminContentHandlerTest(t *testing.T) (*contenttransport.AdminHandler, *contentapp.PostService, *gorm.DB) {

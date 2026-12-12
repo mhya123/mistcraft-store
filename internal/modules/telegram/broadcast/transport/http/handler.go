@@ -5,11 +5,11 @@ import (
 	"errors"
 	"strings"
 
-	broadcastapp "github.com/dujiao-next/internal/modules/telegram/broadcast/application"
-	broadcastdomain "github.com/dujiao-next/internal/modules/telegram/broadcast/domain"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	broadcastapp "mistcraft.cn/mistcraft-store/internal/modules/telegram/broadcast/application"
+	broadcastdomain "mistcraft.cn/mistcraft-store/internal/modules/telegram/broadcast/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 
 	"github.com/gin-gonic/gin"
 )

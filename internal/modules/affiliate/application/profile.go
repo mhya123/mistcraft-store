@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	affiliatedomain "github.com/dujiao-next/internal/modules/affiliate/domain"
+	affiliatedomain "mistcraft.cn/mistcraft-store/internal/modules/affiliate/domain"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 // UpdateAffiliateProfileStatus 管理端更新返利用户状态

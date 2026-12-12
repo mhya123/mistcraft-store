@@ -8,14 +8,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	fulfillmentdomain "github.com/dujiao-next/internal/modules/fulfillment/domain"
-	ordercontract "github.com/dujiao-next/internal/modules/order/contract"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	fulfillmentdomain "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/domain"
+	ordercontract "mistcraft.cn/mistcraft-store/internal/modules/order/contract"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func TestOrderStoreRequiresGuestCredentialSecret(t *testing.T) {

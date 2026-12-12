@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
-	channelclientapp "github.com/dujiao-next/internal/modules/channelclient/application"
-	externalidentitycontract "github.com/dujiao-next/internal/modules/identity/externalidentity/contract"
-	broadcastapp "github.com/dujiao-next/internal/modules/telegram/broadcast/application"
-	"github.com/dujiao-next/internal/queue"
+	channelclientapp "mistcraft.cn/mistcraft-store/internal/modules/channelclient/application"
+	externalidentitycontract "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/contract"
+	broadcastapp "mistcraft.cn/mistcraft-store/internal/modules/telegram/broadcast/application"
+	"mistcraft.cn/mistcraft-store/internal/queue"
 )
 
 type UserDirectory struct {

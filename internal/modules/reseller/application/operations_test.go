@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
 
-	reportingdomain "github.com/dujiao-next/internal/modules/reporting/domain"
 	"github.com/shopspring/decimal"
+	reportingdomain "mistcraft.cn/mistcraft-store/internal/modules/reporting/domain"
 )
 
 type operationsStoreStub struct {

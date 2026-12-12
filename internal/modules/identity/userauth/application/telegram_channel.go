@@ -4,12 +4,12 @@ import (
 	"strings"
 	"time"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	externalidentitydomain "github.com/dujiao-next/internal/modules/identity/externalidentity/domain"
-	telegramauthapp "github.com/dujiao-next/internal/modules/identity/telegramauth/application"
-	"github.com/dujiao-next/internal/telegramidentity"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	externalidentitydomain "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/domain"
+	telegramauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/telegramauth/application"
+	"mistcraft.cn/mistcraft-store/internal/telegramidentity"
 )
 
 // TelegramChannelIdentityInput Telegram 渠道身份输入

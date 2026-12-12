@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/captcha/contract"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
+	"mistcraft.cn/mistcraft-store/internal/modules/captcha/contract"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
 )
 
 // Client 通过 Cloudflare Siteverify API 校验 Turnstile 令牌。

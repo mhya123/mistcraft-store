@@ -3,7 +3,7 @@ package catalog
 import (
 	"strings"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 const (

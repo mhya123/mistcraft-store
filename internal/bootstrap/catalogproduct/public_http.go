@@ -1,12 +1,12 @@
 package catalogproductbootstrap
 
 import (
-	productapplication "github.com/dujiao-next/internal/modules/catalog/product/application"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	producthttp "github.com/dujiao-next/internal/modules/catalog/product/transport/http"
-	promotionapp "github.com/dujiao-next/internal/modules/promotion/application"
-	promotioncontract "github.com/dujiao-next/internal/modules/promotion/contract"
-	reseller "github.com/dujiao-next/internal/modules/reseller/contract"
+	productapplication "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	producthttp "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/transport/http"
+	promotionapp "mistcraft.cn/mistcraft-store/internal/modules/promotion/application"
+	promotioncontract "mistcraft.cn/mistcraft-store/internal/modules/promotion/contract"
+	reseller "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
 )
 
 // PublicHTTPDependencies 是公开 Product HTTP 入口的显式装配依赖。

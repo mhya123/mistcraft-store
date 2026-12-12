@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
 	"github.com/golang-jwt/jwt/v5"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func newTestTelegramAuthServiceOIDC(t *testing.T) *Service {

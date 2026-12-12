@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/notification/contract"
-	"github.com/dujiao-next/internal/modules/notification/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/domain"
 
 	"github.com/gin-gonic/gin"
 )

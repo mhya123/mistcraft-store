@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	captchacontract "github.com/dujiao-next/internal/modules/captcha/contract"
-	"github.com/dujiao-next/internal/platform/http/response"
+	captchacontract "mistcraft.cn/mistcraft-store/internal/modules/captcha/contract"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

@@ -6,14 +6,14 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/dujiao-next/internal/authz"
-	"github.com/dujiao-next/internal/i18n"
-	"github.com/dujiao-next/internal/logger"
-	auditlogapp "github.com/dujiao-next/internal/modules/auditlog/application"
-	admindomain "github.com/dujiao-next/internal/modules/identity/admin/domain"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/authz"
+	"mistcraft.cn/mistcraft-store/internal/i18n"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	auditlogapp "mistcraft.cn/mistcraft-store/internal/modules/auditlog/application"
+	admindomain "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 
 	"github.com/gin-gonic/gin"
 )

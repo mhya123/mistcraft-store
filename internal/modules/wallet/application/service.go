@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	settingscontract "github.com/dujiao-next/internal/modules/settings/contract"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
+	settingscontract "mistcraft.cn/mistcraft-store/internal/modules/settings/contract"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
 )
 
 const defaultCurrency = "CNY"

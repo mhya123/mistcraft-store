@@ -3,8 +3,8 @@ package queueadapter
 import (
 	"time"
 
-	downstreamcontract "github.com/dujiao-next/internal/modules/downstreamcallback/contract"
-	"github.com/dujiao-next/internal/queue"
+	downstreamcontract "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/contract"
+	"mistcraft.cn/mistcraft-store/internal/queue"
 
 	"github.com/hibiken/asynq"
 )

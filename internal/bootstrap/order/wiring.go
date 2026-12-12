@@ -1,8 +1,8 @@
 package orderwiring
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	ordertransport "github.com/dujiao-next/internal/modules/order/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	ordertransport "mistcraft.cn/mistcraft-store/internal/modules/order/transport/http"
 )
 
 // Handlers contains every order HTTP entrypoint required by the router.

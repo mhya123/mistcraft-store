@@ -1,10 +1,10 @@
 package categoryhttp
 
 import (
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
-	categorypresenter "github.com/dujiao-next/internal/modules/catalog/category/transport/presenter"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
+	categorypresenter "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/transport/presenter"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

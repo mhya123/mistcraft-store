@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"

@@ -11,23 +11,23 @@ import (
 	"testing"
 	"time"
 
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	productgormstore "github.com/dujiao-next/internal/modules/catalog/product/store/gormstore"
-	contentcontract "github.com/dujiao-next/internal/modules/content/contract"
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	contentgormstore "github.com/dujiao-next/internal/modules/content/infrastructure/gormstore"
-	dashboardgormstore "github.com/dujiao-next/internal/modules/dashboard/infrastructure/gormstore"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	productgormstore "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/store/gormstore"
+	contentcontract "mistcraft.cn/mistcraft-store/internal/modules/content/contract"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	contentgormstore "mistcraft.cn/mistcraft-store/internal/modules/content/infrastructure/gormstore"
+	dashboardgormstore "mistcraft.cn/mistcraft-store/internal/modules/dashboard/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/shopspring/decimal"
 	"gorm.io/driver/postgres"

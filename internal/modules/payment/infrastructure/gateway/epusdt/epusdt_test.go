@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func TestParseConfigAndNormalizeDefaults(t *testing.T) {

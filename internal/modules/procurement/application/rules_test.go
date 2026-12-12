@@ -1,11 +1,11 @@
 package application
 
 import (
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // ── Unit tests for pure functions ──

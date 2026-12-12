@@ -3,7 +3,7 @@ package settingsstorefront
 import (
 	_ "embed"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 //go:embed legal/terms.zh-CN.html

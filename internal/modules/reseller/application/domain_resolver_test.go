@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"testing"
 
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
 
-	"github.com/dujiao-next/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/config"
 )
 
 type resellerResolverRepoStub struct {

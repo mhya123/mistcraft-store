@@ -1,12 +1,12 @@
 package contract
 
 import (
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	memberleveldomain "github.com/dujiao-next/internal/modules/memberlevel/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	memberleveldomain "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/domain"
 )
 
 type ListFilter struct {

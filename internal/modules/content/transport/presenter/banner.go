@@ -1,8 +1,8 @@
 package presenter
 
 import (
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // BannerResp 前台 Banner 响应

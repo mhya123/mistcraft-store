@@ -3,7 +3,7 @@ package productdomain
 import (
 	"strings"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func hasMultipleActiveSKUs(product *Product) bool {

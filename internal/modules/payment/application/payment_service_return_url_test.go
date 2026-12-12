@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func TestResolveTenantReturnURLMainTenantKeepsConfigFallback(t *testing.T) {

@@ -5,11 +5,11 @@ import (
 	"errors"
 	"testing"
 
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
-	"github.com/dujiao-next/internal/modules/payment/infrastructure/gateway/tokenpay"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gateway/tokenpay"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func TestTokenpayAdapter_Type(t *testing.T) {

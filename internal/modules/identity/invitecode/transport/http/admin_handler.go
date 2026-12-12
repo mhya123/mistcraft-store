@@ -5,12 +5,12 @@ import (
 	"strings"
 	"time"
 
-	invitecodeapp "github.com/dujiao-next/internal/modules/identity/invitecode/application"
-	invitecodedomain "github.com/dujiao-next/internal/modules/identity/invitecode/domain"
-	usercontract "github.com/dujiao-next/internal/modules/identity/user/contract"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	invitecodeapp "mistcraft.cn/mistcraft-store/internal/modules/identity/invitecode/application"
+	invitecodedomain "mistcraft.cn/mistcraft-store/internal/modules/identity/invitecode/domain"
+	usercontract "mistcraft.cn/mistcraft-store/internal/modules/identity/user/contract"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

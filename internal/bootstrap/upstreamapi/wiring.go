@@ -5,20 +5,20 @@ import (
 	"fmt"
 	"time"
 
-	paymentapp "github.com/dujiao-next/internal/modules/payment/application"
+	paymentapp "mistcraft.cn/mistcraft-store/internal/modules/payment/application"
 
-	orderapp "github.com/dujiao-next/internal/modules/order/application"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderapp "mistcraft.cn/mistcraft-store/internal/modules/order/application"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/app/container"
-	productapplication "github.com/dujiao-next/internal/modules/catalog/product/application"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	"github.com/dujiao-next/internal/modules/catalog/product/manualform"
-	upstreamtransport "github.com/dujiao-next/internal/modules/upstreamapi/transport/http"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	productapplication "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/catalog/product/manualform"
+	upstreamtransport "mistcraft.cn/mistcraft-store/internal/modules/upstreamapi/transport/http"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // NewHandler connects application services to the upstream HTTP

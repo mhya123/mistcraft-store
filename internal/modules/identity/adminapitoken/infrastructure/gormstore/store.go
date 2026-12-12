@@ -4,8 +4,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/identity/adminapitoken/domain"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/domain"
 )
 
 type Store struct{ db *gorm.DB }

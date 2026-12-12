@@ -5,15 +5,15 @@ import (
 	"reflect"
 	"testing"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	cardsecretcontract "github.com/dujiao-next/internal/modules/cardsecret/contract"
-	cardsecretdomain "github.com/dujiao-next/internal/modules/cardsecret/domain"
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	cardsecretcontract "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/contract"
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
 )
 
 type productRepositoryStub struct {

@@ -3,15 +3,15 @@ package gormstore
 import (
 	"context"
 	"errors"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 	"strconv"
 	"strings"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/modules/content/contract"
-	"github.com/dujiao-next/internal/modules/content/domain"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/modules/content/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/content/domain"
 )
 
 // PostStore 使用 GORM 持久化文章和文章商品关联。

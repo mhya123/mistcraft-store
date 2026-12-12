@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	notifycontract "github.com/dujiao-next/internal/modules/telegram/notify/contract"
+	notifycontract "mistcraft.cn/mistcraft-store/internal/modules/telegram/notify/contract"
 )
 
 type rewriteTelegramTransport struct {

@@ -3,8 +3,8 @@ package domain
 import (
 	"time"
 
-	admindomain "github.com/dujiao-next/internal/modules/identity/admin/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	admindomain "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // WithdrawRequest 推广返利提现申请

@@ -1,8 +1,8 @@
 package productadapter
 
 import (
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	couponcontract "github.com/dujiao-next/internal/modules/coupon/contract"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	couponcontract "mistcraft.cn/mistcraft-store/internal/modules/coupon/contract"
 )
 
 // Adapter 把规格仓储适配为优惠券规格目录端口。

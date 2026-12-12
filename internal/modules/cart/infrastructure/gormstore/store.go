@@ -3,9 +3,9 @@ package gormstore
 import (
 	"errors"
 
-	"github.com/dujiao-next/internal/modules/cart/contract"
-	"github.com/dujiao-next/internal/modules/cart/domain"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/cart/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/cart/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
 	"gorm.io/gorm"
 )

@@ -5,13 +5,13 @@ import (
 	"errors"
 	"testing"
 
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/modules/payment/infrastructure/gateway/provider"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gateway/provider"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // recordingCapturer 捕获传入 ValidateConfig 的第二参数,用于回归测试。

@@ -1,9 +1,9 @@
 package contenthttp
 
 import (
-	contentcontract "github.com/dujiao-next/internal/modules/content/contract"
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	contentcontract "mistcraft.cn/mistcraft-store/internal/modules/content/contract"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // AdminPostProductRef 是后台文章编辑回填使用的关联商品精简结构。

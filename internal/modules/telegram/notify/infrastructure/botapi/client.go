@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	notifycontract "github.com/dujiao-next/internal/modules/telegram/notify/contract"
+	notifycontract "mistcraft.cn/mistcraft-store/internal/modules/telegram/notify/contract"
 )
 
 type telegramSendMessageResponse struct {

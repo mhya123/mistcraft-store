@@ -3,12 +3,12 @@ package couponhttp
 import (
 	"errors"
 
-	couponapp "github.com/dujiao-next/internal/modules/coupon/application"
-	couponcontract "github.com/dujiao-next/internal/modules/coupon/contract"
-	coupondomain "github.com/dujiao-next/internal/modules/coupon/domain"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/money"
+	couponapp "mistcraft.cn/mistcraft-store/internal/modules/coupon/application"
+	couponcontract "mistcraft.cn/mistcraft-store/internal/modules/coupon/contract"
+	coupondomain "mistcraft.cn/mistcraft-store/internal/modules/coupon/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/gin-gonic/gin"
 	"github.com/shopspring/decimal"

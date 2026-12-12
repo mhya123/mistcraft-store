@@ -3,7 +3,7 @@ package application
 import (
 	"time"
 
-	cardsecretdomain "github.com/dujiao-next/internal/modules/cardsecret/domain"
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
 )
 
 // CardSecretStats 卡密统计

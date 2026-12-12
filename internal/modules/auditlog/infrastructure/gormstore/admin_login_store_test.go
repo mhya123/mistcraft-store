@@ -3,10 +3,10 @@ package gormstore_test
 import (
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/modules/auditlog/contract"
-	"github.com/dujiao-next/internal/modules/auditlog/domain"
-	auditloggormstore "github.com/dujiao-next/internal/modules/auditlog/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/domain"
+	auditloggormstore "mistcraft.cn/mistcraft-store/internal/modules/auditlog/infrastructure/gormstore"
 
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"

@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/dujiao-next/internal/i18n"
-	memberleveldomain "github.com/dujiao-next/internal/modules/memberlevel/domain"
-	memberlevelpresenter "github.com/dujiao-next/internal/modules/memberlevel/transport/presenter"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/i18n"
+	memberleveldomain "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/domain"
+	memberlevelpresenter "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/transport/presenter"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 
 	"github.com/gin-gonic/gin"
 )

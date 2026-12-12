@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/dujiao-next/internal/config"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
-	notifycontract "github.com/dujiao-next/internal/modules/telegram/notify/contract"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
+	notifycontract "mistcraft.cn/mistcraft-store/internal/modules/telegram/notify/contract"
 )
 
 type settingReaderStub struct {

@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/cache"
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/crypto"
-	admincontract "github.com/dujiao-next/internal/modules/identity/admin/contract"
-	admindomain "github.com/dujiao-next/internal/modules/identity/admin/domain"
-	totpapplication "github.com/dujiao-next/internal/modules/identity/totp/application"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/crypto"
+	admincontract "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/contract"
+	admindomain "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/domain"
+	totpapplication "mistcraft.cn/mistcraft-store/internal/modules/identity/totp/application"
 
 	"github.com/pquerna/otp/totp"
 	"github.com/redis/go-redis/v9"

@@ -3,10 +3,10 @@ package integrationtest
 import (
 	"testing"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	userauthapp "github.com/dujiao-next/internal/modules/identity/userauth/application"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	userauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/application"
 
-	"github.com/dujiao-next/internal/telegramidentity"
+	"mistcraft.cn/mistcraft-store/internal/telegramidentity"
 )
 
 func TestBuildTelegramPlaceholderEmail(t *testing.T) {

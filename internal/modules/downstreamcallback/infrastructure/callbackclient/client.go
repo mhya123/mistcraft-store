@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"strings"
 
-	downstreamcontract "github.com/dujiao-next/internal/modules/downstreamcallback/contract"
-	"github.com/dujiao-next/internal/upstream"
+	downstreamcontract "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/contract"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 )
 
 const signaturePath = "/api/v1/upstream/callback"

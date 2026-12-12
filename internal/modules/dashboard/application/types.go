@@ -1,6 +1,6 @@
 package application
 
-import "github.com/dujiao-next/internal/shared/jsonmap"
+import "mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 
 type OverviewResponse struct {
 	Range    string      `json:"range"`

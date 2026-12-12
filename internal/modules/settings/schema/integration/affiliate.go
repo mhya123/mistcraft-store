@@ -6,8 +6,8 @@ import (
 	"math"
 	"strings"
 
-	settingsvalue "github.com/dujiao-next/internal/modules/settings/schema/value"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	settingsvalue "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/value"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 const (

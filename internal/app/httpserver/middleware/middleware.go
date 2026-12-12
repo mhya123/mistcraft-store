@@ -1,27 +1,27 @@
 package middleware
 
 import (
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/identity/jwttoken"
-	usercontract "github.com/dujiao-next/internal/modules/identity/user/contract"
-	userauthapp "github.com/dujiao-next/internal/modules/identity/userauth/application"
+	"mistcraft.cn/mistcraft-store/internal/modules/identity/jwttoken"
+	usercontract "mistcraft.cn/mistcraft-store/internal/modules/identity/user/contract"
+	userauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/application"
 
 	"go.uber.org/zap"
 
-	"github.com/dujiao-next/internal/authz"
-	"github.com/dujiao-next/internal/cache"
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/i18n"
-	"github.com/dujiao-next/internal/logger"
-	admincontract "github.com/dujiao-next/internal/modules/identity/admin/contract"
-	adminauthapp "github.com/dujiao-next/internal/modules/identity/adminauth/application"
-	"github.com/dujiao-next/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/authz"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/i18n"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	admincontract "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/contract"
+	adminauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/adminauth/application"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"

@@ -3,9 +3,9 @@ package application
 import (
 	"github.com/shopspring/decimal"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	memberlevelcontract "github.com/dujiao-next/internal/modules/memberlevel/contract"
-	memberleveldomain "github.com/dujiao-next/internal/modules/memberlevel/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	memberlevelcontract "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/contract"
+	memberleveldomain "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/domain"
 )
 
 // Service 会员等级服务

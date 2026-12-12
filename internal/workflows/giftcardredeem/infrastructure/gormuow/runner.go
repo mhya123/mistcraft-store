@@ -1,13 +1,13 @@
 package gormuow
 
 import (
-	giftcardcontract "github.com/dujiao-next/internal/modules/giftcard/contract"
-	giftcarddomain "github.com/dujiao-next/internal/modules/giftcard/domain"
-	"github.com/dujiao-next/internal/modules/giftcard/infrastructure/gormstore"
-	walletapp "github.com/dujiao-next/internal/modules/wallet/application"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
-	walletgormstore "github.com/dujiao-next/internal/modules/wallet/infrastructure/gormstore"
+	giftcardcontract "mistcraft.cn/mistcraft-store/internal/modules/giftcard/contract"
+	giftcarddomain "mistcraft.cn/mistcraft-store/internal/modules/giftcard/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/giftcard/infrastructure/gormstore"
+	walletapp "mistcraft.cn/mistcraft-store/internal/modules/wallet/application"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
+	walletgormstore "mistcraft.cn/mistcraft-store/internal/modules/wallet/infrastructure/gormstore"
 
 	"gorm.io/gorm"
 )

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	downstreamapp "github.com/dujiao-next/internal/modules/downstreamcallback/application"
-	downstreamcontract "github.com/dujiao-next/internal/modules/downstreamcallback/contract"
-	downstreamdomain "github.com/dujiao-next/internal/modules/downstreamcallback/domain"
+	downstreamapp "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/application"
+	downstreamcontract "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/contract"
+	downstreamdomain "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/domain"
 )
 
 type refRepositoryStub struct {

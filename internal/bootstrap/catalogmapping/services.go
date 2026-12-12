@@ -3,13 +3,13 @@ package catalogmappingbootstrap
 import (
 	"errors"
 
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
 
-	categorycontract "github.com/dujiao-next/internal/modules/catalog/category/contract"
+	categorycontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/contract"
 
-	mappingapp "github.com/dujiao-next/internal/modules/catalog/mapping/application"
-	mappingcontract "github.com/dujiao-next/internal/modules/catalog/mapping/contract"
-	siteconnectionapp "github.com/dujiao-next/internal/modules/siteconnection/application"
+	mappingapp "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/application"
+	mappingcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/contract"
+	siteconnectionapp "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/application"
 
 	"gorm.io/gorm"
 )

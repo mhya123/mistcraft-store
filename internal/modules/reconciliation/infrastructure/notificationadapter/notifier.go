@@ -3,10 +3,10 @@ package notificationadapter
 import (
 	"fmt"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/modules/notification/contract"
-	reconciliationcontract "github.com/dujiao-next/internal/modules/reconciliation/contract"
-	reconciliationdomain "github.com/dujiao-next/internal/modules/reconciliation/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
+	reconciliationcontract "mistcraft.cn/mistcraft-store/internal/modules/reconciliation/contract"
+	reconciliationdomain "mistcraft.cn/mistcraft-store/internal/modules/reconciliation/domain"
 )
 
 type Notifier struct {

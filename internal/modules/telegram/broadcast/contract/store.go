@@ -1,6 +1,6 @@
 package broadcastcontract
 
-import broadcastdomain "github.com/dujiao-next/internal/modules/telegram/broadcast/domain"
+import broadcastdomain "mistcraft.cn/mistcraft-store/internal/modules/telegram/broadcast/domain"
 
 type ListFilter struct {
 	Page     int

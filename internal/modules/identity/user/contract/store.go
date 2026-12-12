@@ -3,7 +3,7 @@ package usercontract
 import (
 	"time"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 )
 
 // ListFilter describes the administration user-directory query.

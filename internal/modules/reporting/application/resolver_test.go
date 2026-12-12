@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	reportingdomain "github.com/dujiao-next/internal/modules/reporting/domain"
+	reportingdomain "mistcraft.cn/mistcraft-store/internal/modules/reporting/domain"
 )
 
 func TestResolveTodayInRequestedTimezone(t *testing.T) {

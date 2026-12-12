@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	dashboardcontract "github.com/dujiao-next/internal/modules/dashboard/contract"
-	reportingdomain "github.com/dujiao-next/internal/modules/reporting/domain"
-	settingsstorefront "github.com/dujiao-next/internal/modules/settings/schema/storefront"
+	dashboardcontract "mistcraft.cn/mistcraft-store/internal/modules/dashboard/contract"
+	reportingdomain "mistcraft.cn/mistcraft-store/internal/modules/reporting/domain"
+	settingsstorefront "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/storefront"
 )
 
 type dashboardServiceRepoStub struct {

@@ -1,9 +1,9 @@
 package userauthwiring
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	captchahttp "github.com/dujiao-next/internal/modules/captcha/transport/http"
-	userauthtransport "github.com/dujiao-next/internal/modules/identity/userauth/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	captchahttp "mistcraft.cn/mistcraft-store/internal/modules/captcha/transport/http"
+	userauthtransport "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/transport/http"
 )
 
 // Handlers contains the complete user authentication HTTP entrypoint set.

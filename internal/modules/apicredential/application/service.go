@@ -5,9 +5,9 @@ import (
 	"encoding/hex"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	apicredentialcontract "github.com/dujiao-next/internal/modules/apicredential/contract"
-	apicredentialdomain "github.com/dujiao-next/internal/modules/apicredential/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	apicredentialcontract "mistcraft.cn/mistcraft-store/internal/modules/apicredential/contract"
+	apicredentialdomain "mistcraft.cn/mistcraft-store/internal/modules/apicredential/domain"
 )
 
 // Service API 凭证服务

@@ -3,10 +3,10 @@ package categoryhttp
 import (
 	"errors"
 
-	categoryapp "github.com/dujiao-next/internal/modules/catalog/category/application"
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	categoryapp "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/application"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

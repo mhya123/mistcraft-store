@@ -22,7 +22,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 
 	"github.com/wechatpay-apiv3/wechatpay-go/core"
 )

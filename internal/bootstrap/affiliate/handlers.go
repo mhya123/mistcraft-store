@@ -1,8 +1,8 @@
 package affiliatebootstrap
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	affiliatetransport "github.com/dujiao-next/internal/modules/affiliate/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	affiliatetransport "mistcraft.cn/mistcraft-store/internal/modules/affiliate/transport/http"
 )
 
 func NewStorefrontHandler(c *container.Container) *affiliatetransport.Handler {

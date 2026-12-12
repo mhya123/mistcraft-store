@@ -3,9 +3,9 @@ package contract
 import (
 	"time"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // ProfileListFilter 管理端分销商资料过滤条件。

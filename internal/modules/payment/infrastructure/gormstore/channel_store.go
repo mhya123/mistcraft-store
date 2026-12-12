@@ -4,9 +4,9 @@ import (
 	"errors"
 	"time"
 
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 
 	"gorm.io/gorm"
 )

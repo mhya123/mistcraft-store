@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	mappingcontract "github.com/dujiao-next/internal/modules/catalog/mapping/contract"
+	mappingcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/contract"
 )
 
 type recordingMediaRecorder struct {

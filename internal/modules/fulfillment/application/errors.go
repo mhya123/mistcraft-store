@@ -3,8 +3,8 @@ package application
 import (
 	"errors"
 
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	orderapp "github.com/dujiao-next/internal/modules/order/application"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	orderapp "mistcraft.cn/mistcraft-store/internal/modules/order/application"
 )
 
 var (

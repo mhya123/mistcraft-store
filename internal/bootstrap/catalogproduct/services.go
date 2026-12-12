@@ -3,18 +3,18 @@ package catalogproductbootstrap
 import (
 	"errors"
 
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
 
-	cardsecretcontract "github.com/dujiao-next/internal/modules/cardsecret/contract"
-	categorycontract "github.com/dujiao-next/internal/modules/catalog/category/contract"
+	cardsecretcontract "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/contract"
+	categorycontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/contract"
 
-	cartgormstore "github.com/dujiao-next/internal/modules/cart/infrastructure/gormstore"
-	mappingcontract "github.com/dujiao-next/internal/modules/catalog/mapping/contract"
-	productapplication "github.com/dujiao-next/internal/modules/catalog/product/application"
-	productadmin "github.com/dujiao-next/internal/modules/catalog/product/application/admin"
-	productwrite "github.com/dujiao-next/internal/modules/catalog/product/application/write"
+	cartgormstore "mistcraft.cn/mistcraft-store/internal/modules/cart/infrastructure/gormstore"
+	mappingcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/mapping/contract"
+	productapplication "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application"
+	productadmin "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application/admin"
+	productwrite "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application/write"
 
 	"gorm.io/gorm"
 )

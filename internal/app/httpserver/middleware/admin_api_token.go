@@ -6,16 +6,16 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/i18n"
-	"github.com/dujiao-next/internal/logger"
-	auditlogapp "github.com/dujiao-next/internal/modules/auditlog/application"
-	complianceapp "github.com/dujiao-next/internal/modules/compliance/application"
-	tokenapp "github.com/dujiao-next/internal/modules/identity/adminapitoken/application"
-	"github.com/dujiao-next/internal/platform/http/response"
-	"github.com/dujiao-next/internal/shared/jsonmap"
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/i18n"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	auditlogapp "mistcraft.cn/mistcraft-store/internal/modules/auditlog/application"
+	complianceapp "mistcraft.cn/mistcraft-store/internal/modules/compliance/application"
+	tokenapp "mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/application"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func isAdminAPITokenRequest(c *gin.Context) bool {

@@ -5,11 +5,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
-	settingssecurity "github.com/dujiao-next/internal/modules/settings/schema/security"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
+	settingssecurity "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/security"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 type googleAuthSettingStore struct {

@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	apicredentialcontract "github.com/dujiao-next/internal/modules/apicredential/contract"
-	apicredentialdomain "github.com/dujiao-next/internal/modules/apicredential/domain"
-	"github.com/dujiao-next/internal/modules/apicredential/infrastructure/gormstore"
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
+	apicredentialcontract "mistcraft.cn/mistcraft-store/internal/modules/apicredential/contract"
+	apicredentialdomain "mistcraft.cn/mistcraft-store/internal/modules/apicredential/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/apicredential/infrastructure/gormstore"
 )
 
 func TestApiCredentialStoreSoftDeleteVisibilityAndRestorePath(t *testing.T) {

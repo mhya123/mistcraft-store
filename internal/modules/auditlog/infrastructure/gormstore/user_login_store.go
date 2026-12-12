@@ -1,9 +1,9 @@
 package gormstore
 
 import (
-	"github.com/dujiao-next/internal/modules/auditlog/contract"
-	"github.com/dujiao-next/internal/modules/auditlog/domain"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/domain"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 
 	"gorm.io/gorm"
 )

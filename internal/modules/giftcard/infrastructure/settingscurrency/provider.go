@@ -3,8 +3,8 @@ package settingscurrency
 import (
 	"strings"
 
-	"github.com/dujiao-next/internal/constants"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
 )
 
 type Provider struct {

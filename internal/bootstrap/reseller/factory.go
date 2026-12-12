@@ -1,9 +1,9 @@
 package resellerbootstrap
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	adminhttp "github.com/dujiao-next/internal/modules/reseller/transport/http/admin"
-	userhttp "github.com/dujiao-next/internal/modules/reseller/transport/http/user"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	adminhttp "mistcraft.cn/mistcraft-store/internal/modules/reseller/transport/http/admin"
+	userhttp "mistcraft.cn/mistcraft-store/internal/modules/reseller/transport/http/user"
 )
 
 type Handlers struct {

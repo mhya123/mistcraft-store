@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	affiliatedomain "github.com/dujiao-next/internal/modules/affiliate/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	affiliatedomain "mistcraft.cn/mistcraft-store/internal/modules/affiliate/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/shopspring/decimal"
 )

@@ -5,14 +5,14 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/dujiao-next/internal/authz"
-	"github.com/dujiao-next/internal/cache"
-	auditlogapp "github.com/dujiao-next/internal/modules/auditlog/application"
-	admincontract "github.com/dujiao-next/internal/modules/identity/admin/contract"
-	admindomain "github.com/dujiao-next/internal/modules/identity/admin/domain"
-	adminauthapp "github.com/dujiao-next/internal/modules/identity/adminauth/application"
-	adminauthztransport "github.com/dujiao-next/internal/modules/identity/adminauthorization/transport/http"
-	"github.com/dujiao-next/internal/shared/passwordpolicy"
+	"mistcraft.cn/mistcraft-store/internal/authz"
+	"mistcraft.cn/mistcraft-store/internal/cache"
+	auditlogapp "mistcraft.cn/mistcraft-store/internal/modules/auditlog/application"
+	admincontract "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/contract"
+	admindomain "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/domain"
+	adminauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/adminauth/application"
+	adminauthztransport "mistcraft.cn/mistcraft-store/internal/modules/identity/adminauthorization/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/shared/passwordpolicy"
 )
 
 type adminAuthzRolePolicyAdapter struct {

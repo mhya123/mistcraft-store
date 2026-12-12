@@ -3,7 +3,7 @@ package contract
 import (
 	"time"
 
-	"github.com/dujiao-next/internal/modules/auditlog/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/domain"
 )
 
 type UserLoginFilter struct {

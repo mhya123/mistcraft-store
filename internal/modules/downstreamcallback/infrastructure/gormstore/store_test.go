@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	downstreamcontract "github.com/dujiao-next/internal/modules/downstreamcallback/contract"
-	downstreamdomain "github.com/dujiao-next/internal/modules/downstreamcallback/domain"
+	downstreamcontract "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/contract"
+	downstreamdomain "mistcraft.cn/mistcraft-store/internal/modules/downstreamcallback/domain"
 
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"

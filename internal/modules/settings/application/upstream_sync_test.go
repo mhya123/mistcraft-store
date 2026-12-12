@@ -3,8 +3,8 @@ package settingsapp
 import (
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
-	settingsintegration "github.com/dujiao-next/internal/modules/settings/schema/integration"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingsintegration "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/integration"
 )
 
 func TestGetUpstreamSyncConfigFallbackToYaml(t *testing.T) {

@@ -3,8 +3,8 @@ package channelhttp
 import (
 	"strings"
 
-	externalidentitydomain "github.com/dujiao-next/internal/modules/identity/externalidentity/domain"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	externalidentitydomain "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
 	"github.com/gin-gonic/gin"
 )

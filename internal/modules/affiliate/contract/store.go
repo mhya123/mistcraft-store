@@ -3,13 +3,13 @@ package contract
 import (
 	"time"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	"github.com/dujiao-next/internal/modules/affiliate/domain"
-	settingsintegration "github.com/dujiao-next/internal/modules/settings/schema/integration"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/modules/affiliate/domain"
+	settingsintegration "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/integration"
 )
 
 // OrderReader 是 Affiliate 计算订单佣金所需的最小订单读取端口。

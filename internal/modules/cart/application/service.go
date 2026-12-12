@@ -5,12 +5,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/modules/cart/contract"
-	"github.com/dujiao-next/internal/modules/cart/domain"
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	promotionapp "github.com/dujiao-next/internal/modules/promotion/application"
-	promotioncontract "github.com/dujiao-next/internal/modules/promotion/contract"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/modules/cart/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/cart/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	promotionapp "mistcraft.cn/mistcraft-store/internal/modules/promotion/application"
+	promotioncontract "mistcraft.cn/mistcraft-store/internal/modules/promotion/contract"
 )
 
 // Service 购物车服务。

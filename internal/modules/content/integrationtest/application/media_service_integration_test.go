@@ -8,13 +8,13 @@ import (
 	"testing"
 	"time"
 
-	contentapp "github.com/dujiao-next/internal/modules/content/application"
-	contentcontract "github.com/dujiao-next/internal/modules/content/contract"
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	localfilestore "github.com/dujiao-next/internal/modules/content/infrastructure/filestore/local"
-	"github.com/dujiao-next/internal/modules/content/infrastructure/gormstore"
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
+	contentapp "mistcraft.cn/mistcraft-store/internal/modules/content/application"
+	contentcontract "mistcraft.cn/mistcraft-store/internal/modules/content/contract"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	localfilestore "mistcraft.cn/mistcraft-store/internal/modules/content/infrastructure/filestore/local"
+	"mistcraft.cn/mistcraft-store/internal/modules/content/infrastructure/gormstore"
 )
 
 func setupMediaServiceTest(t *testing.T) (*contentapp.MediaService, *gorm.DB) {

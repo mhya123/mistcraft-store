@@ -3,7 +3,7 @@ package adminapitokencontract
 import (
 	"time"
 
-	"github.com/dujiao-next/internal/modules/identity/adminapitoken/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/identity/adminapitoken/domain"
 )
 
 type Store interface {

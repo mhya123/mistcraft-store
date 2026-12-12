@@ -4,10 +4,10 @@ import (
 	"errors"
 	"net/http"
 
-	telegramauthapp "github.com/dujiao-next/internal/modules/identity/telegramauth/application"
-	userauthapp "github.com/dujiao-next/internal/modules/identity/userauth/application"
-	"github.com/dujiao-next/internal/platform/http/channelresponse"
-	"github.com/dujiao-next/internal/platform/http/response"
+	telegramauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/telegramauth/application"
+	userauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/application"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/channelresponse"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

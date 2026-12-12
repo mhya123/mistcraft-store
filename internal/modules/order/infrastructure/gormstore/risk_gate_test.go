@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	orderriskdomain "github.com/dujiao-next/internal/modules/orderrisk/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	orderriskdomain "mistcraft.cn/mistcraft-store/internal/modules/orderrisk/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"

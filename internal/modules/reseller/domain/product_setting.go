@@ -3,8 +3,8 @@ package domain
 import (
 	"time"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 // ProductSetting 分销商商品配置。

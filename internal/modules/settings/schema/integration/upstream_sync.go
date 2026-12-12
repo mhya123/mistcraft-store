@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	settingsvalue "github.com/dujiao-next/internal/modules/settings/schema/value"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	settingsvalue "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/value"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 const (

@@ -5,12 +5,12 @@ import (
 	"errors"
 	"mime/multipart"
 
-	"github.com/dujiao-next/internal/logger"
-	contentapp "github.com/dujiao-next/internal/modules/content/application"
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	uploadcontract "github.com/dujiao-next/internal/modules/upload/contract"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	contentapp "mistcraft.cn/mistcraft-store/internal/modules/content/application"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	uploadcontract "mistcraft.cn/mistcraft-store/internal/modules/upload/contract"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

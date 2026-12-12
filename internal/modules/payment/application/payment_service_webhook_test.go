@@ -12,14 +12,14 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/dujiao-next/internal/constants"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	paymentdomain "github.com/dujiao-next/internal/modules/payment/domain"
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func TestSupportsBlindWebhookCandidateMatching(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	giftcardapp "github.com/dujiao-next/internal/modules/giftcard/application"
+	giftcardapp "mistcraft.cn/mistcraft-store/internal/modules/giftcard/application"
 )
 
 func TestGenerateRequestMapsToGenerateInput(t *testing.T) {

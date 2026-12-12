@@ -1,9 +1,9 @@
 package adminauthwiring
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	captchahttp "github.com/dujiao-next/internal/modules/captcha/transport/http"
-	adminauthtransport "github.com/dujiao-next/internal/modules/identity/adminauth/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	captchahttp "mistcraft.cn/mistcraft-store/internal/modules/captcha/transport/http"
+	adminauthtransport "mistcraft.cn/mistcraft-store/internal/modules/identity/adminauth/transport/http"
 )
 
 type Handlers struct {

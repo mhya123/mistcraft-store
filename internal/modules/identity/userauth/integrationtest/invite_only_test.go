@@ -6,13 +6,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	invitecodeapp "github.com/dujiao-next/internal/modules/identity/invitecode/application"
-	invitecodedomain "github.com/dujiao-next/internal/modules/identity/invitecode/domain"
-	invitecodestore "github.com/dujiao-next/internal/modules/identity/invitecode/infrastructure/gormstore"
-	telegramauthapp "github.com/dujiao-next/internal/modules/identity/telegramauth/application"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	userauthapp "github.com/dujiao-next/internal/modules/identity/userauth/application"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	invitecodeapp "mistcraft.cn/mistcraft-store/internal/modules/identity/invitecode/application"
+	invitecodedomain "mistcraft.cn/mistcraft-store/internal/modules/identity/invitecode/domain"
+	invitecodestore "mistcraft.cn/mistcraft-store/internal/modules/identity/invitecode/infrastructure/gormstore"
+	telegramauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/telegramauth/application"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	userauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/userauth/application"
 
 	"gorm.io/gorm"
 )

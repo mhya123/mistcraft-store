@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	googleauthapp "github.com/dujiao-next/internal/modules/identity/googleauth/application"
+	googleauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/googleauth/application"
 )
 
 const (

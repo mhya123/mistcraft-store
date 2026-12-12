@@ -3,21 +3,21 @@ package gormstore
 import (
 	"context"
 	"fmt"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 	"strings"
 	"testing"
 	"time"
 
-	productdomain "github.com/dujiao-next/internal/modules/catalog/product/domain"
+	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 
-	categorydomain "github.com/dujiao-next/internal/modules/catalog/category/domain"
+	categorydomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/category/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	contentcontract "github.com/dujiao-next/internal/modules/content/contract"
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	contentcontract "mistcraft.cn/mistcraft-store/internal/modules/content/contract"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 func setupContentStoreTest(t *testing.T) *gorm.DB {

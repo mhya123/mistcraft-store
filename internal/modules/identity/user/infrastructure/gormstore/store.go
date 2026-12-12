@@ -2,13 +2,13 @@ package userstore
 
 import (
 	"errors"
-	"github.com/dujiao-next/internal/persistence/gormutil"
+	"mistcraft.cn/mistcraft-store/internal/persistence/gormutil"
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	usercontract "github.com/dujiao-next/internal/modules/identity/user/contract"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	usercontract "mistcraft.cn/mistcraft-store/internal/modules/identity/user/contract"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
 	"gorm.io/gorm"
 )

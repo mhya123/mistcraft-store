@@ -5,14 +5,14 @@ import (
 	"errors"
 	"strconv"
 
-	"github.com/dujiao-next/internal/constants"
-	contentapp "github.com/dujiao-next/internal/modules/content/application"
-	contentcontract "github.com/dujiao-next/internal/modules/content/contract"
-	contentdomain "github.com/dujiao-next/internal/modules/content/domain"
-	contentpresenter "github.com/dujiao-next/internal/modules/content/transport/presenter"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
 	"github.com/gin-gonic/gin"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	contentapp "mistcraft.cn/mistcraft-store/internal/modules/content/application"
+	contentcontract "mistcraft.cn/mistcraft-store/internal/modules/content/contract"
+	contentdomain "mistcraft.cn/mistcraft-store/internal/modules/content/domain"
+	contentpresenter "mistcraft.cn/mistcraft-store/internal/modules/content/transport/presenter"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 )
 
 // PublicPostQueries 是公开 Content Handler 实际需要的文章读取能力。

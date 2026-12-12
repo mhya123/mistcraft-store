@@ -7,20 +7,20 @@ import (
 	"testing"
 	"time"
 
-	resellergormstore "github.com/dujiao-next/internal/modules/reseller/infrastructure/gormstore"
+	resellergormstore "mistcraft.cn/mistcraft-store/internal/modules/reseller/infrastructure/gormstore"
 
-	resellerapplication "github.com/dujiao-next/internal/modules/reseller/application"
-	resellercontract "github.com/dujiao-next/internal/modules/reseller/contract"
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	resellerapplication "mistcraft.cn/mistcraft-store/internal/modules/reseller/application"
+	resellercontract "mistcraft.cn/mistcraft-store/internal/modules/reseller/contract"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	"github.com/dujiao-next/internal/config"
-	admindomain "github.com/dujiao-next/internal/modules/identity/admin/domain"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	admindomain "mistcraft.cn/mistcraft-store/internal/modules/identity/admin/domain"
 )
 
 func openResellerManagementServiceTestDB(t *testing.T) *gorm.DB {

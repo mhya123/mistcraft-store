@@ -3,13 +3,13 @@ package settingsbootstrap
 import (
 	"errors"
 
-	notificationcontract "github.com/dujiao-next/internal/modules/notification/contract"
-	notificationsmtp "github.com/dujiao-next/internal/modules/notification/infrastructure/smtp"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
-	settingsmessaging "github.com/dujiao-next/internal/modules/settings/schema/messaging"
+	notificationcontract "mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
+	notificationsmtp "mistcraft.cn/mistcraft-store/internal/modules/notification/infrastructure/smtp"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
+	settingsmessaging "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/messaging"
 
-	"github.com/dujiao-next/internal/config"
-	settingstransport "github.com/dujiao-next/internal/modules/settings/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	settingstransport "mistcraft.cn/mistcraft-store/internal/modules/settings/transport/http"
 )
 
 type settingsSMTPAdapter struct {

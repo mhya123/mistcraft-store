@@ -1,14 +1,14 @@
 package consumer
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	"github.com/dujiao-next/internal/logger"
-	"github.com/dujiao-next/internal/queue"
 	"github.com/hibiken/asynq"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	"mistcraft.cn/mistcraft-store/internal/queue"
 
-	notificationcontract "github.com/dujiao-next/internal/modules/notification/contract"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	settingsmessaging "github.com/dujiao-next/internal/modules/settings/schema/messaging"
+	notificationcontract "mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	settingsmessaging "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/messaging"
 )
 
 // Consumer 异步任务消费者

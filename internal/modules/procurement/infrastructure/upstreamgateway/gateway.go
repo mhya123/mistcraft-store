@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
-	siteconnectiondomain "github.com/dujiao-next/internal/modules/siteconnection/domain"
-	"github.com/dujiao-next/internal/upstream"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
+	siteconnectiondomain "mistcraft.cn/mistcraft-store/internal/modules/siteconnection/domain"
+	"mistcraft.cn/mistcraft-store/internal/upstream"
 )
 
 type Provider interface {

@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/dujiao-next/internal/config"
-	notifycontract "github.com/dujiao-next/internal/modules/telegram/notify/contract"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	notifycontract "mistcraft.cn/mistcraft-store/internal/modules/telegram/notify/contract"
 )
 
 // Service 解析通知配置并编排 Telegram 消息发送。

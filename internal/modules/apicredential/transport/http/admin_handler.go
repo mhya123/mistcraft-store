@@ -3,11 +3,11 @@ package apicredentialhttp
 import (
 	"errors"
 
-	apicredentialdomain "github.com/dujiao-next/internal/modules/apicredential/domain"
+	apicredentialdomain "mistcraft.cn/mistcraft-store/internal/modules/apicredential/domain"
 
-	apicredentialcontract "github.com/dujiao-next/internal/modules/apicredential/contract"
-	"github.com/dujiao-next/internal/platform/http/ginutil"
-	"github.com/dujiao-next/internal/platform/http/response"
+	apicredentialcontract "mistcraft.cn/mistcraft-store/internal/modules/apicredential/contract"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/ginutil"
+	"mistcraft.cn/mistcraft-store/internal/platform/http/response"
 
 	"github.com/gin-gonic/gin"
 )

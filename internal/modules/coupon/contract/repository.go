@@ -1,8 +1,8 @@
 package contract
 
 import (
-	coupondomain "github.com/dujiao-next/internal/modules/coupon/domain"
-	"github.com/dujiao-next/internal/shared/money"
+	coupondomain "mistcraft.cn/mistcraft-store/internal/modules/coupon/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 type ListFilter struct {

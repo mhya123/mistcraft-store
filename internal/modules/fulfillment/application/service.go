@@ -7,19 +7,19 @@ import (
 	"strings"
 	"time"
 
-	fulfillmentcontract "github.com/dujiao-next/internal/modules/fulfillment/contract"
-	fulfillmentdomain "github.com/dujiao-next/internal/modules/fulfillment/domain"
-	externalidentitycontract "github.com/dujiao-next/internal/modules/identity/externalidentity/contract"
-	orderapp "github.com/dujiao-next/internal/modules/order/application"
-	ordercontract "github.com/dujiao-next/internal/modules/order/contract"
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
+	fulfillmentcontract "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/contract"
+	fulfillmentdomain "mistcraft.cn/mistcraft-store/internal/modules/fulfillment/domain"
+	externalidentitycontract "mistcraft.cn/mistcraft-store/internal/modules/identity/externalidentity/contract"
+	orderapp "mistcraft.cn/mistcraft-store/internal/modules/order/application"
+	ordercontract "mistcraft.cn/mistcraft-store/internal/modules/order/contract"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
 
-	"github.com/dujiao-next/internal/config"
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/logger"
-	cardsecretdomain "github.com/dujiao-next/internal/modules/cardsecret/domain"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/logger"
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 // Service 编排人工交付与自动交付。

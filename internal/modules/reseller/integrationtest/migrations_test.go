@@ -5,15 +5,15 @@ import (
 	"testing"
 	"time"
 
-	orderdomain "github.com/dujiao-next/internal/modules/order/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	resellerdomain "github.com/dujiao-next/internal/modules/reseller/domain"
-	resellerstore "github.com/dujiao-next/internal/modules/reseller/infrastructure/gormstore"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	resellerdomain "mistcraft.cn/mistcraft-store/internal/modules/reseller/domain"
+	resellerstore "mistcraft.cn/mistcraft-store/internal/modules/reseller/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func openMigrationDB(t *testing.T) *gorm.DB {

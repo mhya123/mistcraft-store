@@ -4,10 +4,10 @@ import (
 	"context"
 	"strings"
 
-	"github.com/dujiao-next/internal/constants"
-	"github.com/dujiao-next/internal/modules/notification/application/format"
-	"github.com/dujiao-next/internal/modules/notification/contract"
-	"github.com/dujiao-next/internal/queue"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/application/format"
+	"mistcraft.cn/mistcraft-store/internal/modules/notification/contract"
+	"mistcraft.cn/mistcraft-store/internal/queue"
 )
 
 // Service 通知中心服务。

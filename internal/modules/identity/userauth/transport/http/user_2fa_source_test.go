@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
 	"github.com/gin-gonic/gin"
 )

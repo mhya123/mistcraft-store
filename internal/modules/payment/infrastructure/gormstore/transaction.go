@@ -3,9 +3,9 @@ package gormstore
 import (
 	"strings"
 
-	ordercontract "github.com/dujiao-next/internal/modules/order/contract"
-	ordergormstore "github.com/dujiao-next/internal/modules/order/infrastructure/gormstore"
-	paymentcontract "github.com/dujiao-next/internal/modules/payment/contract"
+	ordercontract "mistcraft.cn/mistcraft-store/internal/modules/order/contract"
+	ordergormstore "mistcraft.cn/mistcraft-store/internal/modules/order/infrastructure/gormstore"
+	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 
 	"gorm.io/gorm"
 )

@@ -3,8 +3,8 @@ package queueadapter
 import (
 	"time"
 
-	procurementcontract "github.com/dujiao-next/internal/modules/procurement/contract"
-	"github.com/dujiao-next/internal/queue"
+	procurementcontract "mistcraft.cn/mistcraft-store/internal/modules/procurement/contract"
+	"mistcraft.cn/mistcraft-store/internal/queue"
 
 	"github.com/hibiken/asynq"
 )

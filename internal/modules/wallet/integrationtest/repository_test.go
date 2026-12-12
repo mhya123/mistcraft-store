@@ -5,14 +5,14 @@ import (
 	"testing"
 	"time"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	"github.com/dujiao-next/internal/constants"
-	walletapp "github.com/dujiao-next/internal/modules/wallet/application"
-	walletcontract "github.com/dujiao-next/internal/modules/wallet/contract"
-	walletdomain "github.com/dujiao-next/internal/modules/wallet/domain"
-	walletgormstore "github.com/dujiao-next/internal/modules/wallet/infrastructure/gormstore"
-	"github.com/dujiao-next/internal/shared/money"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	walletapp "mistcraft.cn/mistcraft-store/internal/modules/wallet/application"
+	walletcontract "mistcraft.cn/mistcraft-store/internal/modules/wallet/contract"
+	walletdomain "mistcraft.cn/mistcraft-store/internal/modules/wallet/domain"
+	walletgormstore "mistcraft.cn/mistcraft-store/internal/modules/wallet/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"

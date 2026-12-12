@@ -5,14 +5,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	promotioncontract "github.com/dujiao-next/internal/modules/promotion/contract"
-	promotiondomain "github.com/dujiao-next/internal/modules/promotion/domain"
-	"github.com/dujiao-next/internal/modules/promotion/infrastructure/gormstore"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/glebarez/sqlite"
 	"github.com/shopspring/decimal"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	promotioncontract "mistcraft.cn/mistcraft-store/internal/modules/promotion/contract"
+	promotiondomain "mistcraft.cn/mistcraft-store/internal/modules/promotion/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/promotion/infrastructure/gormstore"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
 func setupPromotionRepositoryTest(t *testing.T) (*gormstore.Store, *gorm.DB) {

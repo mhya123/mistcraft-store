@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	contentcontract "github.com/dujiao-next/internal/modules/content/contract"
+	contentcontract "mistcraft.cn/mistcraft-store/internal/modules/content/contract"
 )
 
 type relatedPostReaderStub struct {

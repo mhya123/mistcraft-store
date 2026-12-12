@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	couponcontract "github.com/dujiao-next/internal/modules/coupon/contract"
+	couponcontract "mistcraft.cn/mistcraft-store/internal/modules/coupon/contract"
 )
 
 // fakeSKUDirectory 以固定映射模拟「规格 ID -> 所属商品 ID」。

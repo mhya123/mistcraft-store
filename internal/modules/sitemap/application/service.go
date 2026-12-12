@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/sitemap/contract"
-	"github.com/dujiao-next/internal/modules/sitemap/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/sitemap/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/sitemap/domain"
 )
 
 // Service 生成 sitemap.xml / robots.txt 内容。

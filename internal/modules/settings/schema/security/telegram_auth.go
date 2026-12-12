@@ -6,9 +6,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/dujiao-next/internal/config"
-	settingsvalue "github.com/dujiao-next/internal/modules/settings/schema/value"
-	"github.com/dujiao-next/internal/shared/jsonmap"
+	"mistcraft.cn/mistcraft-store/internal/config"
+	settingsvalue "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/value"
+	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
 var ErrTelegramAuthConfigInvalid = errors.New("telegram auth config invalid")

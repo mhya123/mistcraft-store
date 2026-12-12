@@ -1,8 +1,8 @@
 package productadapter
 
 import (
-	productcontract "github.com/dujiao-next/internal/modules/catalog/product/contract"
-	memberlevelcontract "github.com/dujiao-next/internal/modules/memberlevel/contract"
+	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
+	memberlevelcontract "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/contract"
 )
 
 // Adapter 把商品/SKU 仓储适配为专属价展示所需的摘要解析端口。

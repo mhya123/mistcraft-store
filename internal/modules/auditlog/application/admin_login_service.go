@@ -4,8 +4,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/modules/auditlog/contract"
-	"github.com/dujiao-next/internal/modules/auditlog/domain"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/contract"
+	"mistcraft.cn/mistcraft-store/internal/modules/auditlog/domain"
 )
 
 // AdminLoginRecord 描述一次管理员认证或 2FA 操作的审计事实。

@@ -3,28 +3,28 @@ package integrationtest
 import (
 	"errors"
 	"fmt"
-	"github.com/dujiao-next/internal/shared/money"
 	"github.com/shopspring/decimal"
+	"mistcraft.cn/mistcraft-store/internal/shared/money"
 	"testing"
 	"time"
 
-	affiliateapp "github.com/dujiao-next/internal/modules/affiliate/application"
-	affiliatecontract "github.com/dujiao-next/internal/modules/affiliate/contract"
-	affiliatedomain "github.com/dujiao-next/internal/modules/affiliate/domain"
-	affiliategormstore "github.com/dujiao-next/internal/modules/affiliate/infrastructure/gormstore"
+	affiliateapp "mistcraft.cn/mistcraft-store/internal/modules/affiliate/application"
+	affiliatecontract "mistcraft.cn/mistcraft-store/internal/modules/affiliate/contract"
+	affiliatedomain "mistcraft.cn/mistcraft-store/internal/modules/affiliate/domain"
+	affiliategormstore "mistcraft.cn/mistcraft-store/internal/modules/affiliate/infrastructure/gormstore"
 
-	userstore "github.com/dujiao-next/internal/modules/identity/user/infrastructure/gormstore"
+	userstore "mistcraft.cn/mistcraft-store/internal/modules/identity/user/infrastructure/gormstore"
 
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 
-	"github.com/dujiao-next/internal/testkit/memorysettings"
+	"mistcraft.cn/mistcraft-store/internal/testkit/memorysettings"
 
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
-	settingsintegration "github.com/dujiao-next/internal/modules/settings/schema/integration"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
+	settingsintegration "mistcraft.cn/mistcraft-store/internal/modules/settings/schema/integration"
 
-	"github.com/dujiao-next/internal/constants"
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
+	"mistcraft.cn/mistcraft-store/internal/constants"
 )
 
 func TestResolveOrderAffiliateSnapshotPreferLatestVisitorClick(t *testing.T) {

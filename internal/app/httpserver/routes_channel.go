@@ -1,14 +1,14 @@
 package httpserver
 
 import (
-	"github.com/dujiao-next/internal/app/container"
-	"github.com/dujiao-next/internal/app/httpserver/middleware"
-	affiliatetransport "github.com/dujiao-next/internal/modules/affiliate/transport/http"
-	channeltransport "github.com/dujiao-next/internal/modules/channelapi/transport/http"
-	giftcardtransport "github.com/dujiao-next/internal/modules/giftcard/transport/http"
-	memberleveltransport "github.com/dujiao-next/internal/modules/memberlevel/transport/http"
-	telegramtransport "github.com/dujiao-next/internal/modules/telegram/channelbot/transport/http"
-	wallettransport "github.com/dujiao-next/internal/modules/wallet/transport/http"
+	"mistcraft.cn/mistcraft-store/internal/app/container"
+	"mistcraft.cn/mistcraft-store/internal/app/httpserver/middleware"
+	affiliatetransport "mistcraft.cn/mistcraft-store/internal/modules/affiliate/transport/http"
+	channeltransport "mistcraft.cn/mistcraft-store/internal/modules/channelapi/transport/http"
+	giftcardtransport "mistcraft.cn/mistcraft-store/internal/modules/giftcard/transport/http"
+	memberleveltransport "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/transport/http"
+	telegramtransport "mistcraft.cn/mistcraft-store/internal/modules/telegram/channelbot/transport/http"
+	wallettransport "mistcraft.cn/mistcraft-store/internal/modules/wallet/transport/http"
 
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"

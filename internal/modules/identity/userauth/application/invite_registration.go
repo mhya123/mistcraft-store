@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dujiao-next/internal/constants"
-	googleauthapp "github.com/dujiao-next/internal/modules/identity/googleauth/application"
-	telegramauthapp "github.com/dujiao-next/internal/modules/identity/telegramauth/application"
-	userdomain "github.com/dujiao-next/internal/modules/identity/user/domain"
-	settingsapp "github.com/dujiao-next/internal/modules/settings/application"
-	"github.com/dujiao-next/internal/telegramidentity"
+	"mistcraft.cn/mistcraft-store/internal/constants"
+	googleauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/googleauth/application"
+	telegramauthapp "mistcraft.cn/mistcraft-store/internal/modules/identity/telegramauth/application"
+	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
+	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
+	"mistcraft.cn/mistcraft-store/internal/telegramidentity"
 
 	"github.com/golang-jwt/jwt/v5"
 )
