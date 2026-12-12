@@ -144,6 +144,9 @@ const rangeOptions = computed(() => [
 const isCustomRange = computed(() => filters.range === 'custom')
 
 const trendPoints = computed(() => trends.value?.points || [])
+const trendChartMinWidth = computed(() => `${Math.max(280, trendPoints.value.length * 40)}px`)
+const hasOrderTrendData = computed(() => trendPoints.value.some((point) => point.orders_total > 0 || point.orders_paid > 0))
+const hasPaymentTrendData = computed(() => trendPoints.value.some((point) => point.payments_success > 0 || point.payments_failed > 0))
 
 const maxOrderTrend = computed(() => {
   let maxValue = 1
@@ -181,10 +184,13 @@ const maxFunnelValue = computed(() => {
   return maxValue
 })
 
-const orderTotalHeight = (value: number) => `${Math.max(4, Math.round((value / maxOrderTrend.value) * 100))}%`
-const orderPaidHeight = (value: number) => `${Math.max(4, Math.round((value / maxOrderTrend.value) * 100))}%`
-const paymentSuccessHeight = (value: number) => `${Math.max(4, Math.round((value / maxPaymentTrend.value) * 100))}%`
-const paymentFailedHeight = (value: number) => `${Math.max(4, Math.round((value / maxPaymentTrend.value) * 100))}%`
+const trendBarHeight = (value: number, maxValue: number) => value > 0
+  ? `${Math.max(6, Math.round((value / maxValue) * 100))}%`
+  : '0%'
+const orderTotalHeight = (value: number) => trendBarHeight(value, maxOrderTrend.value)
+const orderPaidHeight = (value: number) => trendBarHeight(value, maxOrderTrend.value)
+const paymentSuccessHeight = (value: number) => trendBarHeight(value, maxPaymentTrend.value)
+const paymentFailedHeight = (value: number) => trendBarHeight(value, maxPaymentTrend.value)
 const funnelWidth = (value: number) => `${Math.max(4, Math.round((value / maxFunnelValue.value) * 100))}%`
 
 const shortDate = (value?: string) => {
@@ -562,15 +568,35 @@ onMounted(() => {
               <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-primary"></span>{{ t('admin.dashboard.trends.ordersTotal') }}</span>
               <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>{{ t('admin.dashboard.trends.ordersPaid') }}</span>
             </div>
-            <div class="overflow-x-auto">
-              <div class="inline-flex items-end gap-2 rounded-lg bg-muted/20 px-2 py-3">
-                <div v-for="point in trendPoints" :key="point.date" class="flex shrink-0 flex-col items-center gap-1">
-                  <div class="flex h-32 items-end gap-0.5">
-                    <div class="w-2 rounded-t bg-primary/80" :style="{ height: orderTotalHeight(point.orders_total) }" :title="`${t('admin.dashboard.trends.ordersTotal')}: ${point.orders_total}`"></div>
-                    <div class="w-2 rounded-t bg-emerald-500/80" :style="{ height: orderPaidHeight(point.orders_paid) }" :title="`${t('admin.dashboard.trends.ordersPaid')}: ${point.orders_paid}`"></div>
+            <div class="overflow-x-auto pb-1">
+              <div class="w-full" :style="{ minWidth: trendChartMinWidth }">
+                <div class="relative rounded-xl border border-border/70 bg-muted/10 px-3 pb-3 pt-4">
+                  <div class="pointer-events-none absolute inset-x-3 inset-y-4 flex flex-col justify-between" aria-hidden="true">
+                    <div v-for="line in 4" :key="line" class="border-t border-dashed border-border/70"></div>
                   </div>
-                  <div class="whitespace-nowrap text-[10px] text-muted-foreground">{{ shortDate(point.date) }}</div>
-                  <div class="whitespace-nowrap text-[10px] font-medium text-emerald-600 dark:text-emerald-400">{{ formatMoney(point.profit, overview?.currency) }}</div>
+                  <div
+                    class="relative grid h-36 border-b border-border/80"
+                    :style="{ gridTemplateColumns: `repeat(${trendPoints.length}, minmax(0, 1fr))` }"
+                  >
+                    <div v-for="point in trendPoints" :key="point.date" class="flex min-w-0 items-end justify-center gap-1">
+                      <div class="w-2.5 rounded-t bg-primary/85 transition-[height] duration-300 sm:w-3" :style="{ height: orderTotalHeight(point.orders_total) }" :title="`${t('admin.dashboard.trends.ordersTotal')}: ${point.orders_total}`"></div>
+                      <div class="w-2.5 rounded-t bg-emerald-500/85 transition-[height] duration-300 sm:w-3" :style="{ height: orderPaidHeight(point.orders_paid) }" :title="`${t('admin.dashboard.trends.ordersPaid')}: ${point.orders_paid}`"></div>
+                    </div>
+                  </div>
+                  <div
+                    class="grid pt-2 text-center"
+                    :style="{ gridTemplateColumns: `repeat(${trendPoints.length}, minmax(0, 1fr))` }"
+                  >
+                    <div v-for="point in trendPoints" :key="`${point.date}-order-label`" class="min-w-0">
+                      <div class="whitespace-nowrap text-[10px] text-muted-foreground">{{ shortDate(point.date) }}</div>
+                      <div class="mt-1 truncate text-[10px] font-medium text-emerald-600 dark:text-emerald-400" :title="`${t('admin.dashboard.trends.profit')}: ${formatMoney(point.profit, overview?.currency)}`">
+                        {{ formatMoney(point.profit, overview?.currency) }}
+                      </div>
+                    </div>
+                  </div>
+                  <div v-if="!hasOrderTrendData" class="pointer-events-none absolute inset-x-3 top-4 flex h-36 items-center justify-center">
+                    <span class="rounded-full border border-border/70 bg-card/90 px-3 py-1.5 text-xs text-muted-foreground">{{ t('admin.dashboard.emptyTrend') }}</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -590,14 +616,32 @@ onMounted(() => {
               <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-sky-500"></span>{{ t('admin.dashboard.trends.paymentsSuccess') }}</span>
               <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-rose-500"></span>{{ t('admin.dashboard.trends.paymentsFailed') }}</span>
             </div>
-            <div class="overflow-x-auto">
-              <div class="inline-flex items-end gap-2 rounded-lg bg-muted/20 px-2 py-3">
-                <div v-for="point in trendPoints" :key="`${point.date}-payment`" class="flex shrink-0 flex-col items-center gap-1">
-                  <div class="flex h-32 items-end gap-0.5">
-                    <div class="w-2 rounded-t bg-sky-500/80" :style="{ height: paymentSuccessHeight(point.payments_success) }" :title="`${t('admin.dashboard.trends.paymentsSuccess')}: ${point.payments_success}`"></div>
-                    <div class="w-2 rounded-t bg-rose-500/80" :style="{ height: paymentFailedHeight(point.payments_failed) }" :title="`${t('admin.dashboard.trends.paymentsFailed')}: ${point.payments_failed}`"></div>
+            <div class="overflow-x-auto pb-1">
+              <div class="w-full" :style="{ minWidth: trendChartMinWidth }">
+                <div class="relative rounded-xl border border-border/70 bg-muted/10 px-3 pb-3 pt-4">
+                  <div class="pointer-events-none absolute inset-x-3 inset-y-4 flex flex-col justify-between" aria-hidden="true">
+                    <div v-for="line in 4" :key="line" class="border-t border-dashed border-border/70"></div>
                   </div>
-                  <div class="whitespace-nowrap text-[10px] text-muted-foreground">{{ shortDate(point.date) }}</div>
+                  <div
+                    class="relative grid h-36 border-b border-border/80"
+                    :style="{ gridTemplateColumns: `repeat(${trendPoints.length}, minmax(0, 1fr))` }"
+                  >
+                    <div v-for="point in trendPoints" :key="`${point.date}-payment`" class="flex min-w-0 items-end justify-center gap-1">
+                      <div class="w-2.5 rounded-t bg-sky-500/85 transition-[height] duration-300 sm:w-3" :style="{ height: paymentSuccessHeight(point.payments_success) }" :title="`${t('admin.dashboard.trends.paymentsSuccess')}: ${point.payments_success}`"></div>
+                      <div class="w-2.5 rounded-t bg-rose-500/85 transition-[height] duration-300 sm:w-3" :style="{ height: paymentFailedHeight(point.payments_failed) }" :title="`${t('admin.dashboard.trends.paymentsFailed')}: ${point.payments_failed}`"></div>
+                    </div>
+                  </div>
+                  <div
+                    class="grid pt-2 text-center"
+                    :style="{ gridTemplateColumns: `repeat(${trendPoints.length}, minmax(0, 1fr))` }"
+                  >
+                    <div v-for="point in trendPoints" :key="`${point.date}-payment-label`" class="whitespace-nowrap text-[10px] text-muted-foreground">
+                      {{ shortDate(point.date) }}
+                    </div>
+                  </div>
+                  <div v-if="!hasPaymentTrendData" class="pointer-events-none absolute inset-x-3 top-4 flex h-36 items-center justify-center">
+                    <span class="rounded-full border border-border/70 bg-card/90 px-3 py-1.5 text-xs text-muted-foreground">{{ t('admin.dashboard.emptyTrend') }}</span>
+                  </div>
                 </div>
               </div>
             </div>
