@@ -130,7 +130,7 @@ try {
     Copy-Item -Path (Join-Path $userDist '*') -Destination $embedUser -Recurse -Force
 
     $versionValue = $Version
-    $ldflags = "-s -w -X github.com/dujiao-next/internal/version.Version=$versionValue -X github.com/dujiao-next/internal/version.BuildType=release"
+    $ldflags = "-s -w -X github.com/dujiao-next/internal/version.Version=$versionValue"
     $env:GOARCH = 'amd64'
     $env:CGO_ENABLED = '0'
 

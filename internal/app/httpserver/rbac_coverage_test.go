@@ -148,8 +148,10 @@ var publicAdminRoutes = map[string]struct{}{
 // 方法范围：GET / POST / PUT / PATCH / DELETE。HEAD/OPTIONS 不参与 RBAC。
 func extractAdminRoutesFromSource() ([]adminRoute, error) {
 	_, thisFile, _, _ := runtime.Caller(0)
-	routerDirectory := filepath.Dir(thisFile)
+	return extractAdminRoutesFromDirectory(filepath.Dir(thisFile))
+}
 
+func extractAdminRoutesFromDirectory(routerDirectory string) ([]adminRoute, error) {
 	sources, err := discoverAdminRouteSources(routerDirectory)
 	if err != nil {
 		return nil, err
@@ -221,16 +223,23 @@ func discoverAdminRouteSources(routerDirectory string) ([]string, error) {
 }
 
 func TestExtractAdminRoutesIncludesPlatformHTTPRoutes(t *testing.T) {
-	routes, err := extractAdminRoutesFromSource()
-	if err != nil {
-		t.Fatalf("extract admin routes: %v", err)
+	root := t.TempDir()
+	routerDirectory := filepath.Join(root, "app", "httpserver")
+	platformDirectory := filepath.Join(root, "platform", "http", "fixture")
+	for _, dir := range []string{routerDirectory, filepath.Join(root, "modules"), platformDirectory} {
+		require.NoError(t, os.MkdirAll(dir, 0o755))
 	}
-	for _, route := range routes {
-		if route.method == "GET" && route.object == "/admin/system/version/check" {
-			return
-		}
-	}
-	t.Fatal("platform HTTP route GET /admin/system/version/check was not discovered")
+	const source = `package fixture
+
+func register(admin router, handler any) {
+	admin.GET("/fixture", handler)
+}
+`
+	require.NoError(t, os.WriteFile(filepath.Join(platformDirectory, "routes.go"), []byte(source), 0o600))
+
+	routes, err := extractAdminRoutesFromDirectory(routerDirectory)
+	require.NoError(t, err)
+	require.Equal(t, []adminRoute{{method: "GET", object: "/admin/fixture"}}, routes)
 }
 
 func extractAdminRoutesFromFile(path string) ([]adminRoute, error) {

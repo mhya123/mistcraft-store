@@ -91,7 +91,7 @@ func (f *tokenFixture) router(maxRequests int) *gin.Engine {
 	} {
 		r.GET("/api/v1/admin"+path, pass)
 	}
-	for _, path := range []string{"/orders/:id/refund-to-wallet", "/orders/:id/manual-refund", "/orders/:id/manual-confirm-payment", "/users/:id/wallet/adjust", "/system/update/start", "/2fa/disable"} {
+	for _, path := range []string{"/orders/:id/refund-to-wallet", "/orders/:id/manual-refund", "/orders/:id/manual-confirm-payment", "/users/:id/wallet/adjust", "/2fa/disable"} {
 		r.POST("/api/v1/admin"+path, pass)
 	}
 	r.PUT("/api/v1/admin/password", pass)
@@ -203,7 +203,7 @@ func TestAPITokenCannotAccessSensitiveOrUnlistedRoutes(t *testing.T) {
 		"GET /api/v1/admin/authz/roles", "GET /api/v1/admin/settings",
 		"GET /api/v1/admin/api-credentials", "GET /api/v1/admin/channel-clients",
 		"GET /api/v1/admin/2fa/status", "POST /api/v1/admin/2fa/disable",
-		"PUT /api/v1/admin/password", "POST /api/v1/admin/system/update/start",
+		"PUT /api/v1/admin/password",
 		"GET /api/v1/admin/products/export-secrets",
 		"GET /api/v1/admin/authz/admins/1/api-tokens",
 		"POST /api/v1/admin/authz/admins/1/api-tokens",
