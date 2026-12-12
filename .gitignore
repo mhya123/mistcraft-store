@@ -13,6 +13,7 @@ node_modules/
 # Added by goreleaser init:
 dist/
 /output/
+/output-obf/
 
 # 前端构建产物与依赖（frontend/{admin,user}）
 frontend/*/dist/
