@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -25,35 +26,43 @@ import (
 	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
 
+var migrationTestDBSequence atomic.Uint64
+
 func setupSKUMigrationTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
-	previousDB := gormdb.DB
-	t.Cleanup(func() {
-		gormdb.DB = previousDB
-	})
-	dsn := fmt.Sprintf("file:sku_migration_test_%d?mode=memory&cache=shared", time.Now().UnixNano())
-	db, err := gorm.Open(sqlite.Open(dsn), &gorm.Config{
-		DisableForeignKeyConstraintWhenMigrating: true,
-	})
-	if err != nil {
-		t.Fatalf("open sqlite failed: %v", err)
-	}
-	gormdb.DB = db
-	return db
+	return setupMigrationTestDB(t, false)
 }
 
 func setupRegistryMigrationTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
-	previousDB := gormdb.DB
-	t.Cleanup(func() {
-		gormdb.DB = previousDB
+	return setupMigrationTestDB(t, true)
+}
+
+func setupMigrationTestDB(t *testing.T, foreignKeys bool) *gorm.DB {
+	t.Helper()
+	// 共享缓存按名称复用内存库，时钟在连续测试之间可能返回相同的值。
+	dsn := fmt.Sprintf("file:migration_test_%d?mode=memory&cache=shared", migrationTestDBSequence.Add(1))
+	if foreignKeys {
+		dsn += "&_pragma=foreign_keys(1)"
+	}
+	db, err := gorm.Open(sqlite.Open(dsn), &gorm.Config{
+		DisableForeignKeyConstraintWhenMigrating: !foreignKeys,
 	})
-	dsn := fmt.Sprintf("file:registry_migration_test_%d?mode=memory&cache=shared&_pragma=foreign_keys(1)", time.Now().UnixNano())
-	db, err := gorm.Open(sqlite.Open(dsn), &gorm.Config{})
 	if err != nil {
 		t.Fatalf("open sqlite failed: %v", err)
 	}
+	sqlDB, err := db.DB()
+	if err != nil {
+		t.Fatalf("get sqlite connection pool: %v", err)
+	}
+	previousDB := gormdb.DB
 	gormdb.DB = db
+	t.Cleanup(func() {
+		gormdb.DB = previousDB
+		if err := sqlDB.Close(); err != nil {
+			t.Errorf("close sqlite connection pool: %v", err)
+		}
+	})
 	return db
 }
 
