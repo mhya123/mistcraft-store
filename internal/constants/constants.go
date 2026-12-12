@@ -495,6 +495,10 @@ const (
 	SettingKeyPaymentConfig                = "payment_config"
 	SettingFieldCustomerFeeEnabled         = "customer_fee_enabled"
 	SettingFieldReuseLegacyOrderFeePayment = "reuse_legacy_order_fee_payment"
+	SettingFieldOrderNoCustomEnabled       = "order_no_custom_enabled"
+	SettingFieldOrderNoPrefix              = "order_no_prefix"
+	SettingFieldOrderNoCharset             = "order_no_charset"
+	SettingFieldOrderNoLength              = "order_no_length"
 
 	SettingKeyRegistrationConfig            = "registration_config"
 	SettingFieldRegistrationEnabled         = "registration_enabled"

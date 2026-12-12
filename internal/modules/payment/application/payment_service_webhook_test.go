@@ -1,16 +1,21 @@
 package application
 
 import (
+	"crypto/hmac"
 	"crypto/md5"
+	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"sort"
+	"strconv"
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/shopspring/decimal"
 	"mistcraft.cn/mistcraft-store/internal/constants"
@@ -29,6 +34,7 @@ func TestSupportsBlindWebhookCandidateMatching(t *testing.T) {
 	}{
 		{constants.PaymentChannelTypeWechat, true},
 		{constants.PaymentChannelTypeStripe, true},
+		{constants.PaymentProviderMistcraft, true},
 		{constants.PaymentChannelTypePaypal, false},
 		{constants.PaymentChannelTypeAlipay, false},
 		{"", false},
@@ -38,6 +44,138 @@ func TestSupportsBlindWebhookCandidateMatching(t *testing.T) {
 		if got := supportsBlindWebhookCandidateMatching(tc.channelType); got != tc.want {
 			t.Fatalf("channelType=%q: got %v, want %v", tc.channelType, got, tc.want)
 		}
+	}
+}
+
+func TestHandleMistcraftPaymentWebhookAcceptsDocumentedSucceededEvent(t *testing.T) {
+	svc, db := setupPaymentServiceWalletTest(t)
+	sqlDB, err := db.DB()
+	if err != nil {
+		t.Fatal(err)
+	}
+	sqlDB.SetMaxOpenConns(1)
+	t.Cleanup(func() { _ = sqlDB.Close() })
+
+	const (
+		applicationID = "00000000-0000-4000-8000-000000000010"
+		eventID       = "00000000-0000-4000-8000-000000000051"
+		remoteOrderID = "00000000-0000-4000-8000-000000000011"
+		webhookSecret = "mistcraft-webhook-test-secret"
+	)
+	now := time.Now().UTC()
+	channel := &paymentdomain.PaymentChannel{
+		Name:            "Mistcraft test",
+		ProviderType:    constants.PaymentProviderMistcraft,
+		ChannelType:     constants.PaymentProviderMistcraft,
+		InteractionMode: constants.PaymentInteractionRedirect,
+		IsActive:        true,
+		ConfigJSON: jsonmap.JSON{
+			"api_base_url":   "https://payments.example.test",
+			"client_id":      "cpn_0123456789abcdef0123456789abcdef0123456789abcdef",
+			"client_secret":  "test-client-secret",
+			"application_id": applicationID,
+			"webhook_secret": webhookSecret,
+		},
+	}
+	if err := db.Create(channel).Error; err != nil {
+		t.Fatalf("create Mistcraft channel: %v", err)
+	}
+
+	order := &orderdomain.Order{
+		OrderNo:                 "ORD-MISTCRAFT-001",
+		Status:                  constants.OrderStatusPendingPayment,
+		Currency:                "CNY",
+		OriginalAmount:          money.FromDecimal(decimal.NewFromInt(101)),
+		DiscountAmount:          money.FromDecimal(decimal.Zero),
+		PromotionDiscountAmount: money.FromDecimal(decimal.Zero),
+		TotalAmount:             money.FromDecimal(decimal.NewFromInt(101)),
+		WalletPaidAmount:        money.FromDecimal(decimal.Zero),
+		OnlinePaidAmount:        money.FromDecimal(decimal.NewFromInt(101)),
+		RefundedAmount:          money.FromDecimal(decimal.Zero),
+		CreatedAt:               now,
+		UpdatedAt:               now,
+	}
+	if err := db.Create(order).Error; err != nil {
+		t.Fatalf("create order: %v", err)
+	}
+	payment := &paymentdomain.Payment{
+		OrderID:         order.ID,
+		ChannelID:       channel.ID,
+		ProviderType:    channel.ProviderType,
+		ChannelType:     channel.ChannelType,
+		InteractionMode: channel.InteractionMode,
+		Amount:          money.FromDecimal(decimal.NewFromInt(101)),
+		Currency:        "CNY",
+		Status:          constants.PaymentStatusPending,
+		GatewayOrderNo:  "DJP-MISTCRAFT-001",
+		ProviderRef:     remoteOrderID,
+		CreatedAt:       now,
+		UpdatedAt:       now,
+	}
+	if err := db.Create(payment).Error; err != nil {
+		t.Fatalf("create payment: %v", err)
+	}
+	event := map[string]interface{}{
+		"eventId":          eventID,
+		"applicationId":    applicationID,
+		"type":             "payment.succeeded",
+		"occurredAt":       now.Format(time.RFC3339Nano),
+		"orderId":          remoteOrderID,
+		"rootOrderId":      remoteOrderID,
+		"businessOrderNo":  order.OrderNo,
+		"duplicatePayment": false,
+		"orderNo":          "pc0123456789abcdef01234567",
+		"merchantOrderNo":  payment.GatewayOrderNo,
+		"currency":         "CNY",
+		"principal":        10000,
+		"fee":              100,
+		"providerCurrency": "CNY",
+		"paidAmount":       10100,
+		"tradeNo":          "trade-20261213-0001",
+		"captureId":        nil,
+	}
+	body, err := json.Marshal(event)
+	if err != nil {
+		t.Fatalf("marshal webhook event: %v", err)
+	}
+	timestamp := strconv.FormatInt(now.Unix(), 10)
+	mac := hmac.New(sha256.New, []byte(webhookSecret))
+	_, _ = mac.Write([]byte(timestamp + "."))
+	_, _ = mac.Write(body)
+	headers := map[string]string{
+		"X-Event-Id":  eventID,
+		"X-Timestamp": timestamp,
+		"X-Signature": hex.EncodeToString(mac.Sum(nil)),
+	}
+	for attempt := 0; attempt < 2; attempt++ {
+		updated, eventResult, err := svc.HandleMistcraftPaymentWebhook(WebhookCallbackInput{
+			ChannelID: channel.ID,
+			Headers:   headers,
+			Body:      body,
+		})
+		if err != nil {
+			t.Fatalf("handle Mistcraft webhook attempt %d: %v", attempt+1, err)
+		}
+		if updated == nil || updated.Status != constants.PaymentStatusSuccess {
+			t.Fatalf("payment status = %v, want %s", updated, constants.PaymentStatusSuccess)
+		}
+		if eventResult != constants.PaymentStatusSuccess {
+			t.Fatalf("event result = %q, want %s", eventResult, constants.PaymentStatusSuccess)
+		}
+	}
+	var storedPayment paymentdomain.Payment
+	if err := db.First(&storedPayment, payment.ID).Error; err != nil {
+		t.Fatalf("reload payment: %v", err)
+	}
+	if storedPayment.Status != constants.PaymentStatusSuccess || storedPayment.PaidAt == nil {
+		t.Fatalf("stored payment status/paidAt = %s/%v, want success/non-nil", storedPayment.Status, storedPayment.PaidAt)
+	}
+	var storedOrder orderdomain.Order
+	if err := db.First(&storedOrder, order.ID).Error; err != nil {
+		t.Fatalf("reload order: %v", err)
+	}
+	if storedOrder.Status != constants.OrderStatusPaid || storedOrder.PaidAt == nil {
+		t.Fatalf("stored order status/paidAt = %s/%v, want paid/non-nil", storedOrder.Status, storedOrder.PaidAt)
 	}
 }
 

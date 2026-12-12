@@ -1052,7 +1052,13 @@ onMounted(() => {
           </div>
           <div class="space-y-2">
             <label class="text-xs font-medium text-muted-foreground">{{ t('admin.settings.contact.whatsapp') }}</label>
-            <Input v-model="form.contact.whatsapp" :placeholder="t('admin.settings.contact.whatsappPlaceholder')" />
+            <Input
+              v-model="form.contact.whatsapp"
+              type="url"
+              name="site-contact-whatsapp-url"
+              autocomplete="off"
+              :placeholder="t('admin.settings.contact.whatsappPlaceholder')"
+            />
           </div>
         </div>
       </div>

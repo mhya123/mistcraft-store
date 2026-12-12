@@ -14,6 +14,7 @@ import { refreshCartStockSnapshots, cartItemPurchaseLimit as itemPurchaseLimit, 
 import { getImageUrl } from '../utils/image'
 import { getAffiliateCode, getAffiliateVisitorKey } from '../utils/affiliate'
 import { saveGuestOrderAuth } from '../utils/guestOrderAuth'
+import { expandPaymentChannelOptions } from '../utils/paymentChannelOptions'
 import ImageCaptcha from '../components/captcha/ImageCaptcha.vue'
 import TurnstileCaptcha from '../components/captcha/TurnstileCaptcha.vue'
 import { useLocalized, useProductLabels } from './useProduct'
@@ -78,6 +79,7 @@ export function useCheckout() {
 
   // Payment state
   const selectedChannelId = ref<number | null>(null)
+  const selectedPaymentMethod = ref<string | null>(null)
   const useBalance = ref(false)
   const walletLoading = ref(false)
   const walletBalance = ref('0')
@@ -119,6 +121,11 @@ export function useCheckout() {
     }
     return filtered.filter((ch: any) => !isChannelHiddenForAmount(ch))
   })
+  const paymentOptions = computed(() => expandPaymentChannelOptions(paymentChannels.value))
+  const isPaymentOptionSelected = (option?: any) => Boolean(option) &&
+    Number(option.id) === Number(selectedChannelId.value) &&
+    String(option.payment_method || '') === String(selectedPaymentMethod.value || '')
+  const selectedPaymentOption = computed(() => paymentOptions.value.find(isPaymentOptionSelected) || null)
 
   const walletOnlyPayment = computed(() => !!appStore.config?.wallet_only_payment)
   // 分销白标店内后端会清零优惠券/促销/会员/批发等所有折扣（reseller 定价为固定加价），
@@ -208,6 +215,7 @@ export function useCheckout() {
   const handleSelectChannel = (channel?: any) => {
     if (!channel || isChannelDisabledForAmount(channel)) return
     selectedChannelId.value = Number(channel.id) || null
+    selectedPaymentMethod.value = String(channel.payment_method || '').trim() || null
   }
 
   const selectedChannelAmountHint = computed(() => {
@@ -625,7 +633,7 @@ export function useCheckout() {
       return t('cart.minPurchaseNotMet', { count: itemPurchaseMin(minBlockedItem) })
     }
     if (walletOnlyPayment.value && expectedOnlinePayCents.value > 0) return t('payment.walletInsufficientHint')
-    if (!walletOnlyPayment.value && requiresOnlineChannel.value && !selectedChannelId.value) return t('checkout.errors.selectPayment')
+    if (!walletOnlyPayment.value && requiresOnlineChannel.value && !selectedPaymentOption.value) return t('checkout.errors.selectPayment')
     if (requiresOnlineChannel.value && selectedChannelAmountHint.value) return selectedChannelAmountHint.value
     if (userAuthStore.isAuthenticated) return ''
     if (checkoutMode.value !== 'guest') return t('checkout.errors.loginOrGuest')
@@ -829,6 +837,7 @@ export function useCheckout() {
       const payload = {
         ...buildOrderPayload(),
         channel_id: requiresOnlineChannel.value ? (selectedChannelId.value || undefined) : undefined,
+        payment_method: requiresOnlineChannel.value ? (selectedPaymentMethod.value || undefined) : undefined,
         use_balance: useBalance.value,
       }
 
@@ -906,9 +915,10 @@ export function useCheckout() {
     () => [paymentChannels.value, expectedOnlinePayCents.value, requiresOnlineChannel.value],
     () => {
       if (!selectedChannelId.value) return
-      const selected = paymentChannels.value.find((item: any) => Number(item?.id) === Number(selectedChannelId.value))
+      const selected = selectedPaymentOption.value
       if (!selected || isChannelDisabledForAmount(selected)) {
         selectedChannelId.value = null
+        selectedPaymentMethod.value = null
       }
     },
     { deep: true }
@@ -1181,7 +1191,8 @@ export function useCheckout() {
     // payment channels
     requiresOnlineChannel,
     paymentChannels,
-    selectedChannelId,
+    paymentOptions,
+    isPaymentOptionSelected,
     isChannelDisabledForAmount,
     channelAmountLimitHint,
     handleSelectChannel,

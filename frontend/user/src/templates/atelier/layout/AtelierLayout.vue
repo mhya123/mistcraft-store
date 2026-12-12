@@ -6,29 +6,28 @@
     <!-- 顶部居中悬浮玻璃岛导航（Floating Island Dock） -->
     <div class="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-3.5">
       <header
-        class="prism-dock pointer-events-auto mx-auto flex h-[54px] w-full max-w-[1160px] items-center justify-between gap-3 rounded-full px-3 backdrop-blur-xl backdrop-saturate-150 sm:px-4"
+        class="prism-dock pointer-events-auto relative mx-auto flex h-[54px] w-full max-w-[1160px] items-center justify-between gap-3 rounded-full px-3 backdrop-blur-xl backdrop-saturate-150 sm:px-4"
       >
         <!-- 左：品牌标志与主导航 -->
         <div class="flex min-w-0 items-center gap-4 lg:gap-5">
           <RouterLink
             to="/"
-            class="inline-flex min-w-0 shrink-0 items-center gap-2.5 text-[15px] font-bold tracking-[-0.025em] text-foreground transition-opacity hover:opacity-85"
+            class="absolute left-1/2 top-1/2 inline-flex min-w-0 max-w-[min(56vw,18rem)] -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 text-[15px] font-bold tracking-[-0.025em] text-foreground transition-opacity hover:opacity-85 lg:static lg:max-w-none lg:translate-x-0 lg:translate-y-0"
             :title="brandSiteName"
+            :aria-label="brandSiteName"
           >
             <img
-              v-if="brandLogo"
+              v-if="brandLogo && !brandLogoFailed"
               :src="brandLogo"
-              :alt="showBrandSiteName ? '' : brandSiteName"
-              class="h-6 max-w-[132px] shrink-0 object-contain"
+              :alt="showBrandName ? '' : brandSiteName"
+              class="h-6 max-w-[min(42vw,132px)] shrink-0 object-contain lg:max-w-[132px]"
+              @load="handleBrandLogoLoad"
+              @error="handleBrandLogoError"
             />
-            <span
-              v-else
-              aria-hidden="true"
-              class="grid h-6 w-6 shrink-0 place-items-center rounded-[7px] bg-gradient-to-br from-indigo-500 to-cyan-400 text-[12px] font-extrabold tracking-tight text-white shadow-xs"
-            >
+            <span v-else aria-hidden="true" class="grid h-6 w-6 shrink-0 place-items-center rounded-[7px] bg-gradient-to-br from-indigo-500 to-cyan-400 text-[12px] font-extrabold tracking-tight text-white shadow-xs">
               {{ brandInitial }}
             </span>
-            <span v-if="showBrandSiteName" class="max-w-[38vw] truncate sm:max-w-[12rem]">{{ brandSiteName }}</span>
+            <span v-if="showBrandName" class="min-w-0 max-w-[38vw] break-words sm:max-w-[12rem]">{{ brandSiteName }}</span>
           </RouterLink>
 
           <nav class="hidden min-w-0 items-center gap-0.5 overflow-x-auto scrollbar-hide lg:flex" :aria-label="t('nav.home')">
@@ -307,24 +306,22 @@
           :class="hasContact ? 'md:grid-cols-[1.6fr_1fr_1.2fr]' : 'md:grid-cols-[1.6fr_1fr]'"
         >
           <!-- 品牌简介 -->
-          <div>
-            <RouterLink to="/" class="inline-flex items-center gap-2.5 text-[15px] font-bold tracking-[-0.025em] text-foreground">
+          <div class="text-center md:text-left">
+            <RouterLink to="/" class="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-2.5 text-[15px] font-bold tracking-[-0.025em] text-foreground md:mx-0 md:justify-start">
               <img
-                v-if="brandLogo"
+                v-if="brandLogo && !brandLogoFailed"
                 :src="brandLogo"
-                :alt="showBrandSiteName ? '' : brandSiteName"
-                class="h-6 max-w-[150px] object-contain"
+                :alt="showBrandName ? '' : brandSiteName"
+                class="h-6 max-w-[min(42vw,150px)] shrink-0 object-contain md:max-w-[150px]"
+                @load="handleBrandLogoLoad"
+                @error="handleBrandLogoError"
               />
-              <span
-                v-else
-                aria-hidden="true"
-                class="grid h-6 w-6 place-items-center rounded-[7px] bg-gradient-to-br from-indigo-500 to-cyan-400 text-[12px] font-extrabold text-white"
-              >
+              <span v-else aria-hidden="true" class="grid h-6 w-6 shrink-0 place-items-center rounded-[7px] bg-gradient-to-br from-indigo-500 to-cyan-400 text-[12px] font-extrabold text-white">
                 {{ brandInitial }}
               </span>
-              <span v-if="showBrandSiteName">{{ brandSiteName }}</span>
+              <span v-if="showBrandName" class="min-w-0 max-w-full break-words">{{ brandSiteName }}</span>
             </RouterLink>
-            <p class="mt-3 max-w-[38ch] text-[13.5px] leading-relaxed text-muted-foreground">
+            <p class="mx-auto mt-3 max-w-[38ch] text-[13.5px] leading-relaxed text-muted-foreground md:mx-0">
               {{ brandDescription || t('footer.description') }}
             </p>
           </div>
@@ -468,6 +465,7 @@ import { useCartStore } from '../../../stores/cart'
 import { useUserAuthStore } from '../../../stores/userAuth'
 import { useNavConfig } from '../../../composables/useNavConfig'
 import { useFooterConfig } from '../../../composables/useFooterConfig'
+import { useBrandPresentation } from '../../../composables/useBrandPresentation'
 import { useTheme } from '../../../utils/theme'
 import '../styles/atelier.css'
 
@@ -491,6 +489,12 @@ const {
   quickLinks,
   footerLinks,
 } = useFooterConfig({ includeNotice: true })
+const {
+  brandLogoFailed,
+  showBrandName,
+  handleBrandLogoLoad,
+  handleBrandLogoError,
+} = useBrandPresentation(brandLogo, showBrandSiteName)
 
 const showMobileMenu = ref(false)
 const langOpen = ref(false)

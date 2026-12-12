@@ -36,6 +36,7 @@ import (
 	dujiaopayadapter "mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gateway/adapters/dujiaopay"
 	epayadapter "mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gateway/adapters/epay"
 	epusdtadapter "mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gateway/adapters/epusdt"
+	mistcraftadapter "mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gateway/adapters/mistcraft"
 	okpayadapter "mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gateway/adapters/okpay"
 	paypaladapter "mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gateway/adapters/paypal"
 	stripeadapter "mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gateway/adapters/stripe"
@@ -98,6 +99,7 @@ func setupPaymentServiceWalletTest(t *testing.T) (*PaymentService, *gorm.DB) {
 	reg.Register(constants.PaymentProviderEpusdt, "", epusdtadapter.NewEpusdtAdapter())
 	reg.Register(constants.PaymentProviderBepusdt, "", bepusdtadapter.NewBepusdtAdapter())
 	reg.Register(constants.PaymentProviderDujiaoPay, "", dujiaopayadapter.NewDujiaoPayAdapter())
+	reg.Register(constants.PaymentProviderMistcraft, constants.PaymentProviderMistcraft, mistcraftadapter.NewAdapter())
 	reg.Register(constants.PaymentProviderTokenpay, "", tokenpayadapter.NewTokenpayAdapter())
 	reg.Register(constants.PaymentProviderOkpay, "", okpayadapter.NewOkpayAdapter())
 

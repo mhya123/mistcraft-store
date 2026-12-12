@@ -2,9 +2,15 @@
   <header class="adwin-header">
     <div class="adwin-frame adwin-header-inner">
       <RouterLink to="/" class="adwin-brand" :aria-label="brandSiteName">
-        <img v-if="brandLogo" :src="brandLogo" alt="" />
+        <img
+          v-if="brandLogo && !logoLoadFailed"
+          :src="brandLogo"
+          alt=""
+          @load="handleLogoLoad"
+          @error="handleLogoError"
+        />
         <span v-else class="adwin-brand-mark" aria-hidden="true">{{ brandInitial }}</span>
-        <span v-if="showBrandSiteName" class="truncate">{{ brandSiteName }}</span>
+        <span v-if="showHeaderSiteName" class="adwin-brand-name truncate">{{ brandSiteName }}</span>
       </RouterLink>
 
       <nav class="adwin-header-links hidden lg:flex" :aria-label="t('adwin.siteNavigation')">
@@ -76,7 +82,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Check, ClipboardList, Languages, LogIn, LogOut, Menu, Moon, ShoppingCart, Sun, UserRound } from 'lucide-vue-next'
@@ -90,6 +96,9 @@ import { useTheme } from '@/utils/theme'
 import AdwinNavLinks from './AdwinNavLinks.vue'
 import '../styles/header.css'
 
+// 横版 Logo 通常已经包含品牌文字，避免再把站点名称重复显示在旁边。
+const WORDMARK_LOGO_ASPECT_RATIO = 2.4
+
 const { t } = useI18n()
 const route = useRoute()
 const app = useAppStore()
@@ -100,6 +109,12 @@ const { brandSiteName, brandLogo, brandInitial, showBrandSiteName } = useFooterC
 const { primaryNavItems } = useNavConfig()
 const menuOpen = ref(false)
 const languageOpen = ref(false)
+const logoHasWordmark = ref(false)
+const logoLayoutResolved = ref(false)
+const logoLoadFailed = ref(false)
+const showHeaderSiteName = computed(() => showBrandSiteName.value && (
+  !brandLogo.value || logoLoadFailed.value || (logoLayoutResolved.value && !logoHasWordmark.value)
+))
 const languages = [
   { code: 'zh-CN', name: '简体中文' },
   { code: 'zh-TW', name: '繁體中文' },
@@ -107,6 +122,25 @@ const languages = [
 ] as const
 
 watch(() => route.fullPath, () => { menuOpen.value = false })
+watch(brandLogo, () => {
+  logoHasWordmark.value = false
+  logoLayoutResolved.value = false
+  logoLoadFailed.value = false
+})
+
+function handleLogoLoad(event: Event) {
+  const image = event.currentTarget
+  if (image instanceof HTMLImageElement && image.naturalHeight > 0) {
+    logoHasWordmark.value = image.naturalWidth / image.naturalHeight >= WORDMARK_LOGO_ASPECT_RATIO
+  }
+  logoLayoutResolved.value = true
+}
+
+function handleLogoError() {
+  logoLoadFailed.value = true
+  logoHasWordmark.value = false
+  logoLayoutResolved.value = true
+}
 
 function changeLanguage(code: typeof languages[number]['code']) {
   app.setLocale(code)

@@ -504,8 +504,16 @@ func (s *OrderService) createOrder(input orderCreateParams) (*orderdomain.Order,
 	}
 	now := time.Now()
 	expiresAt := now.Add(time.Duration(expireMinutes) * time.Minute)
+	paymentConfig := settingsapp.DefaultPaymentFeeConfig()
+	if s.settingService != nil {
+		paymentConfig = s.settingService.GetPaymentFeeConfig()
+	}
+	orderNo, err := generateOrderNo(paymentConfig)
+	if err != nil {
+		return nil, ErrOrderCreateFailed
+	}
 	order := &orderdomain.Order{
-		OrderNo:                 generateOrderNo(),
+		OrderNo:                 orderNo,
 		UserID:                  input.UserID,
 		GuestEmail:              input.GuestEmail,
 		GuestPassword:           input.GuestPassword,
@@ -791,8 +799,22 @@ func buildRiskCheckInput(input orderCreateParams, consumeRateLimit bool) orderri
 	}
 }
 
-func generateOrderNo() string {
-	return serial.Generate("DJ")
+func generateOrderNo(config settingsapp.PaymentFeeConfig) (string, error) {
+	if !config.OrderNoCustomEnabled {
+		return serial.Generate("DJ"), nil
+	}
+	alphabet := ""
+	switch config.OrderNoCharset {
+	case "numeric":
+		alphabet = "0123456789"
+	case "uppercase_alphanumeric":
+		alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+	case "alphanumeric":
+		alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+	default:
+		return "", errors.New("invalid order number character set")
+	}
+	return serial.GenerateWithAlphabet(config.OrderNoPrefix, alphabet, config.OrderNoLength)
 }
 
 // guestPasswordMinLength 游客订单密码最小长度

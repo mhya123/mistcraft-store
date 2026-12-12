@@ -4,23 +4,20 @@
     <div class="container mx-auto px-4 py-16 relative">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-16">
         <!-- Brand -->
-        <div class="col-span-2 space-y-6">
-          <div class="flex items-center space-x-3">
+        <div class="col-span-2 space-y-5 text-center md:text-left">
+          <router-link to="/" class="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-3 md:mx-0 md:justify-start" :aria-label="brandSiteName">
             <img
-              v-if="brandLogo"
+              v-if="brandLogo && !brandLogoFailed"
               :src="brandLogo"
-              :alt="showBrandSiteName ? '' : brandSiteName"
-              class="h-9 max-w-[180px] object-contain"
+              :alt="showBrandName ? '' : brandSiteName"
+              class="h-9 max-w-[min(42vw,180px)] shrink-0 object-contain md:max-w-[180px]"
+              @load="handleBrandLogoLoad"
+              @error="handleBrandLogoError"
             />
-            <div
-              v-else
-              aria-hidden="true"
-              class="w-8 h-8 bg-foreground rounded-lg flex items-center justify-center">
-              <span class="text-background font-bold text-sm">{{ brandInitial }}</span>
-            </div>
-            <h3 v-if="showBrandSiteName" class="text-foreground text-xl font-bold tracking-tight">{{ brandSiteName }}</h3>
-          </div>
-          <p class="text-sm leading-relaxed max-w-sm text-muted-foreground">
+            <span v-else aria-hidden="true" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-foreground text-sm font-bold text-background">{{ brandInitial }}</span>
+            <h3 v-if="showBrandName" class="min-w-0 max-w-full break-words text-center text-xl font-bold tracking-tight text-foreground md:text-left">{{ brandSiteName }}</h3>
+          </router-link>
+          <p class="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground md:mx-0">
             {{ brandDescription || t('footer.description') }}
           </p>
           <div class="flex space-x-4">
@@ -131,6 +128,7 @@
 import { useI18n } from 'vue-i18n'
 import { Mail, Headphones } from 'lucide-vue-next'
 import { useFooterConfig } from '../composables/useFooterConfig'
+import { useBrandPresentation } from '../composables/useBrandPresentation'
 
 const { t } = useI18n()
 const {
@@ -144,4 +142,10 @@ const {
   quickLinks,
   footerLinks,
 } = useFooterConfig()
+const {
+  brandLogoFailed,
+  showBrandName,
+  handleBrandLogoLoad,
+  handleBrandLogoError,
+} = useBrandPresentation(brandLogo, showBrandSiteName)
 </script>

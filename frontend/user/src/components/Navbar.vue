@@ -3,16 +3,24 @@
     class="fixed top-0 left-0 right-0 z-50 bg-card/80 border-b backdrop-blur-md transition-all"
     :class="scrolled ? 'py-2 shadow-lg' : 'py-4'"
     :style="{ transitionDuration: 'var(--ui-duration-normal)' }">
-    <div class="container mx-auto px-4 flex items-center justify-between gap-4">
+    <div class="container relative mx-auto flex items-center justify-between gap-4 px-4">
       <!-- Logo -->
-      <router-link to="/" class="theme-wordmark group relative gap-3" :title="brandSiteName">
+      <router-link
+        to="/"
+        class="theme-wordmark group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 gap-3 lg:static lg:translate-x-0 lg:translate-y-0"
+        :aria-label="brandSiteName"
+        :title="brandSiteName"
+      >
         <img
-          v-if="brandLogo"
+          v-if="brandLogo && !brandLogoFailed"
           :src="brandLogo"
-          :alt="brandSiteName"
-          class="h-8 max-w-[180px] shrink-0 object-contain"
+          :alt="showBrandName ? '' : brandSiteName"
+          class="h-8 max-w-[min(44vw,180px)] shrink-0 object-contain lg:max-w-[180px]"
+          @load="handleBrandLogoLoad"
+          @error="handleBrandLogoError"
         />
-        <span v-if="!brandLogo" class="theme-wordmark-text">{{ brandSiteName }}</span>
+        <span v-else aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-foreground text-sm font-bold text-background">{{ brandInitial }}</span>
+        <span v-if="showBrandName" class="theme-wordmark-text">{{ brandSiteName }}</span>
       </router-link>
 
       <!-- Desktop Menu -->
@@ -210,8 +218,9 @@ import { useAppStore } from '../stores/app'
 import { useCartStore } from '../stores/cart'
 import { useUserAuthStore } from '../stores/userAuth'
 import { useTheme } from '../utils/theme'
-import { getImageUrl } from '../utils/image'
 import { useNavConfig } from '../composables/useNavConfig'
+import { useFooterConfig } from '../composables/useFooterConfig'
+import { useBrandPresentation } from '../composables/useBrandPresentation'
 import {
   Sun, Moon, ShoppingCart, ClipboardList, LogIn, User, LogOut, Languages,
   EllipsisVertical, X,
@@ -225,6 +234,18 @@ const cartStore = useCartStore()
 const userAuthStore = useUserAuthStore()
 const { theme, toggleTheme } = useTheme()
 const { primaryNavItems, secondaryNavItems } = useNavConfig()
+const {
+  brandSiteName,
+  brandInitial,
+  brandLogo,
+  showBrandSiteName: shouldShowBrandName,
+} = useFooterConfig()
+const {
+  brandLogoFailed,
+  showBrandName,
+  handleBrandLogoLoad,
+  handleBrandLogoError,
+} = useBrandPresentation(brandLogo, shouldShowBrandName)
 
 const showMobileMenu = ref(false)
 const langOpen = ref(false)
@@ -249,16 +270,6 @@ const currentLocale = computed(() => {
 })
 
 const cartCount = computed(() => cartStore.totalItems)
-
-const brandSiteName = computed(() => {
-  const text = String(appStore.config?.brand?.site_name || '').trim()
-  return text !== '' ? text : 'MistCraft'
-})
-
-const brandLogo = computed(() => {
-  const raw = String(appStore.config?.brand?.site_logo || '').trim()
-  return raw ? getImageUrl(raw) : '/mistcraft-line.svg'
-})
 
 const toggleMobileMenu = () => {
   showMobileMenu.value = !showMobileMenu.value

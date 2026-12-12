@@ -160,14 +160,14 @@
           </div>
 
           <template v-if="!walletOnlyPayment">
-            <div v-if="requiresOnlineChannel && paymentChannels.length > 0" class="grid gap-2.5 sm:grid-cols-2">
+            <div v-if="requiresOnlineChannel && paymentOptions.length > 0" class="grid gap-2.5 sm:grid-cols-2">
               <button
-                v-for="channel in paymentChannels"
-                :key="channel.id"
+                v-for="channel in paymentOptions"
+                :key="channel.option_key"
                 type="button"
                 class="rounded-sm border-2 bg-card p-2.5 text-left"
                 :class="[
-                  selectedChannelId === channel.id && !isChannelDisabledForAmount(channel) ? 'border-primary bg-primary/10' : 'border-hairline-strong',
+                  isPaymentOptionSelected(channel) && !isChannelDisabledForAmount(channel) ? 'border-primary bg-primary/10' : 'border-hairline-strong',
                   isChannelDisabledForAmount(channel) ? 'cursor-not-allowed opacity-55' : '',
                 ]"
                 :disabled="isChannelDisabledForAmount(channel)"
@@ -185,7 +185,7 @@
                 <div v-if="isChannelDisabledForAmount(channel)" class="mt-1 text-[11px] text-warning">{{ channelAmountLimitHint(channel) }}</div>
               </button>
             </div>
-            <div v-else-if="requiresOnlineChannel && paymentChannels.length === 0" class="text-[13px] text-muted-foreground">{{ t('checkout.noPaymentChannels') }}</div>
+            <div v-else-if="requiresOnlineChannel && paymentOptions.length === 0" class="text-[13px] text-muted-foreground">{{ t('checkout.noPaymentChannels') }}</div>
           </template>
           <div v-if="!requiresOnlineChannel" class="text-[13px] text-[color:var(--teal-strong)]">{{ t('checkout.walletCoversAll') }}</div>
         </div>
@@ -225,7 +225,7 @@ const {
   previewLoading, couponRefreshing, previewStatusText, hasPositiveAmount, formatDiscountPrice, checkoutAlert,
   showBalanceOption, walletLoading, walletBalance, useBalance, walletOnlyPayment,
   expectedWalletPaidDisplay, expectedOnlinePayDisplay, expectedOnlinePayCents,
-  requiresOnlineChannel, paymentChannels, selectedChannelId, isChannelDisabledForAmount, channelAmountLimitHint,
+  requiresOnlineChannel, paymentOptions, isChannelDisabledForAmount, channelAmountLimitHint, isPaymentOptionSelected,
   handleSelectChannel, formatChannelFeeRate, formatChannelFixedFee,
   submitting, canSubmit, handleSubmit,
 } = useCheckout()

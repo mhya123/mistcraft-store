@@ -31,6 +31,16 @@ const (
 	orderRefundMaxDaysDefault = settingscontract.DefaultOrderMaxRefundDays
 	orderRefundMaxDaysMin     = settingscontract.OrderMaxRefundDaysMin
 	orderRefundMaxDaysMax     = settingscontract.OrderMaxRefundDaysLimit
+
+	paymentOrderNoCharsetNumeric           = "numeric"
+	paymentOrderNoCharsetUpperAlphanumeric = "uppercase_alphanumeric"
+	paymentOrderNoCharsetAlphanumeric      = "alphanumeric"
+	paymentOrderNoPrefixDefault            = "DJ"
+	paymentOrderNoLengthDefault            = 16
+	paymentOrderNoLengthMin                = 12
+	paymentOrderNoNumericLengthMin         = 16
+	paymentOrderNoLengthMax                = 20
+	paymentOrderNoPrefixLengthMax          = 11
 )
 
 // OrderConfig 订单配置。
@@ -51,29 +61,122 @@ type RegistrationEmailDomainPolicy struct {
 	AllowedDomains []string
 }
 
-// PaymentFeeConfig 控制新支付的手续费承担方式，以及旧版加收链接的过渡策略。
-// 配置只影响后续创建/选择支付，不会重写单笔支付已经保存的 FeePolicy 快照。
+// PaymentFeeConfig 保存支付手续费兼容策略与新订单号生成策略。
+// 订单号策略只作用于新建订单，不会重写历史订单号。
 type PaymentFeeConfig struct {
-	CustomerFeeEnabled         bool `json:"customer_fee_enabled"`
-	ReuseLegacyOrderFeePayment bool `json:"reuse_legacy_order_fee_payment"`
+	CustomerFeeEnabled         bool   `json:"customer_fee_enabled"`
+	ReuseLegacyOrderFeePayment bool   `json:"reuse_legacy_order_fee_payment"`
+	OrderNoCustomEnabled       bool   `json:"order_no_custom_enabled"`
+	OrderNoPrefix              string `json:"order_no_prefix"`
+	OrderNoCharset             string `json:"order_no_charset"`
+	OrderNoLength              int    `json:"order_no_length"`
 }
 
-// DefaultPaymentFeeConfig 默认遵循文档语义：手续费由商户承担，旧加收链接由新链接替换。
+// DefaultPaymentFeeConfig 默认由商户承担手续费，并保留现有订单号格式。
 func DefaultPaymentFeeConfig() PaymentFeeConfig {
-	return PaymentFeeConfig{}
+	return PaymentFeeConfig{
+		OrderNoPrefix:  paymentOrderNoPrefixDefault,
+		OrderNoCharset: paymentOrderNoCharsetAlphanumeric,
+		OrderNoLength:  paymentOrderNoLengthDefault,
+	}
 }
 
-// NormalizePaymentFeeConfig 将支付手续费配置限制在明确的布尔开关内。
+// NormalizePaymentFeeConfig 将支付兼容策略和订单号参数限制在明确的取值范围内。
 func NormalizePaymentFeeConfig(value jsonmap.JSON) jsonmap.JSON {
 	config := DefaultPaymentFeeConfig()
 	if value != nil {
 		config.CustomerFeeEnabled = settingsvalue.ParseBool(value[constants.SettingFieldCustomerFeeEnabled])
 		config.ReuseLegacyOrderFeePayment = settingsvalue.ParseBool(value[constants.SettingFieldReuseLegacyOrderFeePayment])
+		config.OrderNoCustomEnabled = settingsvalue.ParseBool(value[constants.SettingFieldOrderNoCustomEnabled])
+		config.OrderNoPrefix = normalizePaymentOrderNoPrefix(value[constants.SettingFieldOrderNoPrefix])
+		config.OrderNoCharset = normalizePaymentOrderNoCharset(value[constants.SettingFieldOrderNoCharset])
+		if parsed, err := settingsvalue.ParseInt(value[constants.SettingFieldOrderNoLength]); err == nil {
+			config.OrderNoLength = parsed
+		}
 	}
+	config.OrderNoLength = normalizePaymentOrderNoLength(config.OrderNoCharset, config.OrderNoLength)
 	return jsonmap.JSON{
 		constants.SettingFieldCustomerFeeEnabled:         config.CustomerFeeEnabled,
 		constants.SettingFieldReuseLegacyOrderFeePayment: config.ReuseLegacyOrderFeePayment,
+		constants.SettingFieldOrderNoCustomEnabled:       config.OrderNoCustomEnabled,
+		constants.SettingFieldOrderNoPrefix:              config.OrderNoPrefix,
+		constants.SettingFieldOrderNoCharset:             config.OrderNoCharset,
+		constants.SettingFieldOrderNoLength:              config.OrderNoLength,
 	}
+}
+
+// GetPaymentFeeConfig 获取支付手续费、旧订单兼容和订单号生成配置。
+func (s *Service) GetPaymentFeeConfig() PaymentFeeConfig {
+	fallback := DefaultPaymentFeeConfig()
+	if s == nil {
+		return fallback
+	}
+	value, err := s.GetByKey(constants.SettingKeyPaymentConfig)
+	if err != nil || value == nil {
+		return fallback
+	}
+	normalized := NormalizePaymentFeeConfig(value)
+	length, _ := settingsvalue.ParseInt(normalized[constants.SettingFieldOrderNoLength])
+	return PaymentFeeConfig{
+		CustomerFeeEnabled:         settingsvalue.ParseBool(normalized[constants.SettingFieldCustomerFeeEnabled]),
+		ReuseLegacyOrderFeePayment: settingsvalue.ParseBool(normalized[constants.SettingFieldReuseLegacyOrderFeePayment]),
+		OrderNoCustomEnabled:       settingsvalue.ParseBool(normalized[constants.SettingFieldOrderNoCustomEnabled]),
+		OrderNoPrefix:              normalizedString(normalized[constants.SettingFieldOrderNoPrefix]),
+		OrderNoCharset:             normalizedString(normalized[constants.SettingFieldOrderNoCharset]),
+		OrderNoLength:              length,
+	}
+}
+
+func normalizePaymentOrderNoPrefix(value interface{}) string {
+	prefix, ok := value.(string)
+	if !ok {
+		return paymentOrderNoPrefixDefault
+	}
+	prefix = strings.TrimSpace(prefix)
+	if len(prefix) == 0 || len(prefix) > paymentOrderNoPrefixLengthMax {
+		return paymentOrderNoPrefixDefault
+	}
+	for _, character := range prefix {
+		if !((character >= 'a' && character <= 'z') ||
+			(character >= 'A' && character <= 'Z') ||
+			(character >= '0' && character <= '9')) {
+			return paymentOrderNoPrefixDefault
+		}
+	}
+	return strings.ToUpper(prefix)
+}
+
+func normalizePaymentOrderNoCharset(value interface{}) string {
+	charset, _ := value.(string)
+	switch strings.ToLower(strings.TrimSpace(charset)) {
+	case paymentOrderNoCharsetNumeric:
+		return paymentOrderNoCharsetNumeric
+	case paymentOrderNoCharsetUpperAlphanumeric:
+		return paymentOrderNoCharsetUpperAlphanumeric
+	case paymentOrderNoCharsetAlphanumeric:
+		return paymentOrderNoCharsetAlphanumeric
+	default:
+		return paymentOrderNoCharsetAlphanumeric
+	}
+}
+
+func normalizePaymentOrderNoLength(charset string, length int) int {
+	minimum := paymentOrderNoLengthMin
+	if charset == paymentOrderNoCharsetNumeric {
+		minimum = paymentOrderNoNumericLengthMin
+	}
+	if length < minimum {
+		return minimum
+	}
+	if length > paymentOrderNoLengthMax {
+		return paymentOrderNoLengthMax
+	}
+	return length
+}
+
+func normalizedString(value interface{}) string {
+	text, _ := value.(string)
+	return text
 }
 
 // GetConfig 获取站点配置（合并默认值）
@@ -393,23 +496,6 @@ func (s *Service) GetWalletOnlyPayment() bool {
 		return false
 	}
 	return settingsvalue.ParseBool(raw)
-}
-
-// GetPaymentFeeConfig 获取支付手续费与旧订单兼容配置。
-func (s *Service) GetPaymentFeeConfig() PaymentFeeConfig {
-	fallback := DefaultPaymentFeeConfig()
-	if s == nil {
-		return fallback
-	}
-	value, err := s.GetByKey(constants.SettingKeyPaymentConfig)
-	if err != nil || value == nil {
-		return fallback
-	}
-	normalized := NormalizePaymentFeeConfig(value)
-	return PaymentFeeConfig{
-		CustomerFeeEnabled:         settingsvalue.ParseBool(normalized[constants.SettingFieldCustomerFeeEnabled]),
-		ReuseLegacyOrderFeePayment: settingsvalue.ParseBool(normalized[constants.SettingFieldReuseLegacyOrderFeePayment]),
-	}
 }
 
 // GetWalletRechargeChannelIDs 获取钱包充值允许的支付渠道ID列表

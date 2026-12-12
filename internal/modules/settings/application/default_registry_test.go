@@ -115,13 +115,17 @@ func TestPaymentFeeConfigDefaultsSafeAndNormalizesSwitches(t *testing.T) {
 	repo := newMockSettingRepo()
 	service := NewService(repo)
 
-	if got := service.GetPaymentFeeConfig(); got != (PaymentFeeConfig{}) {
+	if got := service.GetPaymentFeeConfig(); got != (DefaultPaymentFeeConfig()) {
 		t.Fatalf("default payment fee config must be safe: %#v", got)
 	}
 
 	stored, err := service.Update(constants.SettingKeyPaymentConfig, map[string]interface{}{
 		constants.SettingFieldCustomerFeeEnabled:         "true",
 		constants.SettingFieldReuseLegacyOrderFeePayment: 1,
+		constants.SettingFieldOrderNoCustomEnabled:       true,
+		constants.SettingFieldOrderNoPrefix:              "shop9",
+		constants.SettingFieldOrderNoCharset:             "numeric",
+		constants.SettingFieldOrderNoLength:              10,
 		"unexpected": true,
 	})
 	if err != nil {
@@ -130,11 +134,22 @@ func TestPaymentFeeConfigDefaultsSafeAndNormalizesSwitches(t *testing.T) {
 	want := jsonmap.JSON{
 		constants.SettingFieldCustomerFeeEnabled:         true,
 		constants.SettingFieldReuseLegacyOrderFeePayment: true,
+		constants.SettingFieldOrderNoCustomEnabled:       true,
+		constants.SettingFieldOrderNoPrefix:              "SHOP9",
+		constants.SettingFieldOrderNoCharset:             "numeric",
+		constants.SettingFieldOrderNoLength:              16,
 	}
 	if !reflect.DeepEqual(stored, want) {
 		t.Fatalf("normalized payment config mismatch: %#v", stored)
 	}
-	if got := service.GetPaymentFeeConfig(); got != (PaymentFeeConfig{CustomerFeeEnabled: true, ReuseLegacyOrderFeePayment: true}) {
+	wantConfig := DefaultPaymentFeeConfig()
+	wantConfig.CustomerFeeEnabled = true
+	wantConfig.ReuseLegacyOrderFeePayment = true
+	wantConfig.OrderNoCustomEnabled = true
+	wantConfig.OrderNoPrefix = "SHOP9"
+	wantConfig.OrderNoCharset = "numeric"
+	wantConfig.OrderNoLength = 16
+	if got := service.GetPaymentFeeConfig(); got != wantConfig {
 		t.Fatalf("payment fee config mismatch: %#v", got)
 	}
 }

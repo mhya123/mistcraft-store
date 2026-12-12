@@ -212,15 +212,15 @@
 
             <!-- Channel Grid (hidden in wallet-only mode) -->
             <template v-if="!walletOnlyPayment">
-              <div v-if="requiresOnlineChannel && paymentChannels.length > 0" class="grid grid-cols-2 gap-2">
-                <button v-for="channel in paymentChannels" :key="channel.id"
+              <div v-if="requiresOnlineChannel && paymentOptions.length > 0" class="grid grid-cols-2 gap-2">
+                <button v-for="channel in paymentOptions" :key="channel.option_key"
                   type="button"
                   :disabled="isChannelDisabledForAmount(channel)"
                   :title="isChannelDisabledForAmount(channel) ? channelAmountLimitHint(channel) : ''"
-                  :aria-pressed="selectedChannelId === channel.id"
+                  :aria-pressed="isPaymentOptionSelected(channel)"
                   @click="handleSelectChannel(channel)"
                   class="min-h-[48px] rounded-2xl border-2 px-3 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
-                  :class="selectedChannelId === channel.id && !isChannelDisabledForAmount(channel) ? 'border-foreground bg-card' : 'border-transparent bg-secondary hover:border-foreground/40'">
+                  :class="isPaymentOptionSelected(channel) && !isChannelDisabledForAmount(channel) ? 'border-foreground bg-card' : 'border-transparent bg-secondary hover:border-foreground/40'">
                   <div class="flex items-center gap-2">
                     <img v-if="channel.icon" :src="getImageUrl(channel.icon)" alt="" loading="lazy" class="h-5 w-5 shrink-0 rounded object-contain" />
                     <div class="truncate text-sm font-semibold">{{ channel.name }}</div>
@@ -234,7 +234,7 @@
                   </div>
                 </button>
               </div>
-              <div v-else-if="requiresOnlineChannel && paymentChannels.length === 0" class="text-xs text-muted-foreground">
+              <div v-else-if="requiresOnlineChannel && paymentOptions.length === 0" class="text-xs text-muted-foreground">
                 {{ t('checkout.noPaymentChannels') }}
               </div>
             </template>
@@ -291,7 +291,7 @@ const {
   previewLoading, couponRefreshing, previewStatusText, hasPositiveAmount, formatDiscountPrice, checkoutAlert,
   showBalanceOption, walletLoading, walletBalance, useBalance, walletOnlyPayment,
   expectedWalletPaidDisplay, expectedOnlinePayDisplay, expectedOnlinePayCents,
-  requiresOnlineChannel, paymentChannels, selectedChannelId, isChannelDisabledForAmount, channelAmountLimitHint,
+  requiresOnlineChannel, paymentOptions, isChannelDisabledForAmount, channelAmountLimitHint, isPaymentOptionSelected,
   handleSelectChannel, formatChannelFeeRate, formatChannelFixedFee,
   submitting, canSubmit, handleSubmit,
 } = useCheckout()

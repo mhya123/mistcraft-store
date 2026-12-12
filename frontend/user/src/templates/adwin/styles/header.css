@@ -32,6 +32,10 @@
     object-fit: contain;
   }
 
+  .adwin-brand-name {
+    max-width: min(32vw, 12rem);
+  }
+
   .adwin-brand-mark {
     display: grid;
     flex: 0 0 2rem;

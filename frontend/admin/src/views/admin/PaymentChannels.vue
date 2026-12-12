@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { adminAPI } from '@/api/admin'
@@ -8,6 +8,7 @@ import { getImageUrl } from '@/utils/image'
 import { resolveOkpayConfiguredCoin } from '@/utils/paymentChannelDisplay'
 import IdCell from '@/components/IdCell.vue'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -42,8 +43,24 @@ const { t } = useI18n()
 const feeConfig = reactive({
   customer_fee_enabled: false,
   reuse_legacy_order_fee_payment: false,
+  order_no_custom_enabled: false,
+  order_no_prefix: 'DJ',
+  order_no_charset: 'alphanumeric',
+  order_no_length: 16,
 })
 const feeConfigSaving = ref(false)
+const orderNoMinimumLength = computed(() => feeConfig.order_no_charset === 'numeric' ? 16 : 12)
+const orderNoPreview = computed(() => {
+  const length = Math.min(20, Math.max(orderNoMinimumLength.value, Number(feeConfig.order_no_length) || 0))
+  return (feeConfig.order_no_prefix.trim().toUpperCase() || 'DJ') + '-' + 'X'.repeat(length)
+})
+
+watch(
+  () => feeConfig.order_no_charset,
+  () => {
+    feeConfig.order_no_length = Math.max(Number(feeConfig.order_no_length) || 0, orderNoMinimumLength.value)
+  },
+)
 
 const loadFeeConfig = async () => {
   try {
@@ -51,6 +68,11 @@ const loadFeeConfig = async () => {
     const data = response.data?.data
     feeConfig.customer_fee_enabled = data?.customer_fee_enabled === true
     feeConfig.reuse_legacy_order_fee_payment = data?.reuse_legacy_order_fee_payment === true
+    feeConfig.order_no_custom_enabled = data?.order_no_custom_enabled === true
+    feeConfig.order_no_prefix = typeof data?.order_no_prefix === 'string' ? data.order_no_prefix : 'DJ'
+    feeConfig.order_no_charset = typeof data?.order_no_charset === 'string' ? data.order_no_charset : 'alphanumeric'
+    const orderNoLength = Number(data?.order_no_length)
+    feeConfig.order_no_length = Number.isInteger(orderNoLength) && orderNoLength > 0 ? orderNoLength : 16
   } catch {
     feeConfig.customer_fee_enabled = false
     feeConfig.reuse_legacy_order_fee_payment = false
@@ -308,6 +330,53 @@ watch(
             <p class="mt-1 text-xs text-muted-foreground">{{ t('admin.paymentChannels.feePolicy.reuseLegacyTip') }}</p>
           </div>
           <Switch id="reuse-legacy-fee-payment" v-model="feeConfig.reuse_legacy_order_fee_payment" />
+        </div>
+        <div class="space-y-4 border-t border-border pt-4">
+          <div>
+            <h3 class="font-semibold text-foreground">{{ t('admin.paymentChannels.orderNumber.title') }}</h3>
+            <p class="mt-1 text-xs text-muted-foreground">{{ t('admin.paymentChannels.orderNumber.subtitle') }}</p>
+          </div>
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <Label for="custom-order-number-enabled">{{ t('admin.paymentChannels.orderNumber.enabled') }}</Label>
+              <p class="mt-1 text-xs text-muted-foreground">{{ t('admin.paymentChannels.orderNumber.enabledTip') }}</p>
+            </div>
+            <Switch id="custom-order-number-enabled" v-model="feeConfig.order_no_custom_enabled" />
+          </div>
+          <div v-if="feeConfig.order_no_custom_enabled" class="grid gap-4 border-t border-border pt-4 sm:grid-cols-3">
+            <div class="space-y-2">
+              <Label for="order-no-prefix">{{ t('admin.paymentChannels.orderNumber.prefix') }}</Label>
+              <Input id="order-no-prefix" v-model.trim="feeConfig.order_no_prefix" maxlength="11" autocomplete="off" />
+              <p class="text-xs text-muted-foreground">{{ t('admin.paymentChannels.orderNumber.prefixTip') }}</p>
+            </div>
+            <div class="space-y-2">
+              <Label>{{ t('admin.paymentChannels.orderNumber.charset') }}</Label>
+              <Select v-model="feeConfig.order_no_charset">
+                <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="alphanumeric">{{ t('admin.paymentChannels.orderNumber.charsets.alphanumeric') }}</SelectItem>
+                  <SelectItem value="uppercase_alphanumeric">{{ t('admin.paymentChannels.orderNumber.charsets.uppercaseAlphanumeric') }}</SelectItem>
+                  <SelectItem value="numeric">{{ t('admin.paymentChannels.orderNumber.charsets.numeric') }}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div class="space-y-2">
+              <Label for="order-no-length">{{ t('admin.paymentChannels.orderNumber.length') }}</Label>
+              <Input
+                id="order-no-length"
+                v-model.number="feeConfig.order_no_length"
+                type="number"
+                :min="orderNoMinimumLength"
+                max="20"
+                step="1"
+              />
+              <p class="text-xs text-muted-foreground">{{ t('admin.paymentChannels.orderNumber.lengthTip') }}</p>
+            </div>
+            <div class="sm:col-span-3">
+              <span class="text-xs font-medium text-muted-foreground">{{ t('admin.paymentChannels.orderNumber.preview') }}</span>
+              <code class="mt-1 block rounded-lg bg-muted px-3 py-2 font-mono text-sm text-foreground">{{ orderNoPreview }}</code>
+            </div>
+          </div>
         </div>
         <div class="flex justify-end border-t border-border pt-4">
           <Button :disabled="feeConfigSaving" @click="saveFeeConfig">

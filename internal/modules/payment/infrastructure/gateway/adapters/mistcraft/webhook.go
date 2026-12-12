@@ -77,11 +77,15 @@ func (a *adapter) ParseWebhook(_ context.Context, raw jsonmap.JSON, headers map[
 	providerRef := strings.TrimSpace(stringValue(event["orderId"]))
 	status := constants.PaymentStatusPending
 	paidAt := parsePaidAt(stringValue(event["paidAt"]))
+	if paidAt == nil {
+		paidAt = parsePaidAt(stringValue(event["occurredAt"]))
+	}
 	switch eventType {
 	case "payment.succeeded":
-		if strings.EqualFold(strings.TrimSpace(stringValue(event["status"])), "PAID") && paidAt != nil {
-			status = constants.PaymentStatusSuccess
-		}
+		// Mistcraft's signed payment.succeeded event is the payment confirmation.
+		// Its documented payload does not include status or paidAt; use occurredAt
+		// as the payment time when the optional paidAt field is absent.
+		status = constants.PaymentStatusSuccess
 	case "payment.cancelled":
 		status = constants.PaymentStatusFailed
 	case "payment.closed":
