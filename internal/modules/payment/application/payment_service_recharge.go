@@ -12,6 +12,7 @@ import (
 	"mistcraft.cn/mistcraft-store/internal/shared/serial"
 
 	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	paymentmethods "mistcraft.cn/mistcraft-store/internal/modules/payment/application/methods"
 	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 	settingsapp "mistcraft.cn/mistcraft-store/internal/modules/settings/application"
@@ -71,8 +72,8 @@ func (s *PaymentService) CreateWalletRechargePayment(input CreateWalletRechargeP
 	if err := validateWalletChannelEligibility(*channel, user); err != nil {
 		return nil, err
 	}
-	if err := validatePaymentMethodForChannel(channel, input.PaymentMethod); err != nil {
-		return nil, err
+	if !paymentmethods.AllowsSelection(channel, input.PaymentMethod) {
+		return nil, ErrPaymentInvalid
 	}
 
 	// 校验钱包充值是否允许该支付渠道

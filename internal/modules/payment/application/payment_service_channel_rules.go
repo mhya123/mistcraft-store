@@ -1,15 +1,17 @@
 package application
 
 import (
+	"strings"
+
 	"mistcraft.cn/mistcraft-store/internal/constants"
 	productcontract "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/contract"
 	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 	userdomain "mistcraft.cn/mistcraft-store/internal/modules/identity/user/domain"
 	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
+	paymentmethods "mistcraft.cn/mistcraft-store/internal/modules/payment/application/methods"
 	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
 	"mistcraft.cn/mistcraft-store/internal/shared/money"
-	"strings"
 )
 
 // computeProductChannelIntersection 计算多个商品允许支付渠道的交集
@@ -230,7 +232,7 @@ func (s *PaymentService) GetAvailableChannels(filter AvailablePaymentChannelFilt
 			"max_amount": channel.MaxAmount, "hide_amount_out_range": channel.HideAmountOutRange,
 		}
 		if strings.EqualFold(strings.TrimSpace(channel.ProviderType), constants.PaymentProviderMistcraft) {
-			item["payment_methods"] = publicMistcraftPaymentMethods(channel.ConfigJSON)
+			item["payment_methods"] = paymentmethods.Public(channel.ConfigJSON)
 		}
 		if customerFeeEnabled {
 			item["fee_policy"] = constants.PaymentFeePolicyCustomerSurcharge

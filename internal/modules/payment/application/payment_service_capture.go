@@ -123,6 +123,26 @@ func (s *PaymentService) captureViaRegistry(input CapturePaymentInput, payment *
 	return s.HandleCallback(callbackInput)
 }
 
+// ListMistcraftPaymentMethods reads the provider's live method catalog.
+func (s *PaymentService) ListMistcraftPaymentMethods(ctx context.Context, config map[string]interface{}) ([]paymentcontract.GatewayPaymentMethod, error) {
+	if s == nil || s.paymentProviderRegistry == nil {
+		return nil, ErrPaymentProviderNotSupported
+	}
+	provider, ok := s.paymentProviderRegistry.Lookup(constants.PaymentProviderMistcraft, constants.PaymentProviderMistcraft)
+	if !ok {
+		return nil, ErrPaymentProviderNotSupported
+	}
+	lister, ok := provider.(paymentcontract.GatewayPaymentMethodLister)
+	if !ok {
+		return nil, ErrPaymentProviderNotSupported
+	}
+	methods, err := lister.ListPaymentMethods(ctx, jsonmap.JSON(config))
+	if err != nil {
+		return nil, mapProviderErrorToService(err)
+	}
+	return methods, nil
+}
+
 // mapProviderErrorToService 把 provider.ErrXxx 转换为 service 层的 ErrPaymentXxx。
 func mapProviderErrorToService(err error) error {
 	if err == nil {

@@ -1,7 +1,6 @@
-package application
+package methods
 
 import (
-	"context"
 	"encoding/json"
 	"sort"
 	"strings"
@@ -12,41 +11,22 @@ import (
 	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 )
 
-// ListMistcraftPaymentMethods reads the provider's live method catalog.
-func (s *PaymentService) ListMistcraftPaymentMethods(ctx context.Context, config map[string]interface{}) ([]paymentcontract.GatewayPaymentMethod, error) {
-	if s == nil || s.paymentProviderRegistry == nil {
-		return nil, ErrPaymentProviderNotSupported
-	}
-	provider, ok := s.paymentProviderRegistry.Lookup(constants.PaymentProviderMistcraft, constants.PaymentProviderMistcraft)
-	if !ok {
-		return nil, ErrPaymentProviderNotSupported
-	}
-	lister, ok := provider.(paymentcontract.GatewayPaymentMethodLister)
-	if !ok {
-		return nil, ErrPaymentProviderNotSupported
-	}
-	methods, err := lister.ListPaymentMethods(ctx, jsonmap.JSON(config))
-	if err != nil {
-		return nil, mapProviderErrorToService(err)
-	}
-	return methods, nil
-}
-
-func validatePaymentMethodForChannel(channel *paymentdomain.PaymentChannel, paymentMethod string) error {
+// AllowsSelection reports whether an explicitly configured payment method may be used.
+func AllowsSelection(channel *paymentdomain.PaymentChannel, paymentMethod string) bool {
 	if channel == nil || strings.ToLower(strings.TrimSpace(channel.ProviderType)) != constants.PaymentProviderMistcraft {
-		return nil
+		return true
 	}
 	paymentMethod = strings.TrimSpace(paymentMethod)
 	if paymentMethod == "" {
-		return ErrPaymentInvalid
+		return false
 	}
 	items, ok := channel.ConfigJSON["payment_methods"]
 	if !ok || items == nil {
-		return ErrPaymentInvalid
+		return false
 	}
 	encoded, err := json.Marshal(items)
 	if err != nil {
-		return ErrPaymentInvalid
+		return false
 	}
 	var configured []struct {
 		ChannelID string `json:"channel_id"`
@@ -54,17 +34,18 @@ func validatePaymentMethodForChannel(channel *paymentdomain.PaymentChannel, paym
 		Enabled   bool   `json:"enabled"`
 	}
 	if err := json.Unmarshal(encoded, &configured); err != nil {
-		return ErrPaymentInvalid
+		return false
 	}
 	for _, item := range configured {
 		if paymentcontract.GatewayPaymentMethodKey(item.ChannelID, item.Method) == paymentMethod && item.Enabled {
-			return nil
+			return true
 		}
 	}
-	return ErrPaymentInvalid
+	return false
 }
 
-func publicMistcraftPaymentMethods(config jsonmap.JSON) []map[string]interface{} {
+// Public returns only the enabled methods and their storefront fields.
+func Public(config jsonmap.JSON) []map[string]interface{} {
 	encoded, err := json.Marshal(config["payment_methods"])
 	if err != nil {
 		return nil

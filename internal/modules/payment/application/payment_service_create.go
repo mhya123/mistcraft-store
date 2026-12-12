@@ -5,6 +5,7 @@ import (
 	"strings"
 	"time"
 
+	paymentmethods "mistcraft.cn/mistcraft-store/internal/modules/payment/application/methods"
 	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
 
 	paymentdomain "mistcraft.cn/mistcraft-store/internal/modules/payment/domain"
@@ -125,8 +126,8 @@ func (s *PaymentService) CreatePayment(input CreatePaymentInput) (*CreatePayment
 				channel = resolvedChannel
 				feeRate = resolvedFeeRate
 			}
-			if err := validatePaymentMethodForChannel(channel, input.PaymentMethod); err != nil {
-				return err
+			if !paymentmethods.AllowsSelection(channel, input.PaymentMethod) {
+				return ErrPaymentInvalid
 			}
 			if err := validateOrderChannelEligibility(*channel, &lockedOrder); err != nil {
 				return err
