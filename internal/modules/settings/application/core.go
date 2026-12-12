@@ -2,7 +2,9 @@ package settingsapp
 
 import (
 	"github.com/dujiao-next/internal/config"
+	"github.com/dujiao-next/internal/constants"
 	settingscontract "github.com/dujiao-next/internal/modules/settings/contract"
+	settingsstorefront "github.com/dujiao-next/internal/modules/settings/schema/storefront"
 	"github.com/dujiao-next/internal/shared/jsonmap"
 )
 
@@ -43,7 +45,7 @@ func NewService(repo settingscontract.Store, defaultOrderConfig ...config.OrderC
 	return service
 }
 
-// GetByKey 获取设置原始 JSON；不存在时返回 nil。
+// GetByKey 获取设置原始 JSON。未保存站点配置时提供默认法律文案。
 func (s *Service) GetByKey(key string) (jsonmap.JSON, error) {
 	if s == nil || s.repo == nil {
 		return nil, nil
@@ -53,6 +55,9 @@ func (s *Service) GetByKey(key string) (jsonmap.JSON, error) {
 		return nil, err
 	}
 	if !found {
+		if key == constants.SettingKeySiteConfig {
+			return jsonmap.JSON{"legal": settingsstorefront.DefaultLegalContent()}, nil
+		}
 		return nil, nil
 	}
 	return value, nil

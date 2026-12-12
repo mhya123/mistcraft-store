@@ -3,6 +3,7 @@ package settingsapp
 import (
 	"errors"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/dujiao-next/internal/config"
@@ -771,6 +772,67 @@ func TestUpdateSiteSettingValidatesContactLinks(t *testing.T) {
 	}
 	if _, err := svc.Update(constants.SettingKeySiteConfig, map[string]interface{}{"contact": map[string]interface{}{}}); err != nil {
 		t.Fatalf("empty contact links rejected: %v", err)
+	}
+}
+
+func TestSiteLegalDefaultsBeforeFirstSave(t *testing.T) {
+	repo := newMockSettingRepo()
+	service := NewService(repo)
+
+	adminConfig, err := service.GetByKey(constants.SettingKeySiteConfig)
+	if err != nil {
+		t.Fatal(err)
+	}
+	legal, ok := adminConfig["legal"].(map[string]interface{})
+	if !ok {
+		t.Fatalf("missing default legal block: %#v", adminConfig)
+	}
+	for _, document := range []string{"terms", "privacy"} {
+		localized, ok := legal[document].(map[string]interface{})
+		if !ok {
+			t.Fatalf("missing default %s", document)
+		}
+		for _, locale := range constants.SupportedLocales {
+			html, _ := localized[locale].(string)
+			if !strings.Contains(html, "<h2>") || !strings.Contains(html, "</p>") {
+				t.Errorf("missing default %s body for %s", document, locale)
+			}
+		}
+	}
+
+	publicConfig, err := service.GetConfig(map[string]interface{}{"currency": "CNY"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(publicConfig["legal"], legal) || publicConfig["currency"] != "CNY" {
+		t.Fatal("public config should include the same legal documents and preserve other defaults")
+	}
+	if _, saved := repo.store[constants.SettingKeySiteConfig]; saved {
+		t.Fatal("reading defaults must not save site settings")
+	}
+}
+
+func TestSiteLegalUsesSavedContent(t *testing.T) {
+	service := NewService(newMockSettingRepo())
+	saved, err := service.Update(constants.SettingKeySiteConfig, map[string]interface{}{
+		"legal": map[string]interface{}{
+			"terms":   map[string]interface{}{constants.LocaleZhCN: "<p>自定义服务条款</p>"},
+			"privacy": map[string]interface{}{constants.LocaleZhCN: ""},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	adminConfig, err := service.GetByKey(constants.SettingKeySiteConfig)
+	if err != nil {
+		t.Fatal(err)
+	}
+	publicConfig, err := service.GetConfig(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(adminConfig["legal"], saved["legal"]) || !reflect.DeepEqual(publicConfig["legal"], saved["legal"]) {
+		t.Fatal("admin and public config should preserve saved custom and blank content")
 	}
 }
 

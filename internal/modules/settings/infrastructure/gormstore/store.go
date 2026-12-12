@@ -32,11 +32,12 @@ func New(db *gorm.DB) *Store {
 // GetByKey reads a setting value.
 func (store *Store) GetByKey(key string) (jsonmap.JSON, bool, error) {
 	var record SettingRecord
-	if err := store.db.Where("key = ?", key).First(&record).Error; err != nil {
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, false, nil
-		}
-		return nil, false, err
+	result := store.db.Where("key = ?", key).Limit(1).Find(&record)
+	if result.Error != nil {
+		return nil, false, result.Error
+	}
+	if result.RowsAffected == 0 {
+		return nil, false, nil
 	}
 	return record.ValueJSON, true, nil
 }

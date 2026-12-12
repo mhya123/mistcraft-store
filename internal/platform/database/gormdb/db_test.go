@@ -49,6 +49,30 @@ func TestReleaseGORMLoggerDoesNotExposeQueryParameters(t *testing.T) {
 	}
 }
 
+func TestDebugGORMLoggerDoesNotLogRoutineQueriesOrMissingRows(t *testing.T) {
+	recorder := &gormLogRecorder{}
+	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{
+		Logger: newGORMLogger("debug", recorder),
+	})
+	if err != nil {
+		t.Fatalf("open sqlite: %v", err)
+	}
+
+	if err := db.Exec("SELECT 1").Error; err != nil {
+		t.Fatalf("execute query: %v", err)
+	}
+	if err := db.Exec("CREATE TABLE items (id INTEGER PRIMARY KEY)").Error; err != nil {
+		t.Fatalf("create table: %v", err)
+	}
+	var item struct{ ID uint }
+	if err := db.Table("items").First(&item).Error; err == nil {
+		t.Fatal("expected missing-row error")
+	}
+	if output := recorder.String(); output != "" {
+		t.Fatalf("debug database logger should omit routine SQL and missing-row noise: %s", output)
+	}
+}
+
 func TestSQLiteReadPoolDoesNotBlockOnOpenWriteTransaction(t *testing.T) {
 	previous := DB
 	previousReadDB := sqliteReadDB

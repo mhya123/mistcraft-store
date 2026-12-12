@@ -90,10 +90,7 @@ func useSQLiteReadPool(db *gorm.DB, dsn string, pool DBPoolConfig) error {
 	}))
 }
 
-func newGORMLogger(mode string, writer gormlogger.Writer) gormlogger.Interface {
-	if !strings.EqualFold(strings.TrimSpace(mode), "release") {
-		return gormlogger.Default.LogMode(gormlogger.Info)
-	}
+func newGORMLogger(_ string, writer gormlogger.Writer) gormlogger.Interface {
 	if writer == nil {
 		writer = log.New(os.Stdout, "\r\n", log.LstdFlags)
 	}
