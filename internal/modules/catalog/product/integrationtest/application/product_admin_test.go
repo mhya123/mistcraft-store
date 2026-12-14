@@ -4,6 +4,10 @@ import (
 	"errors"
 	"strconv"
 	"testing"
+	"time"
+
+	cardsecretdomain "mistcraft.cn/mistcraft-store/internal/modules/cardsecret/domain"
+	orderdomain "mistcraft.cn/mistcraft-store/internal/modules/order/domain"
 
 	paymentgormstore "mistcraft.cn/mistcraft-store/internal/modules/payment/infrastructure/gormstore"
 
@@ -32,6 +36,132 @@ import (
 	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
+
+func TestDeleteProductWithOrderHistory(t *testing.T) {
+	for _, status := range []string{
+		constants.OrderStatusPendingPayment, constants.OrderStatusPaid,
+		constants.OrderStatusFulfilling, constants.OrderStatusPartiallyDelivered,
+		constants.OrderStatusPartiallyRefunded, constants.OrderStatusDelivered,
+		constants.OrderStatusCompleted, constants.OrderStatusCanceled, constants.OrderStatusRefunded,
+	} {
+		t.Run(status, func(t *testing.T) {
+			service, db := newProductServiceForTest(t)
+			sqlDB, err := db.DB()
+			if err != nil {
+				t.Fatal(err)
+			}
+			sqlDB.SetMaxOpenConns(1)
+			t.Cleanup(func() { _ = sqlDB.Close() })
+			product := productdomain.Product{Slug: "history", TitleJSON: jsonmap.JSON{"zh-CN": "商品"}, IsActive: true}
+			if err := db.Create(&product).Error; err != nil {
+				t.Fatal(err)
+			}
+			sku := productdomain.ProductSKU{ProductID: product.ID, SKUCode: "DEFAULT", IsActive: true}
+			if err := db.Create(&sku).Error; err != nil {
+				t.Fatal(err)
+			}
+			parent := orderdomain.Order{OrderNo: "parent", Status: constants.OrderStatusPaid, Currency: "CNY"}
+			if err := db.Create(&parent).Error; err != nil {
+				t.Fatal(err)
+			}
+			order := orderdomain.Order{OrderNo: "child", ParentID: &parent.ID, Status: status, Currency: "CNY"}
+			if err := db.Create(&order).Error; err != nil {
+				t.Fatal(err)
+			}
+			item := orderdomain.OrderItem{
+				OrderID: order.ID, ProductID: product.ID, SKUID: sku.ID, Quantity: 1,
+				TitleJSON: jsonmap.JSON{"zh-CN": "下单时标题"}, FulfillmentType: constants.FulfillmentTypeAuto,
+			}
+			batch := cardsecretdomain.Batch{ProductID: product.ID, SKUID: sku.ID, BatchNo: "batch", Source: "manual"}
+			cart := cartdomain.Item{UserID: 1, ProductID: product.ID, SKUID: sku.ID, Quantity: 1, FulfillmentType: constants.FulfillmentTypeAuto}
+			mapping := mappingdomain.Mapping{ConnectionID: 1, LocalProductID: product.ID, UpstreamProductID: 100}
+			for _, row := range []interface{}{&item, &batch, &cart, &mapping} {
+				if err := db.Create(row).Error; err != nil {
+					t.Fatal(err)
+				}
+			}
+			secret := cardsecretdomain.Secret{
+				ProductID: product.ID, SKUID: sku.ID, BatchID: &batch.ID, OrderID: &order.ID,
+				Secret: "sold-secret", Status: cardsecretdomain.StatusUsed,
+			}
+			skuMapping := mappingdomain.SKUMapping{ProductMappingID: mapping.ID, LocalSKUID: sku.ID, UpstreamSKUID: 200}
+			for _, row := range []interface{}{&secret, &skuMapping} {
+				if err := db.Create(row).Error; err != nil {
+					t.Fatal(err)
+				}
+			}
+			id := strconv.FormatUint(uint64(product.ID), 10)
+			err = service.Admin.Delete(id)
+			terminal := status == constants.OrderStatusCompleted || status == constants.OrderStatusCanceled || status == constants.OrderStatusRefunded
+			if terminal && err != nil {
+				t.Fatalf("delete terminal-order product: %v", err)
+			}
+			if !terminal && !errors.Is(err, productcontract.ErrProductHasOrderRecord) {
+				t.Fatalf("expected unfinished-order error, got %v", err)
+			}
+			var stored productdomain.Product
+			if err := db.First(&stored, product.ID).Error; err != nil {
+				t.Fatal(err)
+			}
+			if terminal {
+				if stored.DeletedAt == nil || stored.IsActive {
+					t.Fatal("expected soft-deleted, inactive product")
+				}
+				visible, err := productgormstore.NewProductStore(db).GetByID(id)
+				if err != nil || visible != nil {
+					t.Fatalf("deleted product remains visible: %+v, %v", visible, err)
+				}
+				assertProductRelationCount(t, db, &cartdomain.Item{}, "product_id = ? AND deleted_at IS NULL", product.ID, 0)
+			} else {
+				if stored.DeletedAt != nil || !stored.IsActive {
+					t.Fatal("rejected deletion changed product")
+				}
+				assertProductRelationCount(t, db, &cartdomain.Item{}, "product_id = ? AND deleted_at IS NULL", product.ID, 1)
+			}
+			for _, model := range []interface{}{&productdomain.ProductSKU{}, &cardsecretdomain.Secret{}, &cardsecretdomain.Batch{}, &orderdomain.OrderItem{}} {
+				assertProductRelationCount(t, db, model, "product_id = ? AND deleted_at IS NULL", product.ID, 1)
+			}
+			assertProductRelationCount(t, db, &mappingdomain.Mapping{}, "local_product_id = ? AND deleted_at IS NULL", product.ID, 1)
+			assertProductRelationCount(t, db, &mappingdomain.SKUMapping{}, "product_mapping_id = ? AND deleted_at IS NULL", mapping.ID, 1)
+			var snapshot orderdomain.OrderItem
+			if err := db.First(&snapshot, item.ID).Error; err != nil || snapshot.TitleJSON["zh-CN"] != "下单时标题" {
+				t.Fatalf("order snapshot changed: %+v, %v", snapshot, err)
+			}
+		})
+	}
+}
+
+func TestDeleteProductPreservesHiddenOrderHistory(t *testing.T) {
+	for _, status := range []string{constants.OrderStatusPaid, constants.OrderStatusCompleted} {
+		t.Run(status, func(t *testing.T) {
+			service, db := newProductServiceForTest(t)
+			product := productdomain.Product{Slug: "hidden-history", TitleJSON: jsonmap.JSON{"zh-CN": "商品"}, IsActive: true}
+			if err := db.Create(&product).Error; err != nil {
+				t.Fatal(err)
+			}
+			now := time.Now()
+			order := orderdomain.Order{OrderNo: "hidden", Status: status, Currency: "CNY", DeletedAt: &now}
+			if err := db.Create(&order).Error; err != nil {
+				t.Fatal(err)
+			}
+			item := orderdomain.OrderItem{OrderID: order.ID, ProductID: product.ID, TitleJSON: product.TitleJSON, Quantity: 1, FulfillmentType: constants.FulfillmentTypeManual, DeletedAt: &now}
+			sku := productdomain.ProductSKU{ProductID: product.ID, SKUCode: "DEFAULT", IsActive: true}
+			for _, row := range []interface{}{&item, &sku} {
+				if err := db.Create(row).Error; err != nil {
+					t.Fatal(err)
+				}
+			}
+			err := service.Admin.Delete(strconv.FormatUint(uint64(product.ID), 10))
+			if status == constants.OrderStatusPaid && !errors.Is(err, productcontract.ErrProductHasOrderRecord) {
+				t.Fatalf("expected unfinished-order error, got %v", err)
+			}
+			if status == constants.OrderStatusCompleted && err != nil {
+				t.Fatal(err)
+			}
+			assertProductRelationCount(t, db, &productdomain.ProductSKU{}, "product_id = ? AND deleted_at IS NULL", product.ID, 1)
+		})
+	}
+}
 
 func TestProductServiceQuickUpdateRejectsActivationWithoutCategory(t *testing.T) {
 	svc, db := newProductServiceForTest(t)

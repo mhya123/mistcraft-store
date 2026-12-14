@@ -58,7 +58,7 @@ import (
 	notificationsmtp "mistcraft.cn/mistcraft-store/internal/modules/notification/infrastructure/smtp"
 	orderapp "mistcraft.cn/mistcraft-store/internal/modules/order/application"
 	orderrefund "mistcraft.cn/mistcraft-store/internal/modules/order/application/refund"
-	ordercontract "mistcraft.cn/mistcraft-store/internal/modules/order/contract"
+	ordergormstore "mistcraft.cn/mistcraft-store/internal/modules/order/infrastructure/gormstore"
 	orderriskapp "mistcraft.cn/mistcraft-store/internal/modules/orderrisk/application"
 	paymentapp "mistcraft.cn/mistcraft-store/internal/modules/payment/application"
 	paymentcontract "mistcraft.cn/mistcraft-store/internal/modules/payment/contract"
@@ -97,7 +97,7 @@ type Container struct {
 	UserStore              usercontract.Store
 	ExternalIdentityStore  externalidentitycontract.Store
 	EmailVerificationStore emailverificationcontract.Store
-	OrderStore             ordercontract.Store
+	OrderStore             *ordergormstore.Store
 	PaymentStore           paymentcontract.Store
 	PaymentChannelStore    paymentcontract.ChannelStore
 	CardSecretRepo         *cardsecretgormstore.Store

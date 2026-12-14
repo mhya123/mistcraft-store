@@ -236,6 +236,24 @@ func (r *ProductStore) GetByID(id string) (*productdomain.Product, error) {
 	return &product, nil
 }
 
+// GetByIDForUpdate 在事务内锁定商品，串行化删除与下单校验。
+func (r *ProductStore) GetByIDForUpdate(id string) (*productdomain.Product, error) {
+	pk, err := strconv.ParseUint(id, 10, 64)
+	if err != nil || pk == 0 {
+		return nil, nil
+	}
+	if r.db.Dialector.Name() == "sqlite" {
+		// SQLite 不支持行锁，先取得写锁，避免读后升级写事务时竞争。
+		if err := r.db.Model(&productdomain.Product{}).
+			Where("id = ? AND deleted_at IS NULL", pk).
+			UpdateColumn("id", gorm.Expr("id")).Error; err != nil {
+			return nil, err
+		}
+	}
+	locked := &ProductStore{db: r.db.Clauses(clause.Locking{Strength: "UPDATE"})}
+	return locked.GetByID(id)
+}
+
 // GetAdminByID 根据 ID 获取后台商品详情，包含全部 SKU
 func (r *ProductStore) GetAdminByID(id string) (*productdomain.Product, error) {
 	pk, err := strconv.ParseUint(id, 10, 64)
@@ -290,7 +308,8 @@ func (r *ProductStore) QuickUpdate(id string, fields map[string]interface{}) err
 
 // Delete 删除商品
 func (r *ProductStore) Delete(id string) error {
-	return r.db.Model(&productdomain.Product{}).Where("id = ? AND deleted_at IS NULL", id).Update("deleted_at", time.Now()).Error
+	return r.db.Model(&productdomain.Product{}).Where("id = ? AND deleted_at IS NULL", id).
+		Updates(map[string]interface{}{"deleted_at": time.Now(), "is_active": false}).Error
 }
 
 // CountBySlug 统计 slug 数量（含软删除记录：products.slug 唯一索引同样约束已删除商品）

@@ -32,6 +32,14 @@ type transaction struct {
 	guestCredentialSecret []byte
 }
 
+// BindTx 将订单查询绑定到调用方事务，并保留访客凭据配置。
+func (s *Store) BindTx(tx *gorm.DB) ordercontract.Store {
+	if tx == nil {
+		return s
+	}
+	return &Store{db: tx, guestCredentialSecret: s.guestCredentialSecret}
+}
+
 var _ ordercontract.Transaction = transaction{}
 
 // UseTransaction 把调用方已打开的数据库事务适配为订单工作单元。

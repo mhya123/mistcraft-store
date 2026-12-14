@@ -16,7 +16,6 @@ func TestAdminServiceDeleteStopsBeforeTransactionWhenStockExists(t *testing.T) {
 	service := NewAdminService(Options{
 		Products:     &productRepositoryStub{product: &productdomain.Product{ID: 7}},
 		CardSecrets:  stockRepositoryStub{available: 1},
-		Orders:       orderRepositoryStub{},
 		Transactions: transactions,
 	})
 
@@ -31,6 +30,7 @@ func TestAdminServiceDeleteStopsBeforeTransactionWhenStockExists(t *testing.T) {
 func TestAdminServiceDeleteUsesAllCascadePorts(t *testing.T) {
 	deleted := make(map[string]int)
 	repositories := DeleteRepositories{
+		Orders:            orderRepositoryStub{},
 		Products:          productDeleteStub{deleted: deleted},
 		CardSecrets:       productRelationDeleteStub{name: "card_secrets", deleted: deleted},
 		CardSecretBatches: productRelationDeleteStub{name: "card_secret_batches", deleted: deleted},
@@ -44,7 +44,6 @@ func TestAdminServiceDeleteUsesAllCascadePorts(t *testing.T) {
 	service := NewAdminService(Options{
 		Products:     &productRepositoryStub{product: &productdomain.Product{ID: 9}},
 		CardSecrets:  stockRepositoryStub{},
-		Orders:       orderRepositoryStub{},
 		Transactions: transactions,
 	})
 
@@ -176,11 +175,17 @@ func (repository stockRepositoryStub) CountReserved(uint, uint) (int64, error) {
 }
 
 type orderRepositoryStub struct {
-	count int64
+	count     int64
+	openCount int64
+	err       error
 }
 
 func (repository orderRepositoryStub) CountOrderItemsByProduct(uint) (int64, error) {
-	return repository.count, nil
+	return repository.count, repository.err
+}
+
+func (repository orderRepositoryStub) CountOpenOrderItemsByProduct(uint) (int64, error) {
+	return repository.openCount, repository.err
 }
 
 type unitOfWorkStub struct {
@@ -197,12 +202,17 @@ type productDeleteStub struct {
 	deleted map[string]int
 }
 
+func (repository productDeleteStub) GetByIDForUpdate(string) (*productdomain.Product, error) {
+	return &productdomain.Product{ID: 9}, nil
+}
+
 func (repository productDeleteStub) Delete(string) error {
 	repository.deleted["product"]++
 	return nil
 }
 
 type productRelationDeleteStub struct {
+	stockRepositoryStub
 	name    string
 	deleted map[string]int
 }

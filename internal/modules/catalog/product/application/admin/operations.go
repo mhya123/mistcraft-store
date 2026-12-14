@@ -7,7 +7,7 @@ import (
 	productdomain "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/domain"
 )
 
-// Delete 删除商品，并在确认无库存和成交记录后级联清理关联数据。
+// Delete 软删除商品，有历史订单时保留交易关联数据。
 func (s *AdminService) Delete(id string) error {
 	product, err := s.products.GetByID(id)
 	if err != nil {
@@ -17,7 +17,7 @@ func (s *AdminService) Delete(id string) error {
 		return productcontract.ErrNotFound
 	}
 
-	// 事务前校验，避免 SQLite 在读后写场景中发生自锁。
+	// 提前拦截库存占用，事务内使用绑定端口再次校验。
 	available, err := s.cardSecrets.CountAvailable(product.ID, 0)
 	if err != nil {
 		return err
@@ -33,15 +33,42 @@ func (s *AdminService) Delete(id string) error {
 		return productcontract.ErrProductHasStock
 	}
 
-	orderCount, err := s.orders.CountOrderItemsByProduct(product.ID)
-	if err != nil {
-		return err
-	}
-	if orderCount > 0 {
-		return productcontract.ErrProductHasOrderRecord
-	}
-
 	return s.transactions.WithinTransaction(func(repositories DeleteRepositories) error {
+		lockedProduct, err := repositories.Products.GetByIDForUpdate(id)
+		if err != nil {
+			return err
+		}
+		if lockedProduct == nil {
+			return productcontract.ErrNotFound
+		}
+		available, err := repositories.CardSecrets.CountAvailable(product.ID, 0)
+		if err != nil {
+			return err
+		}
+		reserved, err := repositories.CardSecrets.CountReserved(product.ID, 0)
+		if err != nil {
+			return err
+		}
+		if available > 0 || reserved > 0 {
+			return productcontract.ErrProductHasStock
+		}
+		openOrderCount, err := repositories.Orders.CountOpenOrderItemsByProduct(product.ID)
+		if err != nil {
+			return err
+		}
+		if openOrderCount > 0 {
+			return productcontract.ErrProductHasOrderRecord
+		}
+		orderCount, err := repositories.Orders.CountOrderItemsByProduct(product.ID)
+		if err != nil {
+			return err
+		}
+		if err := repositories.Carts.DeleteByProduct(product.ID); err != nil {
+			return err
+		}
+		if orderCount > 0 {
+			return repositories.Products.Delete(id)
+		}
 		if err := repositories.CardSecrets.DeleteByProduct(product.ID); err != nil {
 			return err
 		}
@@ -55,9 +82,6 @@ func (s *AdminService) Delete(id string) error {
 			return err
 		}
 		if err := repositories.UserPrices.DeleteByProduct(product.ID); err != nil {
-			return err
-		}
-		if err := repositories.Carts.DeleteByProduct(product.ID); err != nil {
 			return err
 		}
 		if err := repositories.ProductMappings.DeleteByLocalProduct(product.ID); err != nil {

@@ -32,6 +32,7 @@ type Repository interface {
 	List(filter ListFilter) ([]productdomain.Product, int64, error)
 	GetBySlug(slug string, onlyActive bool) (*productdomain.Product, error)
 	GetByID(id string) (*productdomain.Product, error)
+	GetByIDForUpdate(id string) (*productdomain.Product, error)
 	GetAdminByID(id string) (*productdomain.Product, error)
 	ListByIDs(ids []uint) ([]productdomain.Product, error)
 	Create(item *productdomain.Product) error

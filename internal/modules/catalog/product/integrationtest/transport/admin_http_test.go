@@ -39,6 +39,7 @@ import (
 	productgormstore "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/store/gormstore"
 	producthttp "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/transport/http"
 	memberlevelgormstore "mistcraft.cn/mistcraft-store/internal/modules/memberlevel/infrastructure/gormstore"
+	ordergormstore "mistcraft.cn/mistcraft-store/internal/modules/order/infrastructure/gormstore"
 	"mistcraft.cn/mistcraft-store/internal/shared/jsonmap"
 	"mistcraft.cn/mistcraft-store/internal/shared/money"
 )
@@ -84,23 +85,17 @@ func (unit *productAdminUoW) WithinTransaction(fn func(productadmin.DeleteReposi
 	}
 	return unit.products.Transaction(func(tx *gorm.DB) error {
 		return fn(productadmin.DeleteRepositories{
+			Orders:            ordergormstore.New(tx, "test-guest-credential-secret-with-32-bytes"),
 			Products:          unit.products.BindTx(tx),
 			CardSecrets:       unit.cardSecrets.BindTx(tx),
 			CardSecretBatches: unit.cardSecretBatches.BindTx(tx),
 			SKUs:              unit.productSKUs.BindTx(tx),
 			MemberLevelPrices: memberlevelgormstore.NewPriceStore(tx),
+			UserPrices:        memberlevelgormstore.NewUserPriceStore(tx),
 			Carts:             unit.carts.WithTx(tx),
 			ProductMappings:   unit.productMappings.WithTx(tx),
 		})
 	})
-}
-
-type orderHistoryStore struct{ db *gorm.DB }
-
-func (s *orderHistoryStore) CountOrderItemsByProduct(productID uint) (int64, error) {
-	var count int64
-	err := s.db.Model(&orderdomain.OrderItem{}).Where("product_id = ?", productID).Count(&count).Error
-	return count, err
 }
 
 type paymentChannelStore struct{ db *gorm.DB }
@@ -130,6 +125,7 @@ func setupAdminProductHandlerTest(t *testing.T) (*producthttp.AdminProductHandle
 		&cardsecretdomain.Secret{},
 		&cardsecretdomain.Batch{},
 		&memberleveldomain.MemberLevelPrice{},
+		&memberleveldomain.UserProductPrice{},
 		&cartdomain.Item{},
 		&mappingdomain.Mapping{},
 		&mappingdomain.SKUMapping{},
@@ -160,7 +156,6 @@ func setupAdminProductHandlerTest(t *testing.T) (*producthttp.AdminProductHandle
 			Products:    productStore,
 			Categories:  categoryStore,
 			CardSecrets: cardSecretStore,
-			Orders:      &orderHistoryStore{db: db},
 			Transactions: &productAdminUoW{
 				products:          productStore,
 				productSKUs:       skuStore,
@@ -186,6 +181,83 @@ func setupAdminProductHandlerTest(t *testing.T) (*producthttp.AdminProductHandle
 
 	h := producthttp.NewAdminProductHandler(facade, facade, facade, nil, mappingStore, skuMappingStore)
 	return h, db
+}
+
+func TestDeleteProductsWithOrderHistory(t *testing.T) {
+	for _, batch := range []bool{false, true} {
+		for _, status := range []string{constants.OrderStatusCompleted, constants.OrderStatusPaid} {
+			t.Run(fmt.Sprintf("batch=%t/%s", batch, status), func(t *testing.T) {
+				h, db := setupAdminProductHandlerTest(t)
+				product := productdomain.Product{Slug: "delete-history", TitleJSON: jsonmap.JSON{"zh-CN": "商品"}, IsActive: true}
+				if err := db.Create(&product).Error; err != nil {
+					t.Fatal(err)
+				}
+				order := orderdomain.Order{OrderNo: "delete-history", Status: status, Currency: "CNY"}
+				if err := db.Create(&order).Error; err != nil {
+					t.Fatal(err)
+				}
+				item := orderdomain.OrderItem{OrderID: order.ID, ProductID: product.ID, Quantity: 1, TitleJSON: product.TitleJSON, FulfillmentType: constants.FulfillmentTypeManual}
+				if err := db.Create(&item).Error; err != nil {
+					t.Fatal(err)
+				}
+				router := gin.New()
+				router.DELETE("/api/v1/admin/products/:id", h.DeleteProduct)
+				router.POST("/api/v1/admin/products/batch-delete", h.BatchDeleteProducts)
+				req := httptest.NewRequest(http.MethodDelete, fmt.Sprintf("/api/v1/admin/products/%d", product.ID), nil)
+				if batch {
+					req = httptest.NewRequest(http.MethodPost, "/api/v1/admin/products/batch-delete", strings.NewReader(fmt.Sprintf(`{"ids":[%d]}`, product.ID)))
+					req.Header.Set("Content-Type", "application/json")
+				}
+				w := httptest.NewRecorder()
+				router.ServeHTTP(w, req)
+				wantStatus := 0
+				wantDeleted := status == constants.OrderStatusCompleted
+				if !batch && !wantDeleted {
+					wantStatus = http.StatusBadRequest
+				}
+				if w.Code != http.StatusOK {
+					t.Fatalf("unexpected HTTP status %d: %s", w.Code, w.Body.String())
+				}
+				var envelope struct {
+					StatusCode int `json:"status_code"`
+				}
+				if err := json.Unmarshal(w.Body.Bytes(), &envelope); err != nil {
+					t.Fatal(err)
+				}
+				if envelope.StatusCode != wantStatus {
+					t.Fatalf("unexpected business status %d: %s", envelope.StatusCode, w.Body.String())
+				}
+				if batch {
+					var resp struct {
+						Data struct {
+							SuccessCount int    `json:"success_count"`
+							FailedIDs    []uint `json:"failed_ids"`
+						} `json:"data"`
+					}
+					if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
+						t.Fatal(err)
+					}
+					if wantDeleted && (resp.Data.SuccessCount != 1 || len(resp.Data.FailedIDs) != 0) {
+						t.Fatalf("unexpected deletion result: %+v", resp.Data)
+					}
+					if !wantDeleted && (resp.Data.SuccessCount != 0 || len(resp.Data.FailedIDs) != 1 || resp.Data.FailedIDs[0] != product.ID) {
+						t.Fatalf("unexpected rejection result: %+v", resp.Data)
+					}
+				}
+				var stored productdomain.Product
+				if err := db.First(&stored, product.ID).Error; err != nil {
+					t.Fatal(err)
+				}
+				if (stored.DeletedAt != nil) != wantDeleted {
+					t.Fatalf("unexpected product deletion state: %+v", stored)
+				}
+				var count int64
+				if err := db.Model(&orderdomain.OrderItem{}).Where("id = ? AND deleted_at IS NULL", item.ID).Count(&count).Error; err != nil || count != 1 {
+					t.Fatalf("history missing: count=%d err=%v", count, err)
+				}
+			})
+		}
+	}
 }
 
 func TestBatchUpdateProductStatusReturnsFailureReasons(t *testing.T) {

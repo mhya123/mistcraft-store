@@ -3,6 +3,7 @@ package application_test
 import (
 	"errors"
 	"fmt"
+	"strconv"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -268,6 +269,45 @@ func assertConcurrentCouponLimit(t *testing.T, f couponLimitRaceFixture, svc *Or
 	}
 	if f.queue.enqueued.Load() != 1 {
 		t.Fatalf("queued order expirations = %d, want 1", f.queue.enqueued.Load())
+	}
+}
+
+func TestCreateOrderRejectsProductDeletedAfterPrecheck(t *testing.T) {
+	f := newCouponLimitRaceFixture(t, "deleted_product_race", 0, 0)
+	reached := make(chan struct{}, 1)
+	release := make(chan struct{})
+	coupons := &couponCodeBarrierRepository{Repository: f.couponRepo, reached: reached, release: release}
+	svc := f.service(coupons, f.usageRepo)
+	results := make(chan error, 1)
+	go func() {
+		_, err := svc.CreateOrder(f.input(f.users[0].ID))
+		results <- err
+	}()
+	select {
+	case <-reached:
+	case <-time.After(5 * time.Second):
+		close(release)
+		t.Fatal("order did not reach pre-check")
+	}
+	err := productgormstore.NewProductStore(f.db).Delete(strconv.FormatUint(uint64(f.product.ID), 10))
+	close(release)
+	if err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case err := <-results:
+		if !errors.Is(err, ErrProductNotAvailable) {
+			t.Fatalf("expected unavailable product, got %v", err)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("order did not finish after product deletion")
+	}
+	var count int64
+	if err := f.db.Model(&orderdomain.Order{}).Count(&count).Error; err != nil {
+		t.Fatal(err)
+	}
+	if count != 0 || f.queue.enqueued.Load() != 0 {
+		t.Fatalf("rejected order left records or queued jobs: orders=%d jobs=%d", count, f.queue.enqueued.Load())
 	}
 }
 

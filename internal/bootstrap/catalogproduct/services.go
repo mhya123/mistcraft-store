@@ -15,6 +15,7 @@ import (
 	productapplication "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application"
 	productadmin "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application/admin"
 	productwrite "mistcraft.cn/mistcraft-store/internal/modules/catalog/product/application/write"
+	ordercontract "mistcraft.cn/mistcraft-store/internal/modules/order/contract"
 
 	"gorm.io/gorm"
 )
@@ -55,7 +56,8 @@ type MappingStore interface {
 }
 
 type OrderReader interface {
-	CountOrderItemsByProduct(productID uint) (int64, error)
+	productadmin.OrderHistoryRepository
+	BindTx(tx *gorm.DB) ordercontract.Store
 }
 
 // Dependencies 是 Product 三组应用用例的装配依赖。
@@ -126,6 +128,7 @@ func (unit *productWriteUnitOfWork) WithinTransaction(fn func(repositories produ
 // productAdminUnitOfWork 将商品级联删除涉及的端口绑定到同一事务。
 type productAdminUnitOfWork struct {
 	products          ProductStore
+	orders            OrderReader
 	productSKUs       SKUStore
 	cardSecrets       CardSecretStore
 	cardSecretBatches CardSecretBatchStore
@@ -144,9 +147,11 @@ func newProductAdminUnitOfWork(
 	userPrices memberLevelPriceCleaner,
 	carts *cartgormstore.Store,
 	productMappings MappingStore,
+	orders OrderReader,
 ) productadmin.UnitOfWork {
 	return &productAdminUnitOfWork{
 		products:          products,
+		orders:            orders,
 		productSKUs:       productSKUs,
 		cardSecrets:       cardSecrets,
 		cardSecretBatches: cardSecretBatches,
@@ -167,6 +172,7 @@ func (unit *productAdminUnitOfWork) WithinTransaction(fn func(productadmin.Delet
 	return unit.products.Transaction(func(tx *gorm.DB) error {
 		return fn(productadmin.DeleteRepositories{
 			Products:          unit.products.BindTx(tx),
+			Orders:            unit.orders.BindTx(tx),
 			CardSecrets:       unit.cardSecrets.BindTx(tx),
 			CardSecretBatches: unit.cardSecretBatches.BindTx(tx),
 			SKUs:              unit.productSKUs.BindTx(tx),
@@ -207,8 +213,7 @@ func New(dependencies Dependencies) Services {
 		Products:     dependencies.Products,
 		Categories:   dependencies.Categories,
 		CardSecrets:  dependencies.CardSecrets,
-		Orders:       dependencies.Orders,
-		Transactions: newProductAdminUnitOfWork(dependencies.Products, dependencies.SKUs, dependencies.CardSecrets, dependencies.CardSecretBatches, dependencies.MemberLevelPrices, dependencies.UserPrices, dependencies.Carts, dependencies.ProductMappings),
+		Transactions: newProductAdminUnitOfWork(dependencies.Products, dependencies.SKUs, dependencies.CardSecrets, dependencies.CardSecretBatches, dependencies.MemberLevelPrices, dependencies.UserPrices, dependencies.Carts, dependencies.ProductMappings, dependencies.Orders),
 	})
 	write := productwrite.NewWriteService(productwrite.Options{
 		Products:        dependencies.Products,

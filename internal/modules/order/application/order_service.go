@@ -2,6 +2,8 @@ package application
 
 import (
 	"errors"
+	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -552,6 +554,21 @@ func (s *OrderService) createOrder(input orderCreateParams) (*orderdomain.Order,
 	}
 
 	err = s.orderStore.WithinTransaction(func(tx ordercontract.Transaction) error {
+		productIDs := make([]uint, 0, len(result.Plans))
+		for _, plan := range result.Plans {
+			productIDs = append(productIDs, plan.Item.ProductID)
+		}
+		sort.Slice(productIDs, func(i, j int) bool { return productIDs[i] < productIDs[j] })
+		productRepo := tx.Products()
+		for _, productID := range productIDs {
+			product, err := productRepo.GetByIDForUpdate(strconv.FormatUint(uint64(productID), 10))
+			if err != nil {
+				return err
+			}
+			if product == nil || !product.IsActive {
+				return ErrProductNotAvailable
+			}
+		}
 		orderStore := tx.Orders()
 		productSKURepo := tx.ProductSKUs()
 		if s.riskControlSvc != nil && !input.SkipRiskControl {
@@ -722,6 +739,9 @@ func (s *OrderService) createOrder(input orderCreateParams) (*orderdomain.Order,
 		}
 		if errors.Is(err, ErrManualStockInsufficient) {
 			return nil, ErrManualStockInsufficient
+		}
+		if errors.Is(err, ErrProductNotAvailable) {
+			return nil, ErrProductNotAvailable
 		}
 		return nil, ErrOrderCreateFailed
 	}

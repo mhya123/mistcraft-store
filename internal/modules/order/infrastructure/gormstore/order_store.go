@@ -780,10 +780,28 @@ func (r *Store) CountOrderItemsByProduct(productID uint) (int64, error) {
 		return 0, errors.New("invalid product id")
 	}
 	var count int64
-	if err := r.db.Model(&orderdomain.OrderItem{}).Where("deleted_at IS NULL AND product_id = ?", productID).Count(&count).Error; err != nil {
+	if err := r.db.Model(&orderdomain.OrderItem{}).Where("product_id = ?", productID).Count(&count).Error; err != nil {
 		return 0, err
 	}
 	return count, nil
+}
+
+// CountOpenOrderItemsByProduct 检查订单项所属订单，包括被隐藏的未结束订单。
+func (r *Store) CountOpenOrderItemsByProduct(productID uint) (int64, error) {
+	if productID == 0 {
+		return 0, errors.New("invalid product id")
+	}
+	var count int64
+	err := r.db.Model(&orderdomain.OrderItem{}).
+		Joins("LEFT JOIN orders ON orders.id = order_items.order_id").
+		Where("order_items.product_id = ?", productID).
+		Where("orders.id IS NULL OR orders.status NOT IN ?", []string{
+			constants.OrderStatusCompleted,
+			constants.OrderStatusCanceled,
+			constants.OrderStatusRefunded,
+		}).
+		Count(&count).Error
+	return count, err
 }
 
 // UpdateFields 通用字段更新(供事务内/外使用,无 status 校验逻辑)。

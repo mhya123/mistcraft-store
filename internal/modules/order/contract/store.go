@@ -46,6 +46,7 @@ type Store interface {
 	ListAdmin(filter ListFilter) ([]orderdomain.Order, int64, error)
 	UpdateStatus(id uint, status string, updates map[string]interface{}) error
 	CountOrderItemsByProduct(productID uint) (int64, error)
+	CountOpenOrderItemsByProduct(productID uint) (int64, error)
 	CountPendingByUserID(userID uint) (int64, error)
 	LockRiskKeys(keys []string) error
 	CountPendingGuestByRiskIP(riskIP string) (int64, error)

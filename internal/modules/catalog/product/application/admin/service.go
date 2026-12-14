@@ -20,16 +20,19 @@ type CardSecretStockRepository interface {
 	CountReserved(productID, skuID uint) (int64, error)
 }
 
-// OrderHistoryRepository 提供删除商品前的成交记录检查。
+// OrderHistoryRepository 提供删除商品前的历史订单与未结束订单检查。
 type OrderHistoryRepository interface {
 	CountOrderItemsByProduct(productID uint) (int64, error)
+	CountOpenOrderItemsByProduct(productID uint) (int64, error)
 }
 
 type ProductDeleteRepository interface {
+	GetByIDForUpdate(id string) (*productdomain.Product, error)
 	Delete(id string) error
 }
 
 type CardSecretDeleteRepository interface {
+	CardSecretStockRepository
 	DeleteByProduct(productID uint) error
 }
 
@@ -57,6 +60,7 @@ type ProductMappingDeleteRepository interface {
 // DeleteRepositories 是一次商品级联删除事务中绑定的全部窄端口。
 type DeleteRepositories struct {
 	Products          ProductDeleteRepository
+	Orders            OrderHistoryRepository
 	CardSecrets       CardSecretDeleteRepository
 	CardSecretBatches CardSecretBatchDeleteRepository
 	SKUs              SKUDeleteRepository
@@ -75,7 +79,6 @@ type Options struct {
 	Products     ProductRepository
 	Categories   CategoryRepository
 	CardSecrets  CardSecretStockRepository
-	Orders       OrderHistoryRepository
 	Transactions UnitOfWork
 }
 
@@ -84,7 +87,6 @@ type AdminService struct {
 	products     ProductRepository
 	categories   CategoryRepository
 	cardSecrets  CardSecretStockRepository
-	orders       OrderHistoryRepository
 	transactions UnitOfWork
 }
 
@@ -93,7 +95,6 @@ func NewAdminService(options Options) *AdminService {
 		products:     options.Products,
 		categories:   options.Categories,
 		cardSecrets:  options.CardSecrets,
-		orders:       options.Orders,
 		transactions: options.Transactions,
 	}
 }
